@@ -8,6 +8,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Σταμάτα">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   :root {
     --bg: #f4f1e8; --card: #fffdf7; --text: #2b2a26; --muted: #6b675d; --border: #e2dccb;
@@ -84,6 +90,13 @@
             transform: scale(0.7); transition: transform 4s ease-in-out; }
   .breath.in { transform: scale(1); }
   body.no-motion .breath { transition: none; transform: none; }
+  .sources, .further { max-width: 520px; width: 100%; text-align: left; font-size: 0.88rem; color: var(--muted); }
+  .sources summary, .further summary { cursor: pointer; font-weight: 600; padding: 10px 0; min-height: 44px; }
+  .sources summary:focus-visible, .further summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .sources ul, .further ul { margin: 4px 0 8px; padding-left: 1.2em; }
+  .sources li + li, .further li + li { margin-top: 6px; }
+  .sources a, .further a { color: inherit; }
+  .sources .disclaimer, .further .disclaimer { margin-top: 8px; font-style: italic; }
   .proto { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700;
            letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
   #dark .proto { display: none; }
@@ -168,7 +181,21 @@
     </fieldset>
   </form>
   <button type="button" data-go="intro">Ξεκινάμε</button>
+  <details class="sources">
+    <summary>Σε τι βασίζεται αυτό το παιχνίδι</summary>
+    <p>Το παιχνίδι σχεδιάστηκε με βάση έρευνες για το παιχνίδι γονιού και παιδιού και για τον αυτοέλεγχο στην προσχολική ηλικία.</p>
+    <ul>
+      <li>Για παιδιά κάτω των 6 με ΔΕΠΥ, η πρώτη σύσταση είναι η καθοδήγηση των γονιών, πριν από φάρμακα ή εφαρμογές (ισχυρή τεκμηρίωση). <a href="https://www.cdc.gov/adhd/articles/behavior-therapy-first-young-children.html" target="_blank" rel="noopener">CDC</a></li>
+      <li>Το παιχνίδι με τον γονιό βοηθά την επικοινωνία αυτιστικών παιδιών προσχολικής ηλικίας, αν και στις πιο αυστηρές μελέτες το όφελος είναι αβέβαιο (μέτρια τεκμηρίωση). <a href="https://eprints.whiterose.ac.uk/211873/3/s40489-024-00463-0.pdf" target="_blank" rel="noopener">Deniz κ.ά. 2024, Review Journal of Autism and Developmental Disorders</a></li>
+      <li>Παιχνίδια «σταμάτα και πάμε» με εναλλαγή κανόνων για παιδιά 3–5 ετών έδειξαν μικρό όφελος στον αυτοέλεγχο, σε μία μικρή δοκιμή (λίγη τεκμηρίωση). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6817624" target="_blank" rel="noopener">Tominey, McClelland κ.ά. 2019, Frontiers in Psychology</a></li>
+      <li>Τα παιχνίδια οθόνης «γυμναστικής του μυαλού» βελτιώνουν κυρίως το ίδιο το παιχνίδι και όχι την προσοχή στην καθημερινή ζωή. Γι' αυτό εδώ η οθόνη σβήνει και το παιχνίδι συνεχίζεται με το σώμα (ισχυρή τεκμηρίωση). <a href="https://eprints.soton.ac.uk/489024/1/s41380-023-02000-7.pdf" target="_blank" rel="noopener">Westwood κ.ά. 2023, Molecular Psychiatry</a></li>
+      <li>Τα μικρά παιδιά μαθαίνουν καλύτερα από την οθόνη όταν ο γονιός είναι δίπλα τους, μιλάει και συνδέει όσα βλέπουν με τον πραγματικό κόσμο (μέτρια τεκμηρίωση). <a href="https://www.zerotothree.org/resources/3005-maximizing-the-potential-for-learning-from-screen-experiences-in-early-childhood-what-the-research-says" target="_blank" rel="noopener">Barr κ.ά. 2019, Zero to Three</a></li>
+    </ul>
+    <p class="disclaimer">Το παιχνίδι δεν είναι θεραπεία και δεν αντικαθιστά ειδικό. Οι σύνδεσμοι ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
+
   <p class="small muted">Οι ρυθμίσεις μένουν μόνο σε αυτή τη συσκευή. Δεν συλλέγουμε δεδομένα.</p>
+  <p class="small muted" id="offline-note" hidden>Το παιχνίδι και οι κάρτες αποθηκεύτηκαν σε αυτή τη συσκευή και ανοίγουν και χωρίς internet. Στο κινητό μπορείτε να το προσθέσετε στην αρχική οθόνη από το μενού του browser.</p>
 </section>
 
 <!-- 1. Intro: meet the hedgehog -->
@@ -238,6 +265,16 @@
   <div class="breath" id="breath" aria-live="polite">Πάρε ανάσα</div>
   <p class="muted" id="end-note" hidden>Τέλος για σήμερα. Τα πήγατε υπέροχα μαζί.</p>
   <button type="button" class="quiet" id="home" hidden>Πίσω στην αρχή</button>
+  <details class="further">
+    <summary>Για τον γονιό: θέλετε να μάθετε περισσότερα;</summary>
+    <ul>
+      <li><a href="https://developingchild.harvard.edu/resources/handouts-tools/activities-guide-enhancing-and-practicing-executive-function-skills/" target="_blank" rel="noopener">Harvard Center on the Developing Child</a>: δραστηριότητες για αυτοέλεγχο και μνήμη ανά ηλικία (στα αγγλικά).</li>
+      <li><a href="https://www.cdc.gov/adhd/articles/behavior-therapy-first-young-children.html" target="_blank" rel="noopener">CDC</a>: γιατί η καθοδήγηση γονιών είναι το πρώτο βήμα για μικρά παιδιά με ΔΕΠΥ (στα αγγλικά).</li>
+      <li><a href="https://www.zerotothree.org/resources/3005-maximizing-the-potential-for-learning-from-screen-experiences-in-early-childhood-what-the-research-says" target="_blank" rel="noopener">Zero to Three</a>: πώς να χρησιμοποιούμε την οθόνη μαζί με το παιδί (στα αγγλικά).</li>
+    </ul>
+    <p class="disclaimer">Οι σύνδεσμοι ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
+
 </section>
 
 <script>
@@ -360,8 +397,31 @@
     breathTimers.push(setTimeout(() => { b.textContent = 'Τέλος'; $('end-note').hidden = false; $('home').hidden = false; }, t));
   }
 
+  // ---- Keep the screen on while the screen rounds run ----
+  let wake = null;
+  async function keepAwake(on) {
+    try {
+      if (on && !wake && 'wakeLock' in navigator) {
+        wake = await navigator.wakeLock.request('screen');
+        wake.addEventListener('release', () => { wake = null; });
+      } else if (!on && wake) { await wake.release(); wake = null; }
+    } catch (e) { wake = null; /* not supported or refused: the game still works */ }
+  }
+  const AWAKE = ['intro', 'play', 'swap', 'cards', 'end'];
+  document.addEventListener('visibilitychange', () => {
+    const active = document.querySelector('.screen.active');
+    if (document.visibilityState === 'visible' && active && AWAKE.includes(active.id)) keepAwake(true);
+  });
+
+  // ---- Offline: this game's own service worker ----
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
+      .then(() => { $('offline-note').hidden = false; }).catch(() => {});
+  }
+
   // ---- Navigation ----
   function show(id) {
+    keepAwake(AWAKE.includes(id));
     document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
     document.querySelector('meta[name="theme-color"]').setAttribute('content', id === 'dark' ? '#1a1b1a' : '#f4f1e8');
     const focusable = $(id).querySelector('button:not([hidden])');
