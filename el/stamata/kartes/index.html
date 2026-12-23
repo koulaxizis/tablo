@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Κάρτες για εκτύπωση · Σταμάτα και Πάμε · tablogames.online</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #2b2a26; background: #f4f1e8; line-height: 1.45; }
+  .wrap { max-width: 190mm; margin: 0 auto; padding: 16px; }
+  .screen-only { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+  button, a.back { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 24px; background: #0f766e; color: #fff; cursor: pointer; text-decoration: none; }
+  a.back { background: transparent; color: #6b675d; border: 1px solid #e2dccb; font-weight: 600; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  .guide { font-size: 0.92rem; margin: 0 0 8px; }
+  .guide ol { margin: 4px 0 0; padding-left: 1.2em; }
+  .sheet { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+  .card { border: 1.2px dashed #b9b2a0; border-radius: 4mm; background: #fffdf7; aspect-ratio: 3 / 4;
+          display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2mm; padding: 3mm; break-inside: avoid; }
+  .card svg { width: 70%; height: auto; }
+  .card span { font-weight: 800; font-size: 1.05rem; }
+  .go span { color: #3f7d4e; } .stop span { color: #b5523b; }
+  .cut { font-size: 0.8rem; color: #6b675d; margin: 6px 0 0; }
+  @media print {
+    body { background: #fff; }
+    .screen-only { display: none; }
+    .wrap { padding: 0; }
+    .card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="leaf" viewBox="0 0 200 200">
+      <path d="M100 18 C150 50 168 110 100 182 C32 110 50 50 100 18 Z" fill="#5b9a68" stroke="#3f7d4e" stroke-width="6"/>
+      <path d="M100 40 L100 170" stroke="#2f6a3e" stroke-width="5" stroke-linecap="round"/>
+      <path d="M100 80 L128 62 M100 110 L132 92 M100 80 L72 62 M100 110 L68 92 M100 140 L124 126 M100 140 L76 126" stroke="#2f6a3e" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="apple" viewBox="0 0 200 200">
+      <path d="M100 58 C70 38 30 50 30 100 C30 150 66 182 100 170 C134 182 170 150 170 100 C170 50 130 38 100 58 Z" fill="#c8664d" stroke="#b5523b" stroke-width="6"/>
+      <path d="M100 58 C100 44 104 32 112 22" stroke="#6b4a2f" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M108 36 C124 22 144 24 150 32 C138 44 120 46 108 36 Z" fill="#5b9a68"/>
+      <ellipse cx="68" cy="96" rx="10" ry="18" fill="#e9a08c" opacity="0.7"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="wrap">
+  <div class="screen-only">
+    <a class="back" href="../">← Πίσω στο παιχνίδι</a>
+    <button type="button" onclick="window.print()">Εκτύπωση</button>
+  </div>
+  <h1>Σταμάτα και Πάμε · κάρτες</h1>
+  <div class="guide">
+    <strong>Γύρος 3, χωρίς οθόνη.</strong> Το παιδί σηκώνει μία κάρτα κάθε φορά και ο γονιός κάνει ό,τι λέει.
+    <ol>
+      <li>Φύλλο: περπατάμε (ή χτυπάμε απαλά στο τραπέζι). Μήλο: σταματάμε (χέρι ακίνητο).</li>
+      <li>Κάντε πού και πού ένα «λάθος» για γέλιο. Αφήστε το παιδί να σας διορθώσει.</li>
+      <li>Για πιο δύσκολα: παίξτε ανάποδα, όπως στον γύρο 2.</li>
+    </ol>
+  </div>
+  <div class="sheet">
+    <div class="card go"><svg viewBox="0 0 200 200" role="img" aria-label="Πράσινο φύλλο"><use href="#leaf"/></svg><span>Πάμε</span></div>
+    <div class="card stop"><svg viewBox="0 0 200 200" role="img" aria-label="Κόκκινο μήλο"><use href="#apple"/></svg><span>Σταμάτα</span></div>
+    <div class="card go"><svg viewBox="0 0 200 200" role="img" aria-label="Πράσινο φύλλο"><use href="#leaf"/></svg><span>Πάμε</span></div>
+    <div class="card stop"><svg viewBox="0 0 200 200" role="img" aria-label="Κόκκινο μήλο"><use href="#apple"/></svg><span>Σταμάτα</span></div>
+    <div class="card stop"><svg viewBox="0 0 200 200" role="img" aria-label="Κόκκινο μήλο"><use href="#apple"/></svg><span>Σταμάτα</span></div>
+    <div class="card go"><svg viewBox="0 0 200 200" role="img" aria-label="Πράσινο φύλλο"><use href="#leaf"/></svg><span>Πάμε</span></div>
+    <div class="card stop"><svg viewBox="0 0 200 200" role="img" aria-label="Κόκκινο μήλο"><use href="#apple"/></svg><span>Σταμάτα</span></div>
+    <div class="card go"><svg viewBox="0 0 200 200" role="img" aria-label="Πράσινο φύλλο"><use href="#leaf"/></svg><span>Πάμε</span></div>
+  </div>
+  <p class="cut">Κόψτε στις διακεκομμένες γραμμές. Σε χοντρό χαρτί κρατάνε περισσότερο.</p>
+</div>
+</body>
+</html>
