@@ -1,4 +1,4 @@
-// The games app was replaced by a static page. This worker clears the old
+// The old games app was replaced by a static page. This worker clears the old
 // caches and unregisters itself so returning visitors see the new page.
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {
