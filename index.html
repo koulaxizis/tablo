@@ -9,9 +9,10 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Christos Koulaxizis">
 <meta name="theme-color" content="#0f766e">
+<script>if (/[?&]lang=el\b/.test(location.search)) location.replace('/el/');</script>
 <link rel="canonical" href="https://tablogames.online/">
 <link rel="alternate" hreflang="en" href="https://tablogames.online/">
-<link rel="alternate" hreflang="el" href="https://tablogames.online/?lang=el">
+<link rel="alternate" hreflang="el" href="https://tablogames.online/el/">
 <link rel="alternate" hreflang="x-default" href="https://tablogames.online/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
@@ -146,12 +147,12 @@
     display: flex;
     flex-direction: column;
   }
-  html[lang="en"] [lang="el"]:not(html), html[lang="el"] [lang="en"]:not(html) { display: none; }
   header, main, footer { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px; }
   header { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; }
   .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--muted); font-size: 0.95rem; }
   .brand svg { width: 22px; height: 22px; }
   .lang-toggle {
+    text-decoration: none;
     font: inherit; font-size: 0.9rem; font-weight: 600;
     background: var(--card); color: var(--text);
     border: 1px solid var(--border); border-radius: 999px;
@@ -200,70 +201,53 @@
     <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#0f766e"/><rect x="17" y="17" width="30" height="30" rx="7" fill="none" stroke="#fff" stroke-width="3"/><rect x="25" y="25" width="14" height="14" rx="3" fill="#fff"/></svg>
     tablogames.online
   </div>
-  <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Ελληνικά">
-    <span lang="en">Ελληνικά</span><span lang="el">English</span>
-  </button>
+  <a class="lang-toggle" href="/el/" hreflang="el" lang="el">Ελληνικά</a>
 </header>
 
 <main>
-  <span class="badge"><span lang="en">Domain for sale</span><span lang="el">Το domain πωλείται</span></span>
+  <span class="badge">Domain for sale</span>
   <h1>tablogames.online</h1>
   <p class="lead">
-    <span lang="en">This premium domain name is available for purchase. Short, memorable and ready for your next project.</span>
-    <span lang="el">Αυτό το premium όνομα τομέα είναι διαθέσιμο προς πώληση. Σύντομο, εύκολο στη μνήμη και έτοιμο για το επόμενο project σας.</span>
+    This premium domain name is available for purchase. Short, memorable and ready for your next project.
   </p>
 
-  <p class="price"><span lang="en">Price from</span><span lang="el">Τιμή από</span> <strong>€30</strong></p>
-  <a class="cta" lang="en" href="mailto:koulaxizis@glarolykoi.net?subject=Buying%20tablogames.online">Buy this domain</a>
-  <a class="cta" lang="el" href="mailto:koulaxizis@glarolykoi.net?subject=%CE%A0%CF%81%CE%BF%CF%83%CF%86%CE%BF%CF%81%CE%AC%20%CE%B3%CE%B9%CE%B1%20%CF%84%CE%BF%20tablogames.online">Αγοράστε το domain</a>
+  <p class="price">Price from <strong>€30</strong></p>
+  <a class="cta" href="mailto:koulaxizis@glarolykoi.net?subject=Buying%20tablogames.online">Buy this domain</a>
   <p class="email">
-    <span lang="en">Contact:</span><span lang="el">Επικοινωνία:</span>
+    Contact:
     <a href="mailto:koulaxizis@glarolykoi.net">koulaxizis@glarolykoi.net</a>
   </p>
 
   <section aria-labelledby="why">
-    <h2 id="why"><span lang="en">Why tablogames.online?</span><span lang="el">Γιατί tablogames.online;</span></h2>
+    <h2 id="why">Why tablogames.online?</h2>
     <div class="card">
-      <ul class="points" lang="en">
+      <ul class="points">
         <li><em>Tablo</em> evokes the game board: a clear name that says “games” at a glance.</li>
         <li>Ideal for online games, board and card games, puzzles, casual gaming apps and game studios.</li>
         <li>Short, easy to spell and easy to remember.</li>
         <li>Fast, secure transfer to your registrar.</li>
         <li>Domain name only: no website or content is included.</li>
       </ul>
-      <ul class="points" lang="el">
-        <li>Το <em>tablo</em> θυμίζει ταμπλό παιχνιδιού: ένα σαφές όνομα που λέει «παιχνίδια» με την πρώτη ματιά.</li>
-        <li>Ιδανικό για online παιχνίδια, επιτραπέζια και παιχνίδια με κάρτες, γρίφους, casual gaming εφαρμογές και studios παιχνιδιών.</li>
-        <li>Σύντομο, εύκολο στη γραφή και στη μνήμη.</li>
-        <li>Γρήγορη και ασφαλής μεταφορά στον registrar σας.</li>
-        <li>Πωλείται μόνο το όνομα τομέα, χωρίς ιστοσελίδα ή περιεχόμενο.</li>
-      </ul>
     </div>
   </section>
 
   <section aria-labelledby="faq">
-    <h2 id="faq"><span lang="en">Frequently asked questions</span><span lang="el">Συχνές ερωτήσεις</span></h2>
+    <h2 id="faq">Frequently asked questions</h2>
     <div class="card">
-      <div lang="en">
+      <div>
         <details><summary>How do I buy this domain?</summary><p>Email <a href="mailto:koulaxizis@glarolykoi.net">koulaxizis@glarolykoi.net</a>. You will receive a reply, usually within 24 hours.</p></details>
         <details><summary>How does the transfer work?</summary><p>Once we agree on a price, payment can go through a trusted escrow service and the domain is transferred to your registrar account, usually within a few days.</p></details>
         <details><summary>How much does it cost?</summary><p>Prices start from €30. Higher offers are welcome.</p></details>
         <details><summary>What exactly is for sale?</summary><p>Only the domain name tablogames.online. No website, content, code or other assets are included.</p></details>
       </div>
-      <div lang="el">
-        <details><summary>Πώς μπορώ να αγοράσω το domain;</summary><p>Στείλτε email στο <a href="mailto:koulaxizis@glarolykoi.net">koulaxizis@glarolykoi.net</a>. Θα λάβετε απάντηση συνήθως μέσα σε 24 ώρες.</p></details>
-        <details><summary>Πώς γίνεται η μεταφορά;</summary><p>Μόλις συμφωνήσουμε στην τιμή, η πληρωμή μπορεί να γίνει μέσω αξιόπιστης υπηρεσίας escrow και το domain μεταφέρεται στον λογαριασμό σας, συνήθως μέσα σε λίγες ημέρες.</p></details>
-        <details><summary>Πόσο κοστίζει;</summary><p>Η τιμή ξεκινά από €30. Υψηλότερες προσφορές είναι ευπρόσδεκτες.</p></details>
-        <details><summary>Τι ακριβώς πωλείται;</summary><p>Μόνο το όνομα τομέα tablogames.online. Δεν περιλαμβάνεται ιστοσελίδα, περιεχόμενο, κώδικας ή άλλο υλικό.</p></details>
-      </div>
     </div>
   </section>
 
   <section aria-labelledby="more">
-    <h2 id="more"><span lang="en">More domains for sale</span><span lang="el">Περισσότερα domains προς πώληση</span></h2>
+    <h2 id="more">More domains for sale</h2>
     <div class="domains">
-      <a href="https://waymarked.site/">waymarked.site<small><span lang="en">Domain only · for maps, travel or hiking</span><span lang="el">Μόνο το domain · για χάρτες, ταξίδια ή πεζοπορία</span></small></a>
-      <a href="https://soffitta.site/">soffitta.site<small><span lang="en">Domain only · Italian for “attic”</span><span lang="el">Μόνο το domain · «σοφίτα» στα ιταλικά</span></small></a>
+      <a href="https://waymarked.site/">waymarked.site<small>Domain only · for maps, travel or hiking</small></a>
+      <a href="https://soffitta.site/">soffitta.site<small>Domain only · Italian for “attic”</small></a>
     </div>
   </section>
 </main>
@@ -272,40 +256,5 @@
   <p>&copy; 2026 tablogames.online · <a href="mailto:koulaxizis@glarolykoi.net" style="color:inherit">koulaxizis@glarolykoi.net</a></p>
 </footer>
 
-<script>
-(function () {
-  var root = document.documentElement;
-  var btn = document.getElementById('lang-toggle');
-  var meta = {
-    en: {
-      title: 'tablogames.online is for sale | Premium .online domain',
-      desc: 'The domain name tablogames.online is for sale. Short, brandable and memorable: ideal for games, board games, puzzles or casual gaming projects. Price from €30. Contact koulaxizis@glarolykoi.net.'
-    },
-    el: {
-      title: 'Το tablogames.online πωλείται | Premium domain .online',
-      desc: 'Το όνομα τομέα tablogames.online πωλείται. Σύντομο και εύκολο στη μνήμη, ιδανικό για online παιχνίδια, επιτραπέζια και γρίφους. Τιμή από €30. Επικοινωνία: koulaxizis@glarolykoi.net'
-    }
-  };
-  function apply(lang) {
-    root.lang = lang;
-    document.title = meta[lang].title;
-    document.querySelector('meta[name="description"]').setAttribute('content', meta[lang].desc);
-    btn.setAttribute('aria-label', lang === 'en' ? 'Ελληνικά' : 'English');
-  }
-  var stored = null;
-  try { stored = localStorage.getItem('lang'); } catch (e) {}
-  var param = new URLSearchParams(location.search).get('lang');
-  var lang = (param === 'el' || param === 'en') ? param : (stored === 'el' ? 'el' : 'en');
-  apply(lang);
-  btn.addEventListener('click', function () {
-    lang = root.lang === 'en' ? 'el' : 'en';
-    apply(lang);
-    try { localStorage.setItem('lang', lang); } catch (e) {}
-    var url = new URL(location.href);
-    if (lang === 'el') url.searchParams.set('lang', 'el'); else url.searchParams.delete('lang');
-    history.replaceState(null, '', url);
-  });
-})();
-</script>
 </body>
 </html>
