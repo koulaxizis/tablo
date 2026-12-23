@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Βρες το ίδιο · πρωτότυπο · tablogames.online</title>
+<meta name="description" content="Πρωτότυπο: ένα ήρεμο παιχνίδι χρωμάτων για παιδί 2 έως 4 ετών και γονιό. Η οθόνη δείχνει ένα χρώμα και το ψάξιμο γίνεται με αληθινά πράγματα του σπιτιού.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Βρες το ίδιο">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root {
+    --bg: #f4f1e8; --card: #fffdf7; --text: #2b2a26; --muted: #6b675d; --border: #e2dccb; --accent: #0f766e;
+    --t: 300ms;
+  }
+  body.no-motion { --t: 0ms; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .screen { display: none; min-height: 100vh; min-height: 100dvh; flex-direction: column; align-items: center;
+            justify-content: center; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); text-align: center; gap: 18px; }
+  .screen.active { display: flex; animation: fade var(--t) ease-out; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.5rem, 5vw, 2.1rem); margin: 0; }
+  p { margin: 0; max-width: 34em; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.9rem; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px;
+           max-width: 520px; width: 100%; text-align: left; }
+  .panel ol, .panel ul { margin: 6px 0 0; padding-left: 1.3em; }
+  .panel li + li { margin-top: 4px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+  legend { font-weight: 700; margin-bottom: 6px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choices label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border);
+                   border-radius: 999px; padding: 8px 14px; cursor: pointer; background: var(--bg); min-height: 44px; }
+  .choices input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  .choices label:has(input:checked) { border-color: var(--accent); background: #e3f1ee; }
+  .choices label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button {
+    font: inherit; font-weight: 700; font-size: 1.15rem; border: 0; border-radius: 999px; cursor: pointer;
+    padding: 16px 34px; min-height: 56px; background: var(--accent); color: #fff;
+  }
+  button.quiet { background: transparent; color: var(--muted); border: 1px solid var(--border); font-weight: 600; font-size: 1rem; padding: 10px 20px; min-height: 44px; }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .basket { width: min(220px, 52vw); height: auto; }
+  body:not(.no-motion) .basket.sway { animation: sway 3s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes sway { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+
+  /* Colour cue */
+  #look { justify-content: space-between; }
+  .top { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 640px; gap: 10px; }
+  .dots { display: flex; gap: 8px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--border); }
+  .cue { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .blob { width: min(62vw, 44vh, 300px); aspect-ratio: 1; border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+          box-shadow: inset 0 -14px 0 rgba(0,0,0,0.08); transition: opacity var(--t) ease; }
+  body:not(.no-motion) .blob { animation: breathe 4s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(0.97); } 50% { transform: scale(1); } }
+  .cue.changing .blob { opacity: 0; }
+  .colour-word { font-size: clamp(2.2rem, 10vw, 3.6rem); font-weight: 800; }
+  .say { font-size: 1.1rem; }
+  .say strong { white-space: nowrap; }
+
+  /* Found */
+  .tip { font-size: 1.15rem; max-width: 26em; }
+
+  /* Screen off */
+  #dark { background: #1a1b1a; color: #8f938e; }
+  #dark button { background: #2b2d2b; color: #c9ccc7; }
+
+  /* Sources, same format as the other games */
+  .sources, .further { max-width: 520px; width: 100%; text-align: left; font-size: 0.88rem; color: var(--muted); }
+  .sources summary, .further summary { cursor: pointer; font-weight: 600; padding: 10px 0; min-height: 44px; }
+  .sources summary:focus-visible, .further summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .sources ul, .further ul { margin: 4px 0 8px; padding-left: 1.2em; }
+  .sources li + li, .further li + li { margin-top: 6px; }
+  .sources a, .further a { color: inherit; }
+  .sources .disclaimer, .further .disclaimer { margin-top: 8px; font-style: italic; }
+
+  .proto { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700;
+           letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
+  #dark .proto { display: none; }
+  @media (max-height: 560px) { .basket { width: 140px; } .screen { gap: 12px; } }
+</style>
+</head>
+<body>
+<div class="proto" aria-hidden="true">Πρωτότυπο</div>
+
+<!-- Basket drawing; the balls inside are filled in by the script -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="basket-back" viewBox="0 0 200 170">
+      <path d="M52 78 C52 22 148 22 148 78" fill="none" stroke="#8a6a4f" stroke-width="10" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="basket-front" viewBox="0 0 200 170">
+      <path d="M22 78 L178 78 L160 158 L40 158 Z" fill="#c9a679" stroke="#8a6a4f" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M30 104 L170 104 M36 130 L164 130" stroke="#8a6a4f" stroke-width="4" opacity="0.6"/>
+      <path d="M70 80 L62 156 M100 80 L100 156 M130 80 L138 156" stroke="#8a6a4f" stroke-width="4" opacity="0.6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 0. Start: for the parent -->
+<section class="screen active" id="start" aria-labelledby="t-start">
+  <h1 id="t-start">Βρες το ίδιο</h1>
+  <p class="muted">Ένα ήρεμο παιχνίδι χρωμάτων για παιδί 2 έως 4 ετών και γονιό. Περίπου 5 έως 10 λεπτά.</p>
+  <div class="panel">
+    <strong>Για τον γονιό, πριν ξεκινήσετε</strong>
+    <ol>
+      <li>Η οθόνη δείχνει ένα χρώμα. Εσείς λέτε «Βρες κάτι κόκκινο!» και ψάχνετε μαζί στο δωμάτιο.</li>
+      <li>Δεν υπάρχει λάθος. Αν το παιδί φέρει άλλο χρώμα, πείτε απλά τι είναι: «Α, αυτό είναι μπλε!»</li>
+      <li>Ονομάστε μαζί ό,τι βρίσκετε. Η δική σας φωνή είναι το πιο σημαντικό κομμάτι.</li>
+      <li>Αν το παιδί κουραστεί, σταματάτε χωρίς ενοχές.</li>
+    </ol>
+    <p class="small muted" style="margin-top:10px">Εσείς πατάτε τα κουμπιά. Τίποτα δεν τρέχει μόνο του και δεν υπάρχει χρόνος.
+      Αφήστε στο δωμάτιο μόνο πράγματα που είναι ασφαλή για το παιδί να τα πιάσει.</p>
+  </div>
+  <form class="panel" id="settings" onsubmit="return false">
+    <fieldset>
+      <legend>Πόσα χρώματα</legend>
+      <div class="choices">
+        <label><input type="radio" name="count" value="2"> 2, για αρχή</label>
+        <label><input type="radio" name="count" value="3" checked> 3</label>
+        <label><input type="radio" name="count" value="4"> 4</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Ήχος</legend>
+      <div class="choices">
+        <label><input type="radio" name="sound" value="normal"> Κανονικός</label>
+        <label><input type="radio" name="sound" value="low" checked> Χαμηλός</label>
+        <label><input type="radio" name="sound" value="off"> Χωρίς ήχο</label>
+      </div>
+    </fieldset>
+    <fieldset style="margin-bottom:0">
+      <legend>Κίνηση στην οθόνη</legend>
+      <div class="choices">
+        <label><input type="radio" name="motion" value="soft" checked> Απαλή</label>
+        <label><input type="radio" name="motion" value="none"> Καθόλου</label>
+      </div>
+    </fieldset>
+  </form>
+  <button type="button" data-go="intro">Ξεκινάμε</button>
+  <details class="sources">
+    <summary>Σε τι βασίζεται αυτό το παιχνίδι</summary>
+    <p>Το παιχνίδι σχεδιάστηκε με βάση έρευνες για το πώς μαθαίνουν τα παιδιά 2 έως 4 ετών από οθόνες, για το παιχνίδι γονιού και παιδιού και για τα υλικά Μοντεσσόρι.</p>
+    <ul>
+      <li>Για παιδιά 2 έως 4 ετών: έως 1 ώρα οθόνη τη μέρα, όσο λιγότερο τόσο καλύτερα, με τον γονιό παρόντα. Γι' αυτό η οθόνη εδώ ανάβει λίγο και σβήνει πριν το τέλος (επίσημη οδηγία). <a href="https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more" target="_blank" rel="noopener">ΠΟΥ 2019</a> · <a href="https://www.aap.org/en/patient-care/media-and-children/center-of-excellence-on-social-media-and-youth-mental-health/qa-portal/qa-portal-library/qa-portal-library-questions/discussing-screen-time-with-parents/" target="_blank" rel="noopener">Αμερικανική Ακαδημία Παιδιατρικής 2026</a></li>
+      <li>Κάτω από τα 3, τα παιδιά δυσκολεύονται να μεταφέρουν στον πραγματικό κόσμο ό,τι βλέπουν σε οθόνη. Βοηθά να ονομάζει ο γονιός, να επαναλαμβάνεται το ίδιο και να συνδέεται με αληθινά αντικείμενα. Γι' αυτό η οθόνη δείχνει μόνο το χρώμα και το ψάξιμο γίνεται με πράγματα του σπιτιού (μέτρια τεκμηρίωση). <a href="https://www.zerotothree.org/resources/3005-maximizing-the-potential-for-learning-from-screen-experiences-in-early-childhood-what-the-research-says" target="_blank" rel="noopener">Barr κ.ά. 2019, Zero to Three</a></li>
+      <li>Δίχρονα θυμήθηκαν περισσότερα όταν ο γονιός συμμετείχε και μιλούσε, απ' ό,τι όταν απλώς έβλεπαν. Το ίδιο πράγμα, δειγμένο από κοντά χωρίς οθόνη, πήγε ακόμη καλύτερα (μέτρια τεκμηρίωση, μικρή τυχαιοποιημένη μελέτη). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7868415" target="_blank" rel="noopener">Heimann κ.ά. 2021, Frontiers in Psychology</a></li>
+      <li>Το παιχνίδι με τον γονιό βοηθά την επικοινωνία αυτιστικών παιδιών προσχολικής ηλικίας, αν και στις πιο αυστηρές μελέτες το όφελος είναι αβέβαιο (μέτρια τεκμηρίωση). <a href="https://eprints.whiterose.ac.uk/211873/3/s40489-024-00463-0.pdf" target="_blank" rel="noopener">Deniz κ.ά. 2024, Review Journal of Autism and Developmental Disorders</a></li>
+      <li>Η ταξινόμηση αληθινών αντικειμένων κατά χρώμα έρχεται από τα αισθητηριακά υλικά της Μοντεσσόρι, όπως και το μάζεμα στο τέλος. Η εκπαίδευση Μοντεσσόρι έχει γενικά θετικά αποτελέσματα, χωρίς ξεχωριστή ανάλυση για παιδιά με αναπηρίες (μέτρια τεκμηρίωση). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10406168/" target="_blank" rel="noopener">Randolph κ.ά. 2023, Campbell Systematic Reviews</a></li>
+    </ul>
+    <p class="disclaimer">Το παιχνίδι δεν είναι θεραπεία και δεν αντικαθιστά ειδικό. Οι σύνδεσμοι ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
+  <p class="small muted">Οι ρυθμίσεις μένουν μόνο σε αυτή τη συσκευή. Δεν συλλέγουμε δεδομένα.</p>
+  <p class="small muted" id="offline-note" hidden>Το παιχνίδι αποθηκεύτηκε σε αυτή τη συσκευή και ανοίγει και χωρίς internet. Στο κινητό μπορείτε να το προσθέσετε στην αρχική οθόνη από το μενού του browser.</p>
+</section>
+
+<!-- 1. Intro: the empty basket -->
+<section class="screen" id="intro" aria-labelledby="t-intro">
+  <svg class="basket sway" viewBox="0 0 200 170" role="img" aria-label="Ένα άδειο καλάθι"><use href="#basket-back"/><use href="#basket-front"/></svg>
+  <h2 id="t-intro">Το καλάθι θέλει χρώματα</h2>
+  <p style="font-size:1.15rem">Θα ψάξουμε μαζί πράγματα στο σπίτι, ένα χρώμα τη φορά.</p>
+  <p class="muted">Καθίστε δίπλα δίπλα. Όταν είστε έτοιμοι, πατήστε.</p>
+  <button type="button" id="begin">Πρώτο χρώμα</button>
+</section>
+
+<!-- 2. Look: one colour -->
+<section class="screen" id="look" aria-labelledby="t-look">
+  <div class="top">
+    <span id="t-look" class="muted" style="font-weight:600"></span>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+  <div class="cue" id="cue" aria-live="polite">
+    <div class="blob" id="blob" role="img" aria-label=""></div>
+    <div class="colour-word" id="colour-word"></div>
+    <p class="say muted">Πείτε: <strong id="say"></strong> και ψάξτε μαζί.</p>
+  </div>
+  <div class="row" style="flex-direction:column">
+    <button type="button" id="found">Το βρήκαμε!</button>
+    <button type="button" class="quiet" id="skip">Δεν βρίσκουμε, άλλο χρώμα</button>
+  </div>
+</section>
+
+<!-- 3. Found: name it together -->
+<section class="screen" id="got" aria-labelledby="t-got">
+  <svg class="basket" id="basket-got" viewBox="0 0 200 170" role="img" aria-label="Το καλάθι γεμίζει"></svg>
+  <h2 id="t-got">Μπράβο που ψάξατε!</h2>
+  <p class="tip" id="tip"></p>
+  <button type="button" id="next">Επόμενο χρώμα</button>
+</section>
+
+<!-- 4. Screen off: sort on the floor -->
+<section class="screen" id="floor" aria-labelledby="t-floor">
+  <h2 id="t-floor">Τώρα στο πάτωμα</h2>
+  <div class="panel">
+    <ol>
+      <li>Βάλτε στο πάτωμα ό,τι βρήκατε.</li>
+      <li>Βάλτε μαζί τα ίδια χρώματα. Αν είναι νωρίς για ταξινόμηση, απλώς δείξτε και ονομάστε τα.</li>
+      <li>Αφήστε το παιδί να διαλέξει ένα και να σας το δείξει. Πείτε εσείς το χρώμα του.</li>
+      <li>Αν θέλει, ψάξτε κι άλλα πράγματα χωρίς την οθόνη.</li>
+    </ol>
+  </div>
+  <button type="button" data-go="dark">Σβήνουμε την οθόνη</button>
+</section>
+
+<section class="screen" id="dark" aria-labelledby="t-dark">
+  <p id="t-dark">Η οθόνη ξεκουράζεται. Παίξτε με τα πράγματα που βρήκατε.</p>
+  <button type="button" data-go="end">Τελειώσαμε</button>
+</section>
+
+<!-- 5. Calm end: tidy up together -->
+<section class="screen" id="end" aria-labelledby="t-end">
+  <svg class="basket" viewBox="0 0 200 170" role="img" aria-label="Το καλάθι αδειάζει"><use href="#basket-back"/><use href="#basket-front"/></svg>
+  <h2 id="t-end">Τα πράγματα γυρίζουν σπίτι τους</h2>
+  <p style="font-size:1.15rem">Μαζέψτε μαζί, ένα ένα, και πείτε το χρώμα καθώς το αφήνετε στη θέση του.</p>
+  <p class="muted">Τέλος για σήμερα. Τα πήγατε υπέροχα μαζί.</p>
+  <button type="button" class="quiet" id="home">Πίσω στην αρχή</button>
+  <details class="further">
+    <summary>Για τον γονιό: θέλετε να μάθετε περισσότερα;</summary>
+    <ul>
+      <li><a href="https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more" target="_blank" rel="noopener">Παγκόσμιος Οργανισμός Υγείας</a>: πόση κίνηση, ύπνο και οθόνη χρειάζονται τα παιδιά κάτω των 5 (στα αγγλικά).</li>
+      <li><a href="https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-2-3-years.html" target="_blank" rel="noopener">CDC</a>: τι κάνουν τα παιδιά 2 έως 3 ετών και πώς να παίζετε μαζί τους (στα αγγλικά).</li>
+      <li><a href="https://www.healthychildren.org/English/family-life/media/Pages/How-to-Make-a-Family-Media-Use-Plan.aspx" target="_blank" rel="noopener">Αμερικανική Ακαδημία Παιδιατρικής</a>: πώς να φτιάξετε ένα οικογενειακό πλάνο για τις οθόνες (στα αγγλικά).</li>
+      <li><a href="https://www.zerotothree.org/resources/3005-maximizing-the-potential-for-learning-from-screen-experiences-in-early-childhood-what-the-research-says" target="_blank" rel="noopener">Zero to Three</a>: πώς να χρησιμοποιούμε την οθόνη μαζί με το παιδί (στα αγγλικά).</li>
+    </ul>
+    <p class="disclaimer">Οι σύνδεσμοι ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
+</section>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const store = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+
+  // Four clear colours. The word is said by the parent; the screen shows it too.
+  const COLOURS = [
+    { id: 'red',    word: 'κόκκινο', say: '«Βρες κάτι κόκκινο!»', fill: '#c8473a' },
+    { id: 'blue',   word: 'μπλε',    say: '«Βρες κάτι μπλε!»',    fill: '#3b6fb6' },
+    { id: 'yellow', word: 'κίτρινο', say: '«Βρες κάτι κίτρινο!»', fill: '#e4b425' },
+    { id: 'green',  word: 'πράσινο', say: '«Βρες κάτι πράσινο!»', fill: '#4f9a5b' },
+  ];
+  // Things for the parent to say once something is found (one per find, in turn).
+  const TIPS = [
+    'Ονομάστε το μαζί: τι είναι και τι χρώμα έχει;',
+    'Βάλτε το δίπλα στην οθόνη. Μοιάζουν τα χρώματα;',
+    'Αγγίξτε το μαζί. Είναι μαλακό ή σκληρό;',
+    'Ρωτήστε: «Τι άλλο έχει αυτό το χρώμα;»',
+  ];
+
+  // ---- Settings (kept on this device only) ----
+  const form = $('settings');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saved = (() => { try { return JSON.parse(store && store.getItem('vres-settings')) || {}; } catch (e) { return {}; } })();
+  if (!saved.motion && reduce) saved.motion = 'none';
+  for (const [k, v] of Object.entries(saved)) {
+    const el = form.querySelector(`input[name="${k}"][value="${v}"]`);
+    if (el) el.checked = true;
+  }
+  const setting = (k) => form.querySelector(`input[name="${k}"]:checked`).value;
+  function applySettings() {
+    document.body.classList.toggle('no-motion', setting('motion') === 'none');
+    try { store && store.setItem('vres-settings', JSON.stringify({ count: setting('count'), sound: setting('sound'), motion: setting('motion') })); } catch (e) {}
+  }
+  form.addEventListener('change', applySettings);
+  applySettings();
+
+  // ---- Gentle synthesized sound: two soft notes when something is found ----
+  let ctx = null;
+  function chime() {
+    const level = setting('sound');
+    if (level === 'off') return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const vol = level === 'low' ? 0.05 : 0.12;
+      [523.25, 659.25].forEach((f, i) => {
+        const t = ctx.currentTime + i * 0.22;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
+        o.connect(g).connect(ctx.destination);
+        o.start(t); o.stop(t + 1.1);
+      });
+    } catch (e) { /* no audio: play on with the picture */ }
+  }
+
+  // ---- Game state ----
+  let order = [], idx = 0, found = [];
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  function begin() {
+    const n = Number(setting('count'));
+    // With two colours, start with red and blue, the easiest pair to tell apart.
+    order = n === 2 ? shuffle([COLOURS[0], COLOURS[1]]) : shuffle(COLOURS.slice()).slice(0, n);
+    idx = 0; found = [];
+    showColour();
+  }
+
+  function paintDots() {
+    const dots = $('dots'); dots.innerHTML = '';
+    order.forEach((c, i) => {
+      const d = document.createElement('span'); d.className = 'dot';
+      if (i < idx) d.style.background = found.includes(c) ? c.fill : 'var(--muted)';
+      if (i === idx) d.style.boxShadow = '0 0 0 2px var(--muted)';
+      dots.appendChild(d);
+    });
+  }
+
+  function showColour() {
+    const c = order[idx];
+    $('t-look').textContent = `Χρώμα ${idx + 1} από ${order.length}`;
+    paintDots();
+    show('look');
+    const cue = $('cue');
+    const paint = () => {
+      $('blob').style.background = c.fill;
+      $('blob').setAttribute('aria-label', 'Χρώμα: ' + c.word);
+      $('colour-word').textContent = c.word.charAt(0).toUpperCase() + c.word.slice(1);
+      $('say').textContent = c.say;
+      cue.classList.remove('changing');
+    };
+    if (setting('motion') === 'none') paint();
+    else { cue.classList.add('changing'); setTimeout(paint, 300); }
+  }
+
+  // Draw the basket with one ball per colour found so far.
+  function drawBasket(svg) {
+    const spots = [[70, 60], [130, 60], [100, 46], [100, 66]];
+    const balls = found.map((c, i) => `<circle cx="${spots[i][0]}" cy="${spots[i][1]}" r="22" fill="${c.fill}" stroke="rgba(0,0,0,0.15)" stroke-width="3"/>`).join('');
+    svg.innerHTML = `<use href="#basket-back"/>${balls}<use href="#basket-front"/>`;
+  }
+
+  function afterColour() {
+    idx++;
+    if (idx >= order.length) show('floor'); else showColour();
+  }
+
+  $('begin').addEventListener('click', begin);
+  $('found').addEventListener('click', () => {
+    const c = order[idx];
+    found.push(c);
+    drawBasket($('basket-got'));
+    $('tip').textContent = TIPS[(found.length - 1) % TIPS.length].replace('{w}', c.word);
+    $('next').textContent = idx + 1 >= order.length ? 'Στο πάτωμα' : 'Επόμενο χρώμα';
+    show('got');
+    chime();
+  });
+  $('skip').addEventListener('click', afterColour);
+  $('next').addEventListener('click', afterColour);
+
+  // ---- Keep the screen on while the screen part runs ----
+  let wake = null;
+  async function keepAwake(on) {
+    try {
+      if (on && !wake && 'wakeLock' in navigator) {
+        wake = await navigator.wakeLock.request('screen');
+        wake.addEventListener('release', () => { wake = null; });
+      } else if (!on && wake) { await wake.release(); wake = null; }
+    } catch (e) { wake = null; /* not supported or refused: the game still works */ }
+  }
+  const AWAKE = ['intro', 'look', 'got', 'floor', 'end'];
+  document.addEventListener('visibilitychange', () => {
+    const active = document.querySelector('.screen.active');
+    if (document.visibilityState === 'visible' && active && AWAKE.includes(active.id)) keepAwake(true);
+  });
+
+  // ---- Offline: this game's own service worker ----
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
+      .then(() => { $('offline-note').hidden = false; }).catch(() => {});
+  }
+
+  // ---- Navigation ----
+  function show(id) {
+    keepAwake(AWAKE.includes(id));
+    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', id === 'dark' ? '#1a1b1a' : '#f4f1e8');
+    const focusable = $(id).querySelector('button:not([hidden])');
+    if (focusable) focusable.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go)));
+  $('home').addEventListener('click', () => show('start'));
+})();
+</script>
+</body>
+</html>
