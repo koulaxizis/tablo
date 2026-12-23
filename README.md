@@ -7,3 +7,9 @@ Contact: koulaxizis@glarolykoi.net
 ## Prototype: «Σταμάτα και Πάμε»
 
 `/el/stamata/` is a first prototype of a calm self-regulation game for a child aged 4 to 6 and a parent (Greek only, `noindex`, not linked from the home page yet). Printable cards for the off-screen round are at `/el/stamata/kartes/`. No data is collected; the only stored item is the settings choice, in the browser's localStorage.
+
+## Offline games and mobile install
+
+Each game folder has its own service worker (`sw.js`, scope = the game's folder), a `manifest.webmanifest` and icons, so a game opens without internet after the first visit and can be added to a phone's home screen. For a new game, copy `el/stamata/sw.js` and `manifest.webmanifest`, then change `GAME`, `VERSION`, `FILES` and the names. Bump `VERSION` whenever a listed file changes.
+
+Game caches are named `tablo-game-<game>-v<n>`. The root `/sw.js` is only a cleanup worker for visitors of the old app: it deletes every other cache and unregisters itself, but leaves `tablo-game-*` caches alone.

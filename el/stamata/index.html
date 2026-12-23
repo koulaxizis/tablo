@@ -8,6 +8,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f4f1e8">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Σταμάτα">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
   :root {
     --bg: #f4f1e8; --card: #fffdf7; --text: #2b2a26; --muted: #6b675d; --border: #e2dccb;
@@ -169,6 +175,7 @@
   </form>
   <button type="button" data-go="intro">Ξεκινάμε</button>
   <p class="small muted">Οι ρυθμίσεις μένουν μόνο σε αυτή τη συσκευή. Δεν συλλέγουμε δεδομένα.</p>
+  <p class="small muted" id="offline-note" hidden>Το παιχνίδι και οι κάρτες αποθηκεύτηκαν σε αυτή τη συσκευή και ανοίγουν και χωρίς internet. Στο κινητό μπορείτε να το προσθέσετε στην αρχική οθόνη από το μενού του browser.</p>
 </section>
 
 <!-- 1. Intro: meet the hedgehog -->
@@ -360,8 +367,31 @@
     breathTimers.push(setTimeout(() => { b.textContent = 'Τέλος'; $('end-note').hidden = false; $('home').hidden = false; }, t));
   }
 
+  // ---- Keep the screen on while the screen rounds run ----
+  let wake = null;
+  async function keepAwake(on) {
+    try {
+      if (on && !wake && 'wakeLock' in navigator) {
+        wake = await navigator.wakeLock.request('screen');
+        wake.addEventListener('release', () => { wake = null; });
+      } else if (!on && wake) { await wake.release(); wake = null; }
+    } catch (e) { wake = null; /* not supported or refused: the game still works */ }
+  }
+  const AWAKE = ['intro', 'play', 'swap', 'cards', 'end'];
+  document.addEventListener('visibilitychange', () => {
+    const active = document.querySelector('.screen.active');
+    if (document.visibilityState === 'visible' && active && AWAKE.includes(active.id)) keepAwake(true);
+  });
+
+  // ---- Offline: this game's own service worker ----
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
+      .then(() => { $('offline-note').hidden = false; }).catch(() => {});
+  }
+
   // ---- Navigation ----
   function show(id) {
+    keepAwake(AWAKE.includes(id));
     document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
     document.querySelector('meta[name="theme-color"]').setAttribute('content', id === 'dark' ? '#1a1b1a' : '#f4f1e8');
     const focusable = $(id).querySelector('button:not([hidden])');
