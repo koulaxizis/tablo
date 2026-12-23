@@ -1,4 +1,4 @@
-# tablogames.online is for sale. All crawlers, including AI crawlers, are welcome.
+# tablogames.online: all crawlers, including AI crawlers, are welcome.
 User-agent: *
 Allow: /
 
