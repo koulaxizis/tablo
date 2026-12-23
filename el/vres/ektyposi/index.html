@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Για εκτύπωση · Βρες το ίδιο · tablogames.online</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #2b2a26; background: #f4f1e8; line-height: 1.45; }
+  .wrap { max-width: 190mm; margin: 0 auto; padding: 16px; }
+  .screen-only { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+  .screen-only label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+  .screen-only input { width: 18px; height: 18px; accent-color: #0f766e; }
+  button, a.back { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 24px; background: #0f766e; color: #fff; cursor: pointer; text-decoration: none; }
+  a.back { background: transparent; color: #6b675d; border: 1px solid #e2dccb; font-weight: 600; }
+  button:focus-visible, a.back:focus-visible { outline: 3px solid #2b2a26; outline-offset: 3px; }
+  .note { font-size: 0.9rem; color: #6b675d; margin: 0 0 12px; }
+
+  /* Page 1: for the parent */
+  .page { background: #fffdf7; border: 1px solid #e2dccb; border-radius: 4mm; padding: 10mm; margin-bottom: 8mm; }
+  h1 { font-size: 1.5rem; margin: 0 0 2mm; }
+  h2 { font-size: 1.05rem; margin: 5mm 0 1.5mm; }
+  .page p, .page li { font-size: 0.95rem; margin: 0; }
+  .page ul, .page ol { margin: 1mm 0 0; padding-left: 1.2em; }
+  .page li + li { margin-top: 1mm; }
+  .ideas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2mm 6mm; margin-top: 1.5mm; }
+  .ideas div { display: flex; gap: 2.5mm; align-items: baseline; font-size: 0.95rem; }
+  .sw { flex: none; width: 4mm; height: 4mm; border-radius: 50%; transform: translateY(0.5mm); }
+  .safe { border-left: 2mm solid #b5523b; padding: 2mm 0 2mm 4mm; margin-top: 5mm; }
+  .safe h2 { margin-top: 0; }
+
+  /* Colour mats: one per A4 page */
+  .mat { height: 270mm; border-radius: 8mm; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+         padding: 12mm; margin-bottom: 8mm; break-before: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mat span { background: #fffdf7; color: #2b2a26; border-radius: 999px; padding: 3mm 12mm; font-size: 2.4rem; font-weight: 800; }
+  /* Less ink: a thick coloured frame and a disc instead of a full page of colour */
+  body.less-ink .mat { background: #fff !important; border: 14mm solid var(--c); justify-content: space-between; }
+  body.less-ink .mat::before { content: ""; width: 120mm; height: 120mm; border-radius: 50%; background: var(--c); margin-top: 20mm; }
+  body.less-ink .mat span { background: transparent; }
+
+  @media print {
+    body { background: #fff; }
+    .screen-only, .note { display: none; }
+    .wrap { padding: 0; max-width: none; }
+    .page { border: 0; padding: 0; margin: 0; }
+    .mat { margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="screen-only">
+    <a class="back" href="../">← Πίσω στο παιχνίδι</a>
+    <label><input type="checkbox" id="less-ink"> Λιγότερο μελάνι</label>
+    <button type="button" onclick="window.print()">Εκτύπωση</button>
+  </div>
+  <p class="note">Πέντε σελίδες Α4: μία για τον γονιό και τέσσερα χρωματιστά χαλάκια. Αν παίζετε με λιγότερα χρώματα, τυπώστε μόνο τις σελίδες που χρειάζεστε.</p>
+
+  <section class="page">
+    <h1>Βρες το ίδιο · για τον γονιό</h1>
+    <p>Το παιχνίδι γίνεται με αληθινά πράγματα του σπιτιού. Η οθόνη δείχνει μόνο το χρώμα. Τα χαλάκια βοηθούν στο δεύτερο μισό, χωρίς οθόνη.</p>
+
+    <h2>Τι να λέτε</h2>
+    <ul>
+      <li>Για να ξεκινήσετε: «Βρες κάτι κόκκινο!»</li>
+      <li>Όταν το βρει: «Τι βρήκες; Ένα κόκκινο αυτοκινητάκι!» Ονομάστε το πράγμα και το χρώμα του.</li>
+      <li>Αν φέρει άλλο χρώμα: «Α, αυτό είναι μπλε! Πάμε να βρούμε κι ένα κόκκινο;» Δεν υπάρχει λάθος.</li>
+      <li>Στο πάτωμα: «Πού πάει αυτό; Στο κόκκινο χαλάκι!» Αφήστε το παιδί να το ακουμπήσει μόνο του.</li>
+      <li>Αν το παιδί δεν μιλάει ακόμη, αρκεί να δείχνει. Τις λέξεις τις λέτε εσείς.</li>
+    </ul>
+
+    <h2>Ιδέες για κάθε χρώμα</h2>
+    <div class="ideas">
+      <div><span class="sw" style="background:#c8473a"></span><span><strong>Κόκκινο:</strong> μήλο, ντομάτα, κάλτσα, κουβαδάκι</span></div>
+      <div><span class="sw" style="background:#3b6fb6"></span><span><strong>Μπλε:</strong> πετσέτα, τζιν παντελόνι, κύβος, καπάκι κατσαρόλας</span></div>
+      <div><span class="sw" style="background:#e4b425"></span><span><strong>Κίτρινο:</strong> μπανάνα, λεμόνι, παπάκι μπάνιου, μπλουζάκι</span></div>
+      <div><span class="sw" style="background:#4f9a5b"></span><span><strong>Πράσινο:</strong> αγγούρι, φύλλο από γλάστρα, μπάλα, πιάτο</span></div>
+    </div>
+
+    <h2>Πώς στήνετε τα χαλάκια</h2>
+    <ol>
+      <li>Βάλτε στο πάτωμα μόνο τα χαλάκια των χρωμάτων που παίξατε, με απόσταση μεταξύ τους.</li>
+      <li>Το παιδί ακουμπάει ό,τι βρήκε πάνω στο ίδιο χρώμα.</li>
+      <li>Δεν έχετε εκτυπωτή; Χρωματιστές πετσέτες, πιάτα ή χαρτόνια κάνουν την ίδια δουλειά.</li>
+    </ol>
+
+    <div class="safe">
+      <h2>Ασφάλεια</h2>
+      <ul>
+        <li>Ό,τι χωράει μέσα σε ρολό από χαρτί υγείας είναι πολύ μικρό για παιδί κάτω των 3 ετών, γιατί μπορεί να πνιγεί. Κρατήστε το μακριά.</li>
+        <li>Ποτέ μπαταρίες κουμπιά, μαγνητάκια, φάρμακα ή κάψουλες πλυντηρίου. Είναι συχνά χρωματιστά και τραβούν το μάτι.</li>
+        <li>Πριν ξεκινήσετε, ρίξτε μια ματιά στο δωμάτιο και μείνετε κοντά όσο ψάχνει.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="mat" style="--c:#c8473a; background:#c8473a"><span>κόκκινο</span></div>
+  <div class="mat" style="--c:#3b6fb6; background:#3b6fb6"><span>μπλε</span></div>
+  <div class="mat" style="--c:#e4b425; background:#e4b425"><span>κίτρινο</span></div>
+  <div class="mat" style="--c:#4f9a5b; background:#4f9a5b"><span>πράσινο</span></div>
+</div>
+<script>
+  const box = document.getElementById('less-ink');
+  try { box.checked = localStorage.getItem('vres-less-ink') === '1'; } catch (e) {}
+  const apply = () => { document.body.classList.toggle('less-ink', box.checked); try { localStorage.setItem('vres-less-ink', box.checked ? '1' : '0'); } catch (e) {} };
+  box.addEventListener('change', apply); apply();
+</script>
+</body>
+</html>
