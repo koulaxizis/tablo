@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Διάβασε μαζί μου · πρωτότυπο · tablogames.online</title>
+<meta name="description" content="Πρωτότυπο: μια μικρή ιστορία για παιδί 2 έως 5 ετών και γονιό, που δείχνει στον γονιό έναν τρόπο να διαβάζει με ερωτήσεις και μετά περνά σε χάρτινο βιβλίο.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Διάβασε μαζί μου">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root {
+    --bg: #f4f1e8; --card: #fffdf7; --text: #2b2a26; --muted: #6b675d; --border: #e2dccb; --accent: #0f766e;
+    --t: 300ms;
+  }
+  body.no-motion { --t: 0ms; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .screen { display: none; min-height: 100vh; min-height: 100dvh; flex-direction: column; align-items: center;
+            justify-content: center; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); text-align: center; gap: 18px; }
+  .screen.active { display: flex; animation: fade var(--t) ease-out; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.5rem, 5vw, 2.1rem); margin: 0; }
+  p { margin: 0; max-width: 34em; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.9rem; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px;
+           max-width: 520px; width: 100%; text-align: left; }
+  .panel ol, .panel ul { margin: 6px 0 0; padding-left: 1.3em; }
+  .panel li + li { margin-top: 4px; }
+  .panel a { color: var(--accent); }
+  fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+  legend { font-weight: 700; margin-bottom: 6px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choices label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border);
+                   border-radius: 999px; padding: 8px 14px; cursor: pointer; background: var(--bg); min-height: 44px; }
+  .choices input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; flex: none; }
+  .choices label:has(input:checked) { border-color: var(--accent); background: #e3f1ee; }
+  .choices label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button {
+    font: inherit; font-weight: 700; font-size: 1.15rem; border: 0; border-radius: 999px; cursor: pointer;
+    padding: 16px 34px; min-height: 56px; background: var(--accent); color: #fff;
+  }
+  button.quiet { background: transparent; color: var(--muted); border: 1px solid var(--border); font-weight: 600; font-size: 1rem; padding: 10px 20px; min-height: 44px; }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .cover { width: min(300px, 70vw); height: auto; }
+
+  /* Four steps */
+  .steps { list-style: none; padding: 0 !important; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; }
+  .steps li + li { margin-top: 10px !important; }
+  .steps li::before { content: counter(s); width: 30px; height: 30px; border-radius: 50%; background: #e3f1ee; color: var(--accent);
+                      font-weight: 800; display: grid; place-items: center; }
+
+  /* Story page */
+  #page { justify-content: space-between; gap: 12px; }
+  .top { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 640px; gap: 10px; }
+  .dots { display: flex; gap: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--border); }
+  .dot.on { background: var(--accent); }
+  .book { width: 100%; max-width: 640px; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: opacity var(--t) ease; }
+  .book.changing { opacity: 0; }
+  .picture { width: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 8px; }
+  .picture svg { display: block; margin: 0 auto; max-width: 100%; width: auto; height: min(40vh, 60vw); }
+  .story-text { font-size: clamp(1.2rem, 4.6vw, 1.8rem); font-weight: 650; line-height: 1.4; max-width: 24em; }
+  .ask { width: 100%; max-width: 640px; text-align: left; background: #e3f1ee; border-radius: 16px; padding: 12px 16px; font-size: 1rem; }
+  .ask strong { display: block; color: var(--accent); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+  .ask ul { margin: 0; padding-left: 1.2em; }
+  .ask li + li { margin-top: 4px; }
+  .ask .wait { margin-top: 6px; font-size: 0.88rem; color: var(--muted); }
+  body.hide-ask .ask ul, body.hide-ask .ask .wait { display: none; }
+  .ask button.quiet { padding: 4px 12px; min-height: 36px; font-size: 0.9rem; float: right; margin: -2px 0 0 8px; background: var(--card); }
+  .nav button { padding-left: 24px; padding-right: 24px; }
+  .nav { display: flex; gap: 12px; justify-content: center; width: 100%; }
+
+  /* Screen off */
+  #dark { background: #1a1b1a; color: #8f938e; }
+  #dark button { background: #2b2d2b; color: #c9ccc7; }
+
+  /* Sources, same format as the other games */
+  .sources, .further { max-width: 520px; width: 100%; text-align: left; font-size: 0.88rem; color: var(--muted); }
+  .sources summary, .further summary { cursor: pointer; font-weight: 600; padding: 10px 0; min-height: 44px; }
+  .sources summary:focus-visible, .further summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .sources ul, .further ul { margin: 4px 0 8px; padding-left: 1.2em; }
+  .sources li + li, .further li + li { margin-top: 6px; }
+  .sources a, .further a { color: inherit; }
+  .sources .disclaimer, .further .disclaimer { margin-top: 8px; font-style: italic; }
+
+  .proto { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700;
+           letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
+  body[data-screen="dark"] .proto, body[data-screen="page"] .proto { display: none; }
+  @media (max-height: 760px) { .picture svg { height: min(30vh, 60vw); } #page { gap: 8px; padding-top: 14px; } .story-text { font-size: 1.2rem; } .ask { font-size: 0.92rem; padding: 10px 14px; } .ask .wait { font-size: 0.82rem; } }
+  @media (max-height: 600px) { .picture svg { height: 22vh; } .ask .wait { display: none; } #page { padding-bottom: 12px; } .story-text { font-size: 1.1rem; } .top { font-size: 0.85rem; } }
+</style>
+</head>
+<body>
+<div class="proto" aria-hidden="true">Πρωτότυπο</div>
+
+<!-- 0. Start: for the parent -->
+<section class="screen active" id="start" aria-labelledby="t-start">
+  <h1 id="t-start">Διάβασε μαζί μου</h1>
+  <p class="muted">Μια μικρή ιστορία για παιδί 2 έως 5 ετών και γονιό, και μετά ένα χάρτινο βιβλίο. Περίπου 10 λεπτά.</p>
+  <div class="panel">
+    <strong>Για τον γονιό, πριν ξεκινήσετε</strong>
+    <ol>
+      <li>Το σημαντικό δεν είναι αυτή η ιστορία. Είναι ο τρόπος που διαβάζετε: με ερωτήσεις, παύσεις και κουβέντα.</li>
+      <li>Η οθόνη δείχνει την εικόνα και το κείμενο. Εσείς διαβάζετε δυνατά. Κάτω από κάθε σελίδα έχει μια ιδέα για ερώτηση, μόνο για εσάς.</li>
+      <li>Μετά την ιστορία, η οθόνη σβήνει και συνεχίζετε με ένα βιβλίο από το ράφι σας ή με το <a href="ektyposi/">βιβλιαράκι για εκτύπωση</a>.</li>
+      <li>Αν το παιδί θέλει να γυρίσει σελίδα ή να μείνει σε μία εικόνα, ακολουθήστε το.</li>
+    </ol>
+    <p class="small muted" style="margin-top:10px">Εσείς πατάτε τα κουμπιά. Δεν υπάρχει χρόνος, πόντοι ή ήχοι: η δική σας φωνή είναι ο ήχος.</p>
+  </div>
+  <form class="panel" id="settings" onsubmit="return false">
+    <fieldset>
+      <legend>Πώς επικοινωνεί το παιδί τώρα</legend>
+      <div class="choices">
+        <label><input type="radio" name="level" value="point"> Δείχνει, χωρίς λέξεις ακόμη</label>
+        <label><input type="radio" name="level" value="words" checked> Λίγες λέξεις (συχνά 2 έως 3 ετών)</label>
+        <label><input type="radio" name="level" value="talk"> Μικρές προτάσεις (συχνά 4 έως 5 ετών)</label>
+      </div>
+    </fieldset>
+    <fieldset style="margin-bottom:0">
+      <legend>Κίνηση στην οθόνη</legend>
+      <div class="choices">
+        <label><input type="radio" name="motion" value="soft" checked> Απαλή</label>
+        <label><input type="radio" name="motion" value="none"> Καθόλου</label>
+      </div>
+    </fieldset>
+  </form>
+  <button type="button" data-go="how">Ξεκινάμε</button>
+  <details class="sources">
+    <summary>Σε τι βασίζεται αυτό το παιχνίδι</summary>
+    <p>Το παιχνίδι σχεδιάστηκε με βάση έρευνες για την κοινή ανάγνωση βιβλίου, τη «διαλογική ανάγνωση» και την οθόνη στα μικρά παιδιά. Τα στοιχεία είναι μικτά και τα λέμε όπως είναι.</p>
+    <ul>
+      <li>Το απλό διάβασμα βιβλίου μαζί έχει μικρό όφελος για τη γλώσσα. Όταν συγκρίνεται με άλλη κοινή δραστηριότητα, η διαφορά είναι σχεδόν μηδενική. Δηλαδή ένα κοινό βιβλίο του ραφιού κάνει την ίδια δουλειά με μια οθόνη. Γι' αυτό η ιστορία εδώ είναι σύντομη και το παιχνίδι τελειώνει σε χάρτινο βιβλίο (54 μελέτες, 5.569 παιδιά, μικρό όφελος). <a href="https://hira.hope.ac.uk/3756/1/Noble%20et%20al.%20%282019%29.pdf" target="_blank" rel="noopener">Noble κ.ά. 2019, Educational Research Review</a></li>
+      <li>Όταν οι γονείς μαθαίνουν πώς να μοιράζονται ένα βιβλίο, το παιδί κερδίζει λίγο στη γλώσσα που μιλά και λιγότερο σε αυτή που καταλαβαίνει. Πολύ λίγη εξάσκηση δεν φέρνει σχεδόν τίποτα. Γι' αυτό η οθόνη εδώ μαθαίνει κυρίως στον γονιό έναν τρόπο, που μετά τον χρησιμοποιεί σε κάθε βιβλίο (μέτρια τεκμηρίωση, 19 τυχαιοποιημένες μελέτες, 2.594 παιδιά). <a href="https://www.spi.ox.ac.uk/node/672261" target="_blank" rel="noopener">Dowdall κ.ά. 2020, Child Development</a></li>
+      <li>Τα τέσσερα βήματα (ρωτάω, απαντώ στην απάντηση, προσθέτω λίγες λέξεις, ξαναρωτάω) είναι η «διαλογική ανάγνωση». Σε παιδιά με αναπηρίες έδειξε πιθανά θετικό αποτέλεσμα στον προφορικό λόγο, από δύο μικρές μελέτες με 52 παιδιά (λίγη τεκμηρίωση). <a href="https://ies.ed.gov/ncee/WWC/Docs/InterventionReports/wwc_dialogic_reading_042710.pdf" target="_blank" rel="noopener">What Works Clearinghouse 2010</a></li>
+      <li>Σε 9 αυτιστικά παιδιά προσχολικής ηλικίας, μια προσαρμοσμένη διαλογική ανάγνωση αύξησε αμέσως τη συμμετοχή τους με λόγια και τις λέξεις του βιβλίου που έμαθαν. Δεν αύξησε τα σχόλια ή τις ερωτήσεις που έκαναν μόνα τους (λίγη τεκμηρίωση, μελέτη λίγων παιδιών). <a href="https://experts.umn.edu/en/publications/a-modified-dialogic-reading-intervention-for-preschool-children-w/" target="_blank" rel="noopener">Fleury και Schwartz 2017, Topics in Early Childhood Special Education</a></li>
+      <li>Για παιδιά 2 έως 4 ετών: έως 1 ώρα οθόνη τη μέρα, όσο λιγότερο τόσο καλύτερα, με τον γονιό παρόντα (επίσημη οδηγία). <a href="https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more" target="_blank" rel="noopener">ΠΟΥ 2019</a></li>
+    </ul>
+    <p class="disclaimer">Το παιχνίδι δεν είναι θεραπεία και δεν αντικαθιστά λογοθεραπευτή ή άλλο ειδικό. Οι σύνδεσμοι ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
+  <p class="small muted">Οι ρυθμίσεις μένουν μόνο σε αυτή τη συσκευή. Δεν συλλέγουμε δεδομένα.</p>
+  <p class="small muted" id="offline-note" hidden>Το παιχνίδι και οι σελίδες για εκτύπωση αποθηκεύτηκαν σε αυτή τη συσκευή και ανοίγει και χωρίς internet. Στο κινητό μπορείτε να το προσθέσετε στην αρχική οθόνη από το μενού του browser.</p>
+</section>
+
+<!-- 1. How to read: four steps for the parent -->
+<section class="screen" id="how" aria-labelledby="t-how">
+  <h2 id="t-how">Τέσσερα μικρά βήματα</h2>
+  <p class="muted">Για εσάς. Θα τα χρησιμοποιήσετε στην ιστορία και μετά σε κάθε βιβλίο.</p>
+  <div class="panel">
+    <ol class="steps">
+      <li><span><strong>Ρωτήστε</strong> κάτι για την εικόνα, και περιμένετε ήσυχα μέχρι 5 δευτερόλεπτα.</span></li>
+      <li><span><strong>Απαντήστε στην απάντηση:</strong> «Ναι!» ή, αν δεν είναι έτσι, πείτε απλά το σωστό. Ένα δείξιμο ή μια ματιά μετράει κι αυτό ως απάντηση.</span></li>
+      <li><span><strong>Προσθέστε μία ή δύο λέξεις:</strong> αν πει «μήλο», πείτε «ένα κόκκινο μήλο».</span></li>
+      <li><span><strong>Ξαναρωτήστε</strong> αργότερα το ίδιο, για να το πει κι εκείνο.</span></li>
+    </ol>
+  </div>
+  <p class="muted small">Καθίστε δίπλα δίπλα, με την οθόνη μπροστά και στους δύο.</p>
+  <button type="button" id="begin">Ανοίγουμε την ιστορία</button>
+</section>
+
+<!-- 2. Story pages -->
+<section class="screen" id="page" aria-labelledby="t-page">
+  <div class="top">
+    <span id="t-page" class="muted" style="font-weight:600"></span>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+  <div class="book" id="book" aria-live="polite">
+    <div class="picture" id="picture"></div>
+    <p class="story-text" id="story-text"></p>
+  </div>
+  <aside class="ask" aria-label="Για τον γονιό">
+    <button type="button" class="quiet" id="toggle-ask" aria-expanded="true">Κρύψε</button>
+    <strong>Για εσάς</strong>
+    <ul id="ask-list"></ul>
+    <p class="wait" id="wait"></p>
+  </aside>
+  <div class="nav">
+    <button type="button" class="quiet" id="prev">Πίσω</button>
+    <button type="button" id="next">Επόμενη σελίδα</button>
+  </div>
+</section>
+
+<!-- 3. Off screen: a paper book -->
+<section class="screen" id="paper" aria-labelledby="t-paper">
+  <h2 id="t-paper">Τώρα ένα χάρτινο βιβλίο</h2>
+  <div class="panel">
+    <ol>
+      <li>Αφήστε το παιδί να διαλέξει ένα βιβλίο από το ράφι, ή πιάστε το <a href="ektyposi/">βιβλιαράκι του σκαντζόχοιρου</a> αν το τυπώσατε.</li>
+      <li>Το παιδί κρατά το βιβλίο και γυρίζει τις σελίδες. Δεν χρειάζεται να διαβάσετε όλες τις λέξεις.</li>
+      <li>Κάντε τα ίδια τέσσερα βήματα: ρωτάτε, απαντάτε στην απάντηση, προσθέτετε λίγες λέξεις, ξαναρωτάτε.</li>
+      <li>Αν δεν έχει διάθεση για βιβλίο, παίξτε την ιστορία: το παιδί είναι ο σκαντζόχοιρος, μια μπάλα πάνω σε μια καρέκλα είναι το μήλο, κι εσείς φυσάτε σαν αέρας.</li>
+    </ol>
+  </div>
+  <button type="button" data-go="dark">Σβήνουμε την οθόνη</button>
+</section>
+
+<section class="screen" id="dark" aria-labelledby="t-dark">
+  <p id="t-dark">Η οθόνη ξεκουράζεται. Διαβάστε μαζί με το χάρτινο βιβλίο.</p>
+  <button type="button" data-go="end">Τελειώσαμε</button>
+</section>
+
+<!-- 4. Calm end: the book goes back -->
+<section class="screen" id="end" aria-labelledby="t-end">
+  <div class="cover" id="end-picture"></div>
+  <h2 id="t-end">Το βιβλίο πάει για ύπνο</h2>
+  <p style="font-size:1.15rem">Κλείστε το βιβλίο μαζί και αφήστε το παιδί να το βάλει στη θέση του.</p>
+  <p class="muted">Τέλος για σήμερα. Αύριο μπορείτε να διαβάσετε το ίδιο βιβλίο ξανά: τα μικρά παιδιά μαθαίνουν από την επανάληψη.</p>
+  <button type="button" class="quiet" id="home">Πίσω στην αρχή</button>
+  <details class="further">
+    <summary>Για τον γονιό: θέλετε να μάθετε περισσότερα;</summary>
+    <ul>
+      <li><a href="ektyposi/">Οδηγός για τον γονιό και σελιδοδείκτες με ερωτήσεις</a>, για εκτύπωση, για να τους βάλετε μέσα σε όποιο βιβλίο διαβάζετε.</li>
+      <li><a href="https://ies.ed.gov/ncee/WWC/Docs/InterventionReports/wwc_dialogic_reading_042710.pdf" target="_blank" rel="noopener">What Works Clearinghouse</a>: τι είναι η διαλογική ανάγνωση και τι βρήκαν οι μελέτες (στα αγγλικά).</li>
+      <li><a href="https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-2-3-years.html" target="_blank" rel="noopener">CDC</a>: τι κάνουν τα παιδιά 2 έως 3 ετών και πώς να παίζετε μαζί τους (στα αγγλικά).</li>
+      <li><a href="https://www.healthychildren.org/English/family-life/media/Pages/How-to-Make-a-Family-Media-Use-Plan.aspx" target="_blank" rel="noopener">Αμερικανική Ακαδημία Παιδιατρικής</a>: πώς να φτιάξετε ένα οικογενειακό πλάνο για τις οθόνες (στα αγγλικά).</li>
+    </ul>
+    <p class="disclaimer">Αν σας ανησυχεί πώς μιλά το παιδί, μιλήστε με τον παιδίατρο ή με λογοθεραπευτή. Οι σύνδεσμοι ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
+</section>
+
+<script src="story.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const store = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+  const { PAGES, COVER } = window.DIAVASE;
+  const WAIT = {
+    point: 'Κάθε ματιά, δείξιμο ή ήχος μετράει ως απάντηση. Πείτε εσείς τη λέξη.',
+    words: 'Περιμένετε λίγο. Αν πει μία λέξη, πείτε τη ξανά με μία λέξη παραπάνω.',
+    talk:  'Δεν υπάρχει λάθος απάντηση. Ό,τι πει, συνεχίστε την κουβέντα με μια ακόμα ερώτηση.',
+  };
+
+  // ---- Settings (kept on this device only) ----
+  const form = $('settings');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saved = (() => { try { return JSON.parse(store && store.getItem('diavase-settings')) || {}; } catch (e) { return {}; } })();
+  if (!saved.motion && reduce) saved.motion = 'none';
+  for (const [k, v] of Object.entries(saved)) {
+    const el = form.querySelector(`input[name="${k}"][value="${v}"]`);
+    if (el) el.checked = true;
+  }
+  const setting = (k) => form.querySelector(`input[name="${k}"]:checked`).value;
+  function applySettings() {
+    document.body.classList.toggle('no-motion', setting('motion') === 'none');
+    try { store && store.setItem('diavase-settings', JSON.stringify({ level: setting('level'), motion: setting('motion') })); } catch (e) {}
+  }
+  form.addEventListener('change', applySettings);
+  applySettings();
+
+  // ---- Story ----
+  let idx = 0;
+  function paintDots() {
+    const dots = $('dots'); dots.innerHTML = '';
+    PAGES.forEach((p, i) => { const d = document.createElement('span'); d.className = 'dot' + (i <= idx ? ' on' : ''); dots.appendChild(d); });
+  }
+  function showPage(i) {
+    idx = i;
+    const p = PAGES[idx];
+    const level = setting('level');
+    $('t-page').textContent = `Σελίδα ${idx + 1} από ${PAGES.length}`;
+    paintDots();
+    $('prev').hidden = idx === 0;
+    $('next').textContent = idx === PAGES.length - 1 ? 'Τέλος ιστορίας' : 'Επόμενη σελίδα';
+    const book = $('book');
+    const paint = () => {
+      $('picture').innerHTML = p.picture;
+      $('story-text').textContent = p.text;
+      $('ask-list').innerHTML = p.ask[level].map((q) => `<li>${q}</li>`).join('');
+      $('wait').textContent = WAIT[level];
+      book.classList.remove('changing');
+    };
+    if (setting('motion') === 'none' || !$('page').classList.contains('active')) { show('page'); paint(); }
+    else { book.classList.add('changing'); setTimeout(paint, 300); }
+  }
+  $('begin').addEventListener('click', () => showPage(0));
+  $('next').addEventListener('click', () => { if (idx < PAGES.length - 1) showPage(idx + 1); else show('paper'); });
+  $('prev').addEventListener('click', () => { if (idx > 0) showPage(idx - 1); });
+  $('toggle-ask').addEventListener('click', (e) => {
+    const hide = document.body.classList.toggle('hide-ask');
+    e.currentTarget.textContent = hide ? 'Δείξε' : 'Κρύψε';
+    e.currentTarget.setAttribute('aria-expanded', String(!hide));
+  });
+  $('end-picture').innerHTML = PAGES[PAGES.length - 1].picture;
+
+  // ---- Keep the screen on while the screen part runs ----
+  let wake = null;
+  async function keepAwake(on) {
+    try {
+      if (on && !wake && 'wakeLock' in navigator) {
+        wake = await navigator.wakeLock.request('screen');
+        wake.addEventListener('release', () => { wake = null; });
+      } else if (!on && wake) { await wake.release(); wake = null; }
+    } catch (e) { wake = null; /* not supported or refused: the game still works */ }
+  }
+  const AWAKE = ['how', 'page', 'paper', 'end'];
+  document.addEventListener('visibilitychange', () => {
+    const active = document.querySelector('.screen.active');
+    if (document.visibilityState === 'visible' && active && AWAKE.includes(active.id)) keepAwake(true);
+  });
+
+  // ---- Offline: this game's own service worker ----
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
+      .then(() => { $('offline-note').hidden = false; }).catch(() => {});
+  }
+
+  // ---- Navigation ----
+  function show(id) {
+    keepAwake(AWAKE.includes(id));
+    const was = document.querySelector('.screen.active');
+    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
+    document.body.dataset.screen = id;
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', id === 'dark' ? '#1a1b1a' : '#f4f1e8');
+    if (!was || was.id !== id) {
+      const focusable = $(id).querySelector('.nav button:not([hidden]):last-child, button:not([hidden]):not(.quiet), button:not([hidden])');
+      if (focusable) focusable.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  }
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go)));
+  $('home').addEventListener('click', () => show('start'));
+})();
+</script>
+</body>
+</html>
