@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Η μέρα μας με εικόνες · πρωτότυπο · tablogames.online</title>
+<meta name="description" content="Πρωτότυπο: κάρτες με εικόνες για τα βήματα της μέρας, για παιδί 3 έως 6 ετών και γονιό. Η οθόνη βοηθά να φτιάξετε τη σειρά και οι κάρτες ζουν στο σπίτι.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Η μέρα μας">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root {
+    --bg: #f4f1e8; --card: #fffdf7; --text: #2b2a26; --muted: #6b675d; --border: #e2dccb; --accent: #0f766e;
+    --done: #e3f1ee; --t: 450ms;
+  }
+  body.no-motion { --t: 0ms; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .screen { display: none; min-height: 100vh; min-height: 100dvh; flex-direction: column; align-items: center;
+            justify-content: center; padding: 34px 16px calc(24px + env(safe-area-inset-bottom)); text-align: center; gap: 16px; }
+  .screen.active { display: flex; animation: fade var(--t) ease-out; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.4rem, 5vw, 2rem); margin: 0; }
+  p { margin: 0; max-width: 34em; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.9rem; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px;
+           max-width: 560px; width: 100%; text-align: left; }
+  .panel ol, .panel ul { margin: 6px 0 0; padding-left: 1.3em; }
+  .panel li + li { margin-top: 4px; }
+  a { color: var(--accent); }
+  fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+  legend { font-weight: 700; margin-bottom: 6px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choices label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border);
+                   border-radius: 999px; padding: 8px 14px; cursor: pointer; background: var(--bg); min-height: 44px; }
+  .choices input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  .choices label:has(input:checked) { border-color: var(--accent); background: var(--done); }
+  .choices label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button {
+    font: inherit; font-weight: 700; font-size: 1.15rem; border: 0; border-radius: 999px; cursor: pointer;
+    padding: 16px 30px; min-height: 56px; background: var(--accent); color: #fff;
+  }
+  button.quiet { background: transparent; color: var(--muted); border: 1px solid var(--border); font-weight: 600; font-size: 1rem; padding: 10px 20px; min-height: 44px; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+
+  /* Routine choice on the start page */
+  .routines { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 560px; width: 100%; }
+  .routine { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 18px;
+             padding: 12px; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 1rem; }
+  .routine .mini { display: flex; gap: 3px; }
+  .routine .mini svg { width: 30px; height: 30px; }
+  .routine.wide { grid-column: span 2; flex-direction: row; justify-content: center; gap: 12px; }
+
+  /* A picture card */
+  .pc { position: relative; width: var(--w, 120px); aspect-ratio: 5 / 6; perspective: 600px; flex: none; }
+  .pc .in { position: absolute; inset: 0; transition: transform var(--t) ease; transform-style: preserve-3d; }
+  .pc.done .in { transform: rotateY(180deg); }
+  .pc .face, .pc .back { position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+                         display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8%; gap: 4%; }
+  .pc .face { background: #fff; border: 2px solid var(--border); }
+  .pc .face svg { width: 78%; height: auto; }
+  .pc .face span { font-weight: 700; font-size: calc(var(--w, 120px) * 0.12); line-height: 1.15; }
+  .pc .back { background: var(--done); border: 2px solid #b9dcd5; transform: rotateY(180deg); color: var(--accent); }
+  .pc .back svg { width: 45%; }
+  .pc .back span { font-weight: 700; font-size: calc(var(--w, 120px) * 0.12); }
+  .pc.now .face { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent); }
+  .tag { display: block; font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; min-height: 1.3em; }
+  .slot.now .tag { color: var(--accent); }
+
+  /* The strip of the day */
+  .strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 640px; }
+  .strip .slot { display: flex; flex-direction: column; align-items: center; }
+
+  /* Edit screen */
+  .panel .seq { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .seq li { display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 6px 8px; }
+  .seq li .n { width: 1.1em; text-align: center; font-weight: 700; color: var(--muted); }
+  .seq li svg { width: 38px; height: 38px; flex: none; }
+  .seq li .lbl { flex: 1; min-width: 0; font-weight: 600; text-align: left; line-height: 1.2; font-size: 0.95rem; }
+  #edit .panel { padding: 14px 12px; }
+  .seq li button { flex: none; background: transparent; color: var(--text); border: 1px solid var(--border); min-height: 44px; min-width: 44px; padding: 0; font-size: 1.1rem; }
+  .lib { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin-top: 8px; }
+  .lib button { background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 12px; padding: 6px 4px; min-height: 0;
+                display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.78rem; font-weight: 600; line-height: 1.15; }
+  .lib button svg { width: 46px; height: 46px; }
+  .lib button[aria-pressed="true"] { border-color: var(--accent); background: var(--done); }
+
+  /* First-then board */
+  .ft { display: flex; gap: 14px; justify-content: center; align-items: stretch; }
+  .ft .slot { display: flex; flex-direction: column; align-items: center; }
+  .ft .slot .tag { font-size: 1.15rem; color: var(--text); }
+  .ft-pick { display: flex; gap: 10px; justify-content: center; }
+  .ft-pick button { background: #fff; color: var(--text); border: 2px dashed var(--border); border-radius: 14px; width: 128px; min-height: 140px;
+                    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px; font-size: 0.95rem; }
+  .ft-pick button.active { border-style: solid; border-color: var(--accent); }
+  .ft-pick button svg { width: 64px; height: 64px; }
+
+  /* The step itself: screen dims, the step happens in the room */
+  #step.dim { background: #1a1b1a; color: #8f938e; }
+  #step.dim .pc .face { background: #2b2d2b; border-color: #3a3d3a; opacity: 0.5; }
+  #step.dim .pc .face span { color: #c9ccc7; }
+  #step.dim button { background: #2b2d2b; color: #c9ccc7; }
+  #step.dim button.quiet { background: transparent; border-color: #3a3d3a; color: #8f938e; }
+
+  .sources, .further { max-width: 560px; width: 100%; text-align: left; font-size: 0.88rem; color: var(--muted); }
+  .sources summary, .further summary { cursor: pointer; font-weight: 600; padding: 10px 0; min-height: 44px; }
+  .sources summary:focus-visible, .further summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .sources ul, .further ul { margin: 4px 0 8px; padding-left: 1.2em; }
+  .sources li + li, .further li + li { margin-top: 6px; }
+  .sources a, .further a { color: inherit; }
+  .sources .disclaimer, .further .disclaimer { margin-top: 8px; font-style: italic; }
+
+  .proto { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700;
+           letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
+  body.dark .proto { display: none; }
+  @media (max-width: 380px) { .routines { grid-template-columns: 1fr; } .routine.wide { grid-column: auto; } }
+</style>
+</head>
+<body>
+<div class="proto" aria-hidden="true">Πρωτότυπο</div>
+
+<!-- 0. Start: for the parent -->
+<section class="screen active" id="start" aria-labelledby="t-start">
+  <h1 id="t-start">Η μέρα μας με εικόνες</h1>
+  <p class="muted">Κάρτες με εικόνες για τα βήματα της μέρας, για παιδί 3 έως 6 ετών και γονιό. Το παιδί βλέπει τι έρχεται μετά, και οι αλλαγές γίνονται πιο εύκολες.</p>
+  <div class="panel">
+    <strong>Για τον γονιό, πριν ξεκινήσετε</strong>
+    <ol>
+      <li>Διαλέξτε ένα κομμάτι της μέρας. Φτιάξτε μια μικρή σειρά, 3 έως 5 κάρτες.</li>
+      <li>Δείξτε τη σειρά στο παιδί και πείτε κάθε λέξη. Βάλτε στο τέλος κάτι που του αρέσει.</li>
+      <li>Σε κάθε βήμα η οθόνη σκουραίνει. Το βήμα γίνεται στο σπίτι, όχι στην οθόνη.</li>
+      <li>Όταν τελειώσει, το παιδί πατά «Έγινε!» και η κάρτα γυρίζει.</li>
+    </ol>
+    <p class="small muted" style="margin-top:10px">Ο στόχος είναι να περάσουν οι κάρτες σε χαρτί. Τυπώστε τις <a href="ektyposi/">κάρτες, το ταμπλό της μέρας και το «Πρώτα… μετά…»</a> (Α4), κρεμάστε τες στο ύψος του παιδιού, και μετά από λίγες μέρες δεν θα χρειάζεστε την οθόνη.</p>
+  </div>
+
+  <div class="routines" role="group" aria-label="Διαλέξτε ένα κομμάτι της μέρας">
+    <button type="button" class="routine" data-routine="morning"><span class="mini" data-mini="morning"></span>Το πρωί μας</button>
+    <button type="button" class="routine" data-routine="evening"><span class="mini" data-mini="evening"></span>Το βράδυ μας</button>
+    <button type="button" class="routine" data-routine="out"><span class="mini" data-mini="out"></span>Βγαίνουμε έξω</button>
+    <button type="button" class="routine" data-routine="own"><span class="mini" data-mini="own"></span>Η δική μας σειρά</button>
+    <button type="button" class="routine wide" id="go-ft"><span class="mini" data-mini="ft"></span><span style="display:flex;flex-direction:column;align-items:flex-start;text-align:left">Πρώτα… μετά…<span class="small muted" style="font-weight:600">για μια δύσκολη αλλαγή</span></span></button>
+  </div>
+
+  <form class="panel" id="settings" onsubmit="return false">
+    <fieldset>
+      <legend>Στο κάθε βήμα</legend>
+      <div class="choices">
+        <label><input type="radio" name="dim" value="on" checked> Η οθόνη σκουραίνει</label>
+        <label><input type="radio" name="dim" value="off"> Μένει ανοιχτή</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Ήχος όταν γυρίζει η κάρτα</legend>
+      <div class="choices">
+        <label><input type="radio" name="sound" value="low" checked> Χαμηλός</label>
+        <label><input type="radio" name="sound" value="off"> Χωρίς ήχο</label>
+      </div>
+    </fieldset>
+    <fieldset style="margin-bottom:0">
+      <legend>Κίνηση στην οθόνη</legend>
+      <div class="choices">
+        <label><input type="radio" name="motion" value="soft" checked> Απαλή</label>
+        <label><input type="radio" name="motion" value="none"> Καθόλου</label>
+      </div>
+    </fieldset>
+  </form>
+
+  <details class="sources">
+    <summary>Σε τι βασίζεται αυτό το παιχνίδι</summary>
+    <p>Οι οπτικές υποστηρίξεις (εικόνες για τη σειρά της μέρας, «πρώτα… μετά…») είναι από τις πιο μελετημένες πρακτικές για αυτιστικά παιδιά. Οι περισσότερες μελέτες είναι μικρές, με λίγα παιδιά η καθεμία.</p>
+    <ul>
+      <li>Μεγάλη ανασκόπηση 972 μελετών για αυτιστικά παιδιά και νέους από τη γέννηση έως τα 22 βρήκε 28 τεκμηριωμένες πρακτικές. Οι οπτικές υποστηρίξεις είναι μία από αυτές (ισχυρή τεκμηρίωση ως πρακτική). <a href="https://ncaep.fpg.unc.edu/sites/ncaep.fpg.unc.edu/files/imce/documents/EBP%20Executive%20Summary.pdf" target="_blank" rel="noopener">Steinbrenner κ.ά. 2020, NCAEP</a></li>
+      <li>Οι οπτικές υποστηρίξεις στηρίζονται σε 104 μελέτες λίγων παιδιών και 2 ομαδικές, και ταιριάζουν και σε παιδιά προσχολικής ηλικίας. Μπορούν να τις χρησιμοποιούν και οι γονείς στο σπίτι. Το «πρώτα… μετά…» είναι μια από αυτές (ισχυρή τεκμηρίωση ως πρακτική). <a href="https://afirm.fpg.unc.edu/wp-content/uploads/Visual-Supports-Brief-Packet.pdf" target="_blank" rel="noopener">AFIRM, Visual Supports 2024</a></li>
+      <li>Ανασκόπηση 16 καλών μελετών με 56 αυτιστικά παιδιά και νέους 3 έως 21 ετών: οι οπτικές σειρές δραστηριοτήτων μπορούν να θεωρούνται τεκμηριωμένη πρακτική, από το νηπιαγωγείο ως την ενηλικίωση (μέτρια τεκμηρίωση, μικρές μελέτες). <a href="https://cbmt.franciscan.edu/wp-content/uploads/sites/32/2021/07/Knight-et-al.-2015_Visual-Schedules.pdf" target="_blank" rel="noopener">Knight κ.ά. 2015, Journal of Autism and Developmental Disorders</a></li>
+      <li>Σε τρία παιδιά προσχολικής ηλικίας χωρίς αυτισμό, με έντονες συμπεριφορές, η οπτική σειρά αύξησε την ενασχόληση με το παιχνίδι και μείωσε τις δύσκολες στιγμές. Δεν πέρασε μόνη της σε νέα μέρη (λίγη τεκμηρίωση, μία μικρή μελέτη). <a href="https://cbmt.franciscan.edu/wp-content/uploads/sites/32/2021/07/Zimmerman-et-al.-2017_Visual-Schedules.pdf" target="_blank" rel="noopener">Zimmerman κ.ά. 2017, Journal of Early Intervention</a></li>
+      <li>Για τις αλλαγές, οι εικόνες μόνες τους δεν έφτασαν σε δύο εξάχρονα αυτιστικά παιδιά. Βοήθησαν όταν οι μεγάλοι έμεναν ήρεμοι και σταθεροί και επαινούσαν τις καλές στιγμές. Γι' αυτό εδώ οι κάρτες είναι βοήθημα του γονιού, όχι κανόνας (λίγη τεκμηρίωση, δύο παιδιά). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2695333/" target="_blank" rel="noopener">Waters κ.ά. 2009, Journal of Applied Behavior Analysis</a></li>
+    </ul>
+    <p class="disclaimer">Το παιχνίδι δεν είναι θεραπεία και δεν αντικαθιστά ειδικό. Αν το παιδί σας παρακολουθείται από εργοθεραπευτή ή ειδικό παιδαγωγό, δείξτε του τις κάρτες. Οι σύνδεσμοι ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
+  <p class="small muted">Οι σειρές και οι ρυθμίσεις μένουν μόνο σε αυτή τη συσκευή. Δεν συλλέγουμε δεδομένα.</p>
+  <p class="small muted" id="offline-note" hidden>Το παιχνίδι και οι σελίδες για εκτύπωση αποθηκεύτηκαν σε αυτή τη συσκευή και ανοίγουν και χωρίς internet. Στο κινητό μπορείτε να το προσθέσετε στην αρχική οθόνη από το μενού του browser.</p>
+</section>
+
+<!-- 1. Edit the sequence (parent) -->
+<section class="screen" id="edit" aria-labelledby="t-edit" style="justify-content:flex-start">
+  <h2 id="t-edit"></h2>
+  <div class="panel">
+    <p class="small muted" style="margin-bottom:8px">Η σειρά, από πάνω προς τα κάτω. 3 έως 5 κάρτες φτάνουν για αρχή. Αλλάξτε τη θέση με τα βελάκια. Για να βάλετε ή να βγάλετε μια κάρτα, πατήστε την από κάτω.</p>
+    <ol class="seq" id="seq"></ol>
+    <p class="small muted" id="seq-note" style="margin-top:8px"></p>
+  </div>
+  <div class="row">
+    <button type="button" id="to-show">Δείξτε τη σειρά στο παιδί</button>
+  </div>
+  <div class="panel">
+    <strong>Προσθέστε κάρτα</strong>
+    <div class="lib" id="lib"></div>
+  </div>
+  <div class="row">
+    <a href="ektyposi/?mine=1" class="small">Τυπώστε αυτή τη σειρά</a>
+    <button type="button" class="quiet" data-go="start">Πίσω</button>
+  </div>
+</section>
+
+<!-- 1b. First-then picker (parent) -->
+<section class="screen" id="ftedit" aria-labelledby="t-ftedit" style="justify-content:flex-start">
+  <h2 id="t-ftedit">Πρώτα… μετά…</h2>
+  <p class="muted">Πρώτα αυτό που πρέπει να γίνει. Μετά κάτι που αρέσει στο παιδί.</p>
+  <div class="ft-pick">
+    <button type="button" id="ft-a" class="active"><strong>Πρώτα</strong><span id="ft-a-in" class="small muted">διαλέξτε</span></button>
+    <button type="button" id="ft-b"><strong>Μετά</strong><span id="ft-b-in" class="small muted">διαλέξτε</span></button>
+  </div>
+  <button type="button" id="ft-go" disabled>Δείξτε το στο παιδί</button>
+  <div class="panel">
+    <strong id="ft-which">Διαλέξτε το «Πρώτα»</strong>
+    <div class="lib" id="ft-lib"></div>
+  </div>
+  <div class="row">
+    <a href="ektyposi/#ft" class="small">Τυπώστε το ταμπλό «Πρώτα… μετά…»</a>
+    <button type="button" class="quiet" data-go="start">Πίσω</button>
+  </div>
+</section>
+
+<!-- 2. Show the strip to the child -->
+<section class="screen" id="show" aria-labelledby="t-show">
+  <h2 id="t-show"></h2>
+  <p class="muted" id="show-say"></p>
+  <div id="board" aria-live="polite"></div>
+  <p class="small muted" id="show-tip" style="max-width:30em"></p>
+  <div class="row" style="flex-direction:column">
+    <button type="button" id="go-step"></button>
+    <button type="button" class="quiet" id="stop">Σταματάμε για τώρα</button>
+  </div>
+</section>
+
+<!-- 3. The step: happens in the room -->
+<section class="screen dim" id="step" aria-labelledby="t-step">
+  <p class="small" id="t-step">Τώρα:</p>
+  <div id="step-card"></div>
+  <p class="small" id="step-say" style="max-width:24em"></p>
+  <button type="button" id="done">Έγινε!</button>
+  <button type="button" class="quiet" id="stop2">Σταματάμε για τώρα</button>
+</section>
+
+<!-- 4. Calm end -->
+<section class="screen" id="end" aria-labelledby="t-end">
+  <div id="end-board"></div>
+  <h2 id="t-end">Τελειώσαμε!</h2>
+  <p style="font-size:1.15rem" id="end-say"></p>
+  <div class="panel">
+    <strong>Από την οθόνη στο σπίτι</strong>
+    <ul>
+      <li>Κάντε την ίδια σειρά για λίγες μέρες, με τις ίδιες λέξεις. Η επανάληψη είναι που βοηθά.</li>
+      <li>Τυπώστε τις κάρτες και κολλήστε τες στο ταμπλό της μέρας, στο ύψος του παιδιού. Όταν τελειώνει ένα βήμα, το παιδί βάζει την κάρτα στον φάκελο «Τελείωσε».</li>
+      <li>Πριν από μια αλλαγή, δείξτε την επόμενη κάρτα και πείτε «σε λίγο». Δώστε στο παιδί την κάρτα να την πάει εκεί που θα γίνει το βήμα.</li>
+      <li>Όταν οι χάρτινες κάρτες δουλεύουν, η οθόνη δεν χρειάζεται πια.</li>
+    </ul>
+    <p class="small muted" style="margin-top:8px"><a href="ektyposi/?mine=1">Κάρτες και ταμπλό για εκτύπωση</a></p>
+  </div>
+  <button type="button" class="quiet" id="home">Πίσω στην αρχή</button>
+  <details class="further">
+    <summary>Για τον γονιό: θέλετε να μάθετε περισσότερα;</summary>
+    <ul>
+      <li><a href="https://afirm.fpg.unc.edu/wp-content/uploads/Visual-Supports-Brief-Packet.pdf" target="_blank" rel="noopener">AFIRM</a>: οδηγός για τις οπτικές υποστηρίξεις, με βήματα και έτοιμα φύλλα (στα αγγλικά).</li>
+      <li><a href="https://www.cdc.gov/child-development/positive-parenting-tips/preschooler-3-5-years.html" target="_blank" rel="noopener">CDC</a>: τι κάνουν τα παιδιά 3 έως 5 ετών και πώς να τα βοηθάτε (στα αγγλικά).</li>
+      <li><a href="https://www.cdc.gov/adhd/articles/behavior-therapy-first-young-children.html" target="_blank" rel="noopener">CDC</a>: γιατί για τα μικρά παιδιά με ΔΕΠΥ προτείνεται πρώτα εκπαίδευση των γονιών, με σταθερές ρουτίνες (στα αγγλικά).</li>
+    </ul>
+    <p class="disclaimer">Οι σύνδεσμοι ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
+</section>
+
+<script src="cards.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const { CARDS, PRESETS, byId, svg } = window.MeraCards;
+  const store = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+  const load = (k, d) => { try { const v = JSON.parse(store && store.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const save = (k, v) => { try { store && store.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const MAX = 6;
+  const CHECK = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 34l12 12 24-26"/></svg>';
+
+  // ---- Settings (this device only) ----
+  const form = $('settings');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saved = load('mera-settings', {});
+  if (!saved.motion && reduce) saved.motion = 'none';
+  for (const [k, v] of Object.entries(saved)) {
+    const el = form.querySelector(`input[name="${k}"][value="${v}"]`);
+    if (el) el.checked = true;
+  }
+  const setting = (k) => form.querySelector(`input[name="${k}"]:checked`).value;
+  function applySettings() {
+    document.body.classList.toggle('no-motion', setting('motion') === 'none');
+    save('mera-settings', { dim: setting('dim'), sound: setting('sound'), motion: setting('motion') });
+  }
+  form.addEventListener('change', applySettings);
+  applySettings();
+
+  // ---- One soft note when a card turns over ----
+  let ctx = null;
+  function chime() {
+    if (setting('sound') === 'off') return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(587.33, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.05, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1.3);
+    } catch (e) { /* no audio: the picture is enough */ }
+  }
+
+  // ---- A picture card ----
+  function card(id, w, cls) {
+    const c = byId[id];
+    return `<div class="pc ${cls || ''}" style="--w:${w}px" role="img" aria-label="${c.label}${cls && cls.includes('done') ? ', έγινε' : ''}">
+      <div class="in"><div class="face">${svg(id)}<span>${c.label}</span></div>
+      <div class="back">${CHECK}<span>Έγινε</span></div></div></div>`;
+  }
+
+  // Mini previews on the start buttons, from the saved sequences
+  function refreshMini() {
+    document.querySelectorAll('[data-mini]').forEach((el) => {
+      const k = el.dataset.mini;
+      const ids = (k === 'ft' ? load('mera-ft', ['teeth', 'book']) : load('mera-seq-' + k, PRESETS[k].cards)).filter((id) => byId[id]).slice(0, 5);
+      el.innerHTML = ids.map((id) => svg(id)).join('');
+    });
+  }
+  refreshMini();
+
+  // ---- State ----
+  let mode = 'seq';        // 'seq' (a sequence) or 'ft' (first-then)
+  let routine = 'morning';
+  let seq = [];            // card ids in order
+  let pos = 0;             // index of the current step
+  let ft = [null, null], ftSlot = 0;
+
+  // ---- Edit a sequence ----
+  function openEdit(k) {
+    mode = 'seq'; routine = k;
+    seq = load('mera-seq-' + k, PRESETS[k].cards).filter((id) => byId[id]);
+    $('t-edit').textContent = PRESETS[k].name;
+    renderEdit();
+    show('edit');
+  }
+  function renderEdit() {
+    save('mera-seq-' + routine, seq);
+    save('mera-last', seq);
+    $('seq').innerHTML = seq.map((id, i) => `<li><span class="n">${i + 1}</span>${svg(id)}<span class="lbl">${byId[id].label}</span>
+      <button type="button" data-up="${i}" aria-label="Πιο πάνω: ${byId[id].label}" ${i === 0 ? 'disabled' : ''}>↑</button>
+      <button type="button" data-down="${i}" aria-label="Πιο κάτω: ${byId[id].label}" ${i === seq.length - 1 ? 'disabled' : ''}>↓</button></li>`).join('');
+    $('lib').innerHTML = CARDS.map((c) => `<button type="button" data-add="${c.id}" aria-pressed="${seq.includes(c.id)}" ${seq.length >= MAX && !seq.includes(c.id) ? 'disabled' : ''}>${svg(c.id)}${c.label}</button>`).join('');
+    $('seq-note').textContent = seq.length < 2 ? 'Βάλτε τουλάχιστον 2 κάρτες.' : seq.length >= MAX ? `Έως ${MAX} κάρτες. Για περισσότερα, χωρίστε τη μέρα σε δύο σειρές.` : '';
+    $('to-show').disabled = seq.length < 2;
+  }
+  $('seq').addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const i = Number(b.dataset.up ?? b.dataset.down);
+    if (b.dataset.up) [seq[i - 1], seq[i]] = [seq[i], seq[i - 1]];
+    else [seq[i + 1], seq[i]] = [seq[i], seq[i + 1]];
+    renderEdit();
+  });
+  $('lib').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-add]'); if (!b) return;
+    const id = b.dataset.add, at = seq.indexOf(id);
+    if (at >= 0) seq.splice(at, 1); else if (seq.length < MAX) seq.push(id);
+    renderEdit();
+  });
+
+  // ---- First-then picker ----
+  function openFt() {
+    mode = 'ft';
+    ft = load('mera-ft', [null, null]).map((id) => (byId[id] ? id : null));
+    ftSlot = ft[0] ? (ft[1] ? 0 : 1) : 0;
+    renderFt();
+    show('ftedit');
+  }
+  function renderFt() {
+    save('mera-ft', ft);
+    ['a', 'b'].forEach((s, i) => {
+      $('ft-' + s).classList.toggle('active', ftSlot === i);
+      $('ft-' + s + '-in').innerHTML = ft[i] ? svg(ft[i]) + byId[ft[i]].label : 'διαλέξτε';
+    });
+    $('ft-which').textContent = ftSlot === 0 ? 'Διαλέξτε το «Πρώτα»' : 'Διαλέξτε το «Μετά»';
+    $('ft-lib').innerHTML = CARDS.map((c) => `<button type="button" data-pick="${c.id}" aria-pressed="${ft[ftSlot] === c.id}">${svg(c.id)}${c.label}</button>`).join('');
+    $('ft-go').disabled = !(ft[0] && ft[1] && ft[0] !== ft[1]);
+  }
+  $('ft-a').addEventListener('click', () => { ftSlot = 0; renderFt(); });
+  $('ft-b').addEventListener('click', () => { ftSlot = 1; renderFt(); });
+  $('ft-lib').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-pick]'); if (!b) return;
+    ft[ftSlot] = b.dataset.pick;
+    if (ftSlot === 0 && !ft[1]) ftSlot = 1;
+    renderFt();
+  });
+
+  // ---- Show the board to the child ----
+  const steps = () => (mode === 'ft' ? ft : seq);
+  function board(justDone) {
+    const list = steps();
+    const w = mode === 'ft' ? Math.min(150, (window.innerWidth - 60) / 2) : Math.min(118, (window.innerWidth - 40 - (Math.min(list.length, 3) - 1) * 10) / Math.min(list.length, 3));
+    const slots = list.map((id, i) => {
+      const cls = [i < pos ? 'done' : '', i === pos ? 'now' : ''].join(' ');
+      const tag = mode === 'ft' ? (i === 0 ? 'Πρώτα' : 'Μετά') : (i === pos ? 'Τώρα' : i === pos + 1 ? 'Μετά' : '');
+      // A card that was just finished is drawn face up, then turned over.
+      const drawCls = i === justDone ? cls.replace('done', '') : cls;
+      return `<div class="slot ${i === pos ? 'now' : ''}"><span class="tag">${tag}</span>${card(id, Math.floor(w), drawCls)}</div>`;
+    }).join('');
+    return `<div class="${mode === 'ft' ? 'ft' : 'strip'}">${slots}</div>`;
+  }
+  function openShow(justDone) {
+    const list = steps();
+    const first = pos === 0;
+    $('t-show').textContent = mode === 'ft' ? 'Πρώτα… μετά…' : PRESETS[routine].name;
+    $('board').innerHTML = board(justDone);
+    const now = byId[list[pos]].label.toLowerCase();
+    if (mode === 'ft') {
+      $('show-say').textContent = first ? `Πείτε: «Πρώτα ${now}, μετά ${byId[list[1]].label.toLowerCase()}.»` : `Πείτε: «Τώρα ${now}!»`;
+    } else {
+      $('show-say').textContent = first ? 'Δείξτε κάθε κάρτα με τη σειρά και πείτε τη λέξη.' : `Πείτε: «Τώρα ${now}.»`;
+    }
+    $('show-tip').textContent = first
+      ? 'Αν έχετε τυπωμένες κάρτες, δώστε στο παιδί την πρώτη να την κρατά. Μετά πατήστε μαζί.'
+      : 'Πριν την αλλαγή, αφήστε λίγο χρόνο: «σε λίγο». Δεν χρειάζεται βιασύνη.';
+    $('go-step').textContent = first ? `Ξεκινάμε: ${byId[list[0]].label}` : `Πάμε: ${byId[list[pos]].label}`;
+    show('show');
+    if (justDone != null) {
+      const el = $('board').querySelectorAll('.pc')[justDone];
+      requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('done'); el.setAttribute('aria-label', byId[list[justDone]].label + ', έγινε'); chime(); }));
+    }
+  }
+  $('to-show').addEventListener('click', () => { pos = 0; openShow(); });
+  $('ft-go').addEventListener('click', () => { pos = 0; openShow(); });
+
+  // ---- The step ----
+  $('go-step').addEventListener('click', () => {
+    const id = steps()[pos];
+    $('step').classList.toggle('dim', setting('dim') === 'on');
+    $('step-card').innerHTML = card(id, Math.min(200, window.innerWidth - 80), 'now');
+    $('step-say').textContent = setting('dim') === 'on'
+      ? 'Η οθόνη ξεκουράζεται. Κάντε το βήμα μαζί και ελάτε πίσω να πατήσετε.'
+      : 'Κάντε το βήμα μαζί και ελάτε πίσω να πατήσετε.';
+    show('step');
+  });
+  $('done').addEventListener('click', () => {
+    const list = steps();
+    const justDone = pos;
+    pos++;
+    if (pos >= list.length) return openEnd();
+    openShow(justDone);
+  });
+
+  // ---- End ----
+  function openEnd() {
+    const list = steps();
+    $('end-board').innerHTML = board(list.length - 1);
+    const last = byId[list[list.length - 1]].label.toLowerCase();
+    $('end-say').textContent = mode === 'ft' ? `Έγινε και το πρώτο και το ${last}. Μπράβο σας!` : 'Όλες οι κάρτες γύρισαν. Τα καταφέρατε μαζί.';
+    show('end');
+    const el = $('end-board').querySelectorAll('.pc')[list.length - 1];
+    requestAnimationFrame(() => requestAnimationFrame(() => { el.classList.add('done'); chime(); }));
+  }
+
+  // ---- Keep the screen on while the game is in use ----
+  let wake = null;
+  async function keepAwake(on) {
+    try {
+      if (on && !wake && 'wakeLock' in navigator) {
+        wake = await navigator.wakeLock.request('screen');
+        wake.addEventListener('release', () => { wake = null; });
+      } else if (!on && wake) { await wake.release(); wake = null; }
+    } catch (e) { wake = null; }
+  }
+  const AWAKE = ['show', 'step'];
+  document.addEventListener('visibilitychange', () => {
+    const active = document.querySelector('.screen.active');
+    if (document.visibilityState === 'visible' && active && AWAKE.includes(active.id)) keepAwake(true);
+  });
+
+  // ---- Offline: this game's own service worker ----
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
+      .then(() => { $('offline-note').hidden = false; }).catch(() => {});
+  }
+
+  // ---- Navigation ----
+  function show(id) {
+    keepAwake(AWAKE.includes(id));
+    if (id === 'start') refreshMini();
+    const dark = id === 'step' && setting('dim') === 'on';
+    document.body.classList.toggle('dark', dark);
+    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#1a1b1a' : '#f4f1e8');
+    const focusable = $(id).querySelector('button:not([hidden]):not(:disabled)');
+    if (focusable) focusable.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-routine]').forEach((b) => b.addEventListener('click', () => openEdit(b.dataset.routine)));
+  $('go-ft').addEventListener('click', openFt);
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go)));
+  const toStart = () => show('start');
+  $('stop').addEventListener('click', toStart);
+  $('stop2').addEventListener('click', toStart);
+  $('home').addEventListener('click', toStart);
+})();
+</script>
+</body>
+</html>
