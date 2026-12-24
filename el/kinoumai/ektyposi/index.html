@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Για εκτύπωση · Κινούμαι και μετά ησυχάζω · tablogames.online</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #2b2a26; background: #f4f1e8; line-height: 1.45; }
+  .wrap { max-width: 190mm; margin: 0 auto; padding: 16px; }
+  .screen-only { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+  button, a.back { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 24px; background: #0f766e; color: #fff; cursor: pointer; text-decoration: none; min-height: 44px; }
+  a.back { background: transparent; color: #6b675d; border: 1px solid #e2dccb; font-weight: 600; }
+  button:focus-visible, a.back:focus-visible { outline: 3px solid #2b2a26; outline-offset: 3px; }
+  .note { font-size: 0.9rem; color: #6b675d; margin: 0 0 12px; }
+
+  .page { background: #fffdf7; border: 1px solid #e2dccb; border-radius: 4mm; padding: 10mm; margin-bottom: 8mm; }
+  .page + .page { break-before: page; }
+  h1 { font-size: 1.45rem; margin: 0 0 2mm; }
+  h2 { font-size: 1.05rem; margin: 4.5mm 0 1.2mm; }
+  .page p, .page li { font-size: 0.93rem; margin: 0; }
+  .page ul, .page ol { margin: 1mm 0 0; padding-left: 1.2em; }
+  .page li + li { margin-top: 0.8mm; }
+  .safe { border-left: 2mm solid #b5523b; padding: 2mm 0 2mm 4mm; margin-top: 4mm; }
+  .safe h2 { margin-top: 0; }
+
+  /* Move cards: 8 per A4, cut along the dashed lines */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 64mm; border-top: 0.4mm dashed #b9b3a3; border-left: 0.4mm dashed #b9b3a3; }
+  .cards > div { border-right: 0.4mm dashed #b9b3a3; border-bottom: 0.4mm dashed #b9b3a3; display: flex; align-items: center; gap: 4mm; padding: 4mm 5mm; }
+  .cards svg { width: 40mm; height: 40mm; flex: none; }
+  .cards strong { display: block; font-size: 1.6rem; line-height: 1.1; }
+  .cards span { display: block; font-size: 0.85rem; color: #4a473f; margin-top: 1.5mm; }
+  .cards .statue { background: #dfe8ef; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .cards .opp { font-size: 0.75rem; color: #6b675d; }
+
+  /* Calm card */
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 4mm; }
+  .steps > div { border: 0.5mm solid #e2dccb; border-radius: 4mm; padding: 4mm; text-align: center; }
+  .steps svg { width: 42mm; height: 42mm; display: block; margin: 0 auto 2mm; }
+  .steps strong { display: block; font-size: 1.2rem; }
+  .steps span { font-size: 0.9rem; color: #4a473f; }
+
+  /* Body meter */
+  .meter { display: grid; grid-template-rows: repeat(3, 1fr); gap: 5mm; height: 220mm; margin-top: 4mm; }
+  .meter > div { border: 0.8mm solid #2b2a26; border-radius: 5mm; display: flex; align-items: center; gap: 8mm; padding: 4mm 8mm; }
+  .meter svg { width: 52mm; height: 52mm; flex: none; }
+  .meter strong { font-size: 2rem; display: block; }
+  .meter span { font-size: 0.95rem; color: #4a473f; }
+
+  @media print {
+    body { background: #fff; }
+    .screen-only, .note { display: none; }
+    .wrap { padding: 0; max-width: none; }
+    .page { border: 0; padding: 0; margin: 0; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="screen-only">
+    <a class="back" href="../">← Πίσω στο παιχνίδι</a>
+    <button type="button" onclick="window.print()">Εκτύπωση</button>
+  </div>
+  <p class="note">Τέσσερις σελίδες Α4, με λίγο μελάνι: οδηγός για τον γονιό, 8 κάρτες κίνησης για κόψιμο, κάρτα ησυχίας και «Πώς είναι το σώμα μου;». Με αυτές παίζετε ολόκληρο το παιχνίδι και χωρίς οθόνη.</p>
+
+  <!-- Page 1: for the parent -->
+  <section class="page">
+    <h1>Κινούμαι και μετά ησυχάζω · για τον γονιό</h1>
+    <p>Ένα παιχνίδι για παιδί 5 έως 7 ετών και γονιό, περίπου 10 λεπτά. Πρώτα κινείστε με κανόνες που αλλάζουν, μετά ησυχάζετε μαζί. Το παιδί μαθαίνει να σταματά, να αλλάζει κανόνα και να ηρεμεί το σώμα του.</p>
+
+    <h2>Χωρίς οθόνη, με τις κάρτες</h2>
+    <ol>
+      <li><strong>Ζέσταμα.</strong> Τινάξτε χέρια και πόδια. Χέρι στην καρδιά: «Άκου πώς χτυπά».</li>
+      <li><strong>Γύρος 1.</strong> Ανακατέψτε τις κάρτες. Τραβάτε μία, τη λέτε δυνατά και την κάνετε μαζί. Στο «Άγαλμα!» παγώνετε και μετράτε αργά ως το 5.</li>
+      <li><strong>Γύρος 2, ανάποδα.</strong> Τώρα κάνετε το αντίθετο: «Ψηλά» σημαίνει χαμηλά, «Γρήγορα» σημαίνει αργά, «Βαριά» σημαίνει απαλά. Το «Άγαλμα!» μένει άγαλμα.</li>
+      <li><strong>Αρχηγός το παιδί.</strong> Το παιδί τραβά τις κάρτες και δίνει εκείνο τις εντολές. Εσείς τις κάνετε, και κάνετε και κάποιο λάθος για να γελάσετε.</li>
+      <li><strong>Ησυχία.</strong> Ακολουθήστε την κάρτα ησυχίας: χέρι στην καρδιά, πέντε αργές ανάσες, ένα ήσυχο λεπτό ξαπλωμένοι.</li>
+      <li><strong>Τέλος.</strong> Δείξτε μαζί στο «Πώς είναι το σώμα μου;» πού είστε τώρα. Κάθε απάντηση είναι σωστή.</li>
+    </ol>
+
+    <h2>Τι να λέτε</h2>
+    <ul>
+      <li>Όταν παγώνει καλά: «Έμεινες ακίνητος ως το 5, το σώμα σου σε άκουσε!» Επαινέστε την προσπάθεια, όχι τη νίκη.</li>
+      <li>Όταν μπερδεύεται στο ανάποδα: «Δύσκολο ε; Κι εμένα με μπερδεύει. Ξανά!» Τα λάθη είναι μέρος του παιχνιδιού.</li>
+      <li>Πριν την ησυχία: «Το σώμα μας έτρεξε. Τώρα το βοηθάμε να ξεκουραστεί.»</li>
+    </ul>
+
+    <h2>Αν χρειάζεται προσαρμογή</h2>
+    <ul>
+      <li>Αν το παιδί ξεσηκώνεται πολύ: λιγότερες κάρτες, περισσότερα «Άγαλμα!», και ησύχασμα νωρίτερα.</li>
+      <li>Αν ενοχλείται από ήχους ή αγγίγματα: χωρίς ήχο, χωρίς βαριά πατήματα, και αφήστε το να διαλέξει πού θα ξαπλώσει.</li>
+      <li>Αν δυσκολεύεται στο ανάποδα: κρατήστε μόνο ένα ζευγάρι (Ψηλά και Χαμηλά) ώσπου να το βρει.</li>
+      <li>Η κάρτα ησυχίας μπορεί να κρεμαστεί σε μια ήσυχη γωνιά και να χρησιμοποιείται και άλλες ώρες, όταν το σώμα «τρέχει».</li>
+    </ul>
+
+    <div class="safe">
+      <h2>Ασφάλεια</h2>
+      <ul>
+        <li>Αδειάστε χώρο, μακριά από γωνίες επίπλων, σκάλες και τζάμια.</li>
+        <li>Ξυπόλυτοι ή με αντιολισθητικές κάλτσες.</li>
+        <li>Αν το παιδί λαχανιάσει πολύ, πονέσει ή ζαλιστεί, σταματάτε και ησυχάζετε. Αν έχει θέμα υγείας με την άσκηση, ρωτήστε πρώτα τον παιδίατρο.</li>
+      </ul>
+    </div>
+    <p style="margin-top:4mm; font-size:0.8rem; color:#6b675d">Το παιχνίδι σχεδιάστηκε με βάση έρευνες για την κίνηση, τον αυτοέλεγχο και την ήρεμη αναπνοή. Οι περισσότερες μελέτες αφορούν παιδιά 6 έως 12 ετών. Δεν είναι θεραπεία και δεν αντικαθιστά ειδικό. tablogames.online</p>
+  </section>
+
+  <!-- Page 2: move cards -->
+  <section class="page">
+    <h1>Κάρτες κίνησης</h1>
+    <p style="margin-bottom:4mm">Κόψτε στις διακεκομμένες γραμμές. Έξι κινήσεις σε τρία ζευγάρια αντιθέτων, και δύο «Άγαλμα!».</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- Page 3: calm card -->
+  <section class="page">
+    <h1>Η κάρτα της ησυχίας</h1>
+    <p>Για το τέλος του παιχνιδιού, και για κάθε φορά που το σώμα «τρέχει» πολύ. Κάντε τα μαζί, με τη σειρά.</p>
+    <div class="steps">
+      <div>
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <path d="M100 168 C40 124 30 84 52 62 C72 42 96 52 100 72 C104 52 128 42 148 62 C170 84 160 124 100 168 Z" fill="none" stroke="#2b2a26" stroke-width="8" stroke-linejoin="round"/>
+          <path d="M60 104 h18 l8 -16 l12 32 l10 -22 l6 6 h26" fill="none" stroke="#8a857a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <strong>1. Χέρι στην καρδιά</strong>
+        <span>Πώς χτυπά; Γρήγορα ή αργά;</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <g fill="none" stroke="#2b2a26" stroke-width="7">
+            <circle cx="100" cy="70" r="16"/>
+            <circle cx="100" cy="40" r="16"/><circle cx="128" cy="60" r="16"/><circle cx="118" cy="94" r="16"/><circle cx="82" cy="94" r="16"/><circle cx="72" cy="60" r="16"/>
+          </g>
+          <path d="M100 110 L100 186 M100 150 C120 136 138 140 146 146 C134 158 116 158 100 150" fill="none" stroke="#2b2a26" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <strong>2. Μύρισε το λουλούδι</strong>
+        <span>Αργά από τη μύτη, μέχρι να φουσκώσει η κοιλιά.</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <rect x="78" y="90" width="44" height="90" rx="6" fill="none" stroke="#2b2a26" stroke-width="7"/>
+          <path d="M100 90 L100 76" stroke="#2b2a26" stroke-width="5" stroke-linecap="round"/>
+          <path d="M100 30 C116 50 114 70 100 74 C86 70 84 50 100 30 Z" fill="none" stroke="#2b2a26" stroke-width="6"/>
+          <path d="M30 56 q10 -6 20 0 M24 76 q12 -6 24 0" fill="none" stroke="#8a857a" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <strong>3. Σβήσε το κερί</strong>
+        <span>Αργά από το στόμα. Πέντε φορές.</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <g fill="none" stroke="#2b2a26" stroke-width="7" stroke-linejoin="round">
+            <path d="M58 120 L58 70 a10 10 0 0 1 20 0 L78 104 L78 50 a10 10 0 0 1 20 0 L98 104 L98 46 a10 10 0 0 1 20 0 L118 104 L118 58 a10 10 0 0 1 20 0 L138 124 C138 162 122 182 96 182 C70 182 56 166 46 146 L30 112 a10 10 0 0 1 18 -8 Z"/>
+          </g>
+          <path d="M150 60 L150 30 M142 40 L150 30 L158 40" fill="none" stroke="#8a857a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <strong>Ή: ανάσα με τα δάχτυλα</strong>
+        <span>Ανεβαίνεις ένα δάχτυλο: ανάσα μέσα. Κατεβαίνεις: ανάσα έξω.</span>
+      </div>
+      <div id="cat-step">
+        <strong>4. Ένα ήσυχο λεπτό</strong>
+        <span>Ξάπλωσε σαν αστερίας ή κουλουριάσου σαν γάτα. Άκου την ησυχία.</span>
+      </div>
+      <div id="heart-again">
+        <strong>5. Ξανά χέρι στην καρδιά</strong>
+        <span>Χτυπά πιο αργά τώρα;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page 4: body meter -->
+  <section class="page">
+    <h1>Πώς είναι το σώμα μου τώρα;</h1>
+    <p>Δείξε με το δάχτυλο ή βάλε ένα μανταλάκι στην άκρη της σελίδας. Κάθε απάντηση είναι σωστή.</p>
+    <div class="meter" id="meter"></div>
+  </section>
+</div>
+
+<script src="../poses.js"></script>
+<script>
+(() => {
+  const P = window.TabloPoses;
+  const CARDS = [
+    ['tall', 'Ψηλά', 'Τεντώσου ψηλά σαν δέντρο.', 'Ανάποδα: χαμηλά'],
+    ['low', 'Χαμηλά', 'Γίνε μικρός σαν βότσαλο.', 'Ανάποδα: ψηλά'],
+    ['fast', 'Γρήγορα', 'Τρέξε γρήγορα στη θέση σου.', 'Ανάποδα: αργά'],
+    ['slow', 'Αργά', 'Κουνήσου αργά σαν σαλιγκάρι.', 'Ανάποδα: γρήγορα'],
+    ['heavy', 'Βαριά', 'Πάτα βαριά σαν ελέφαντας.', 'Ανάποδα: απαλά'],
+    ['light', 'Απαλά', 'Πάτα απαλά στις μύτες.', 'Ανάποδα: βαριά'],
+    ['statue', 'Άγαλμα!', 'Πάγωσε. Μετράμε ως το 5.', 'Και στο ανάποδα: άγαλμα'],
+    ['statue', 'Άγαλμα!', 'Πάγωσε. Μετράμε ως το 5.', 'Και στο ανάποδα: άγαλμα'],
+  ];
+  document.getElementById('cards').innerHTML = CARDS.map(([p, w, how, opp]) =>
+    `<div class="${p === 'statue' ? 'statue' : ''}">${P.svg(p)}<div><strong>${w}</strong><span>${how}</span><span class="opp">${opp}</span></div></div>`).join('');
+  document.getElementById('cat-step').insertAdjacentHTML('afterbegin', P.svg('rest'));
+  document.getElementById('heart-again').insertAdjacentHTML('afterbegin', P.svg('walk'));
+  document.getElementById('meter').innerHTML = [
+    ['fast', 'Γρήγορο', 'Το σώμα τρέχει, η καρδιά χτυπά δυνατά.'],
+    ['walk', 'Μέτριο', 'Το σώμα κινείται ήρεμα.'],
+    ['rest', 'Ήσυχο', 'Το σώμα ξεκουράζεται, η ανάσα είναι αργή.'],
+  ].map(([p, w, d]) => `<div>${P.svg(p)}<div><strong>${w}</strong><span>${d}</span></div></div>`).join('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Κινούμαι και μετά ησυχάζω · πρωτότυπο · tablogames.online</title>
+<meta name="description" content="Πρωτότυπο: παιχνίδι κίνησης και ησυχίας για παιδί 5 έως 7 ετών και γονιό. Η οθόνη δίνει λίγες κάρτες και το παιχνίδι συνεχίζεται στο δωμάτιο, με το σώμα.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Κινούμαι">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root {
+    --bg: #f4f1e8; --card: #fffdf7; --text: #2b2a26; --muted: #6b675d; --border: #e2dccb; --accent: #0f766e;
+    --calm: #dfe8ef; --t: 300ms;
+  }
+  body.no-motion { --t: 0ms; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .screen { display: none; min-height: 100vh; min-height: 100dvh; flex-direction: column; align-items: center;
+            justify-content: center; padding: 28px 20px calc(24px + env(safe-area-inset-bottom)); text-align: center; gap: 18px; }
+  .screen.active { display: flex; animation: fade var(--t) ease-out; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  h1 { font-size: clamp(1.7rem, 6vw, 2.5rem); margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.45rem, 5vw, 2.05rem); margin: 0; }
+  p { margin: 0; max-width: 34em; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.9rem; }
+  .big { font-size: 1.15rem; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px;
+           max-width: 520px; width: 100%; text-align: left; }
+  .panel ol, .panel ul { margin: 6px 0 0; padding-left: 1.3em; }
+  .panel li + li { margin-top: 4px; }
+  .panel a { color: var(--accent); }
+  .panel.safe { border-left: 6px solid #b5523b; }
+  fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+  legend { font-weight: 700; margin-bottom: 6px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choices label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border);
+                   border-radius: 999px; padding: 8px 14px; cursor: pointer; background: var(--bg); min-height: 44px; }
+  .choices input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  .choices label:has(input:checked) { border-color: var(--accent); background: #e3f1ee; }
+  .choices label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button {
+    font: inherit; font-weight: 700; font-size: 1.15rem; border: 0; border-radius: 999px; cursor: pointer;
+    padding: 16px 34px; min-height: 56px; background: var(--accent); color: #fff;
+  }
+  button.quiet { background: transparent; color: var(--muted); border: 1px solid var(--border); font-weight: 600; font-size: 1rem; padding: 10px 20px; min-height: 44px; }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .col { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .pose { width: min(200px, 48vw); height: auto; }
+  .pose svg, .mini svg { width: 100%; height: auto; display: block; }
+
+  /* Rule card before each round */
+  .rule { display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .rule .mini { width: 92px; }
+  .rule .arrow { font-size: 2rem; color: var(--muted); }
+
+  /* Move card */
+  #play { justify-content: space-between; }
+  .top { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 640px; gap: 10px; }
+  .dots { display: flex; gap: 7px; flex-wrap: wrap; justify-content: flex-end; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--border); }
+  .dot.done { background: var(--muted); }
+  .dot.now { box-shadow: 0 0 0 2px var(--muted); }
+  .card { background: var(--card); border: 2px solid var(--border); border-radius: 26px; padding: 14px 18px 18px;
+          width: min(340px, 86vw); display: flex; flex-direction: column; align-items: center; gap: 4px;
+          transition: opacity var(--t) ease; }
+  .card.statue { background: var(--calm); border-color: #b8c8d6; border-style: dashed; border-width: 4px; }
+  .card.changing { opacity: 0; }
+  .card .pose { width: min(220px, 56vw, 32vh); }
+  .card-word { font-size: clamp(2.2rem, 10vw, 3.4rem); font-weight: 800; line-height: 1.1; }
+  .how { font-size: 1.05rem; max-width: 24em; }
+  .hint { font-size: 0.95rem; max-width: 26em; background: #fff3d6; border-radius: 12px; padding: 8px 12px; }
+
+  /* Screen off */
+  #dark { background: #1a1b1a; color: #8f938e; }
+  #dark button { background: #2b2d2b; color: #c9ccc7; }
+  #dark .panel { background: #222422; border-color: #333633; color: #a9ada7; }
+  #dark .panel a { color: #a9ada7; }
+
+  /* Breathing */
+  .breath-wrap { width: min(260px, 64vw, 40vh); aspect-ratio: 1; display: grid; place-items: center; }
+  .breath { width: 100%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 50% 45%, #eef4f8, #c9d9e6);
+            transform: scale(0.55); transition: transform 4s ease-in-out; }
+  .breath.out { transform: scale(0.55); transition-duration: 6s; }
+  .breath.in { transform: scale(1); transition-duration: 4s; }
+  body.no-motion .breath { transform: scale(0.8) !important; transition: none; }
+  .breath-word { font-size: clamp(1.6rem, 7vw, 2.4rem); font-weight: 800; min-height: 1.3em; }
+
+  /* Quiet minute: the page dims slowly */
+  #still { position: relative; }
+  .dimmer { position: fixed; inset: 0; background: #1a1b1a; opacity: 0; pointer-events: none; transition: opacity 50s linear; }
+  #still.dim .dimmer { opacity: 0.88; }
+  body.no-motion #still.dim .dimmer { transition: opacity 2s linear; }
+  #still .front { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+  #still.dim .front { color: #b9bdb7; transition: color 50s linear; }
+
+  /* Body meter at the end */
+  .meter { display: flex; gap: 10px; justify-content: center; max-width: 520px; width: 100%; }
+  .meter figure { margin: 0; flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 8px 6px 10px; }
+  .meter figcaption { font-weight: 700; font-size: 0.95rem; }
+
+  /* Sources, same format as the other games */
+  .sources, .further { max-width: 520px; width: 100%; text-align: left; font-size: 0.88rem; color: var(--muted); }
+  .sources summary, .further summary { cursor: pointer; font-weight: 600; padding: 10px 0; min-height: 44px; }
+  .sources summary:focus-visible, .further summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .sources ul, .further ul { margin: 4px 0 8px; padding-left: 1.2em; }
+  .sources li + li, .further li + li { margin-top: 6px; }
+  .sources a, .further a { color: inherit; }
+  .sources .disclaimer, .further .disclaimer { margin-top: 8px; font-style: italic; }
+
+  .proto { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700;
+           letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); pointer-events: none; z-index: 2; }
+  body.quiet-top .proto { display: none; }
+  @media (max-height: 600px) { .screen { gap: 12px; } .card .pose { width: 120px; } .pose { width: 130px; } }
+</style>
+</head>
+<body>
+<div class="proto" aria-hidden="true">Πρωτότυπο</div>
+
+<!-- 0. Start: for the parent -->
+<section class="screen active" id="start" aria-labelledby="t-start">
+  <h1 id="t-start">Κινούμαι και μετά ησυχάζω</h1>
+  <p class="muted">Παιχνίδι κίνησης και ησυχίας για παιδί 5 έως 7 ετών και γονιό. Περίπου 10 λεπτά.</p>
+  <div class="panel">
+    <strong>Για τον γονιό, πριν ξεκινήσετε</strong>
+    <ol>
+      <li>Η οθόνη δείχνει μια κάρτα κίνησης. Τη λέτε δυνατά και κινείστε μαζί με το παιδί.</li>
+      <li>Στην κάρτα <strong>«Άγαλμα!»</strong> παγώνετε όλοι, ενώ εσείς μετράτε αργά ως το 5.</li>
+      <li>Στον δεύτερο γύρο κάνετε το <strong>αντίθετο</strong> από την κάρτα. Τα λάθη είναι μέρος του παιχνιδιού: γελάστε και συνεχίστε.</li>
+      <li>Μετά η οθόνη σβήνει. Το παιδί γίνεται αρχηγός και δίνει εκείνο τις εντολές.</li>
+      <li>Στο τέλος ησυχάζετε μαζί: χέρι στην καρδιά, πέντε αργές ανάσες, ένα ήσυχο λεπτό.</li>
+    </ol>
+    <p class="small muted" style="margin-top:10px">Εσείς πατάτε τα κουμπιά. Τίποτα δεν τρέχει μόνο του και κάθε κάρτα μένει όσο θέλετε.</p>
+    <p class="small muted" style="margin-top:8px">Προαιρετικά: <a href="ektyposi/">κάρτες κίνησης, κάρτα ησυχίας και οδηγός για τον γονιό</a>, για εκτύπωση (Α4). Με αυτές παίζετε και χωρίς οθόνη.</p>
+  </div>
+  <div class="panel safe">
+    <strong>Ασφάλεια</strong>
+    <ul>
+      <li>Αδειάστε λίγο χώρο γύρω σας, μακριά από γωνίες επίπλων και τζάμια.</li>
+      <li>Ξυπόλυτοι ή με αντιολισθητικές κάλτσες, όχι σκέτες κάλτσες σε πλακάκι ή παρκέ.</li>
+      <li>Αν το παιδί λαχανιάσει πολύ ή κουραστεί, πηγαίνετε κατευθείαν στο ησύχασμα.</li>
+    </ul>
+  </div>
+  <form class="panel" id="settings" onsubmit="return false">
+    <fieldset>
+      <legend>Πόσος χώρος υπάρχει</legend>
+      <div class="choices">
+        <label><input type="radio" name="space" value="small" checked> Λίγος: κινούμαστε στη θέση μας</label>
+        <label><input type="radio" name="space" value="big"> Αρκετός: περπατάμε και γύρω γύρω</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Κάρτες σε κάθε γύρο</legend>
+      <div class="choices">
+        <label><input type="radio" name="count" value="6"> 6, για αρχή</label>
+        <label><input type="radio" name="count" value="8" checked> 8</label>
+        <label><input type="radio" name="count" value="10"> 10</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Ήχος (απαλός ρυθμός και ανάσες)</legend>
+      <div class="choices">
+        <label><input type="radio" name="sound" value="normal"> Κανονικός</label>
+        <label><input type="radio" name="sound" value="low" checked> Χαμηλός</label>
+        <label><input type="radio" name="sound" value="off"> Χωρίς ήχο</label>
+      </div>
+    </fieldset>
+    <fieldset style="margin-bottom:0">
+      <legend>Κίνηση στην οθόνη</legend>
+      <div class="choices">
+        <label><input type="radio" name="motion" value="soft" checked> Απαλή</label>
+        <label><input type="radio" name="motion" value="none"> Καθόλου</label>
+      </div>
+    </fieldset>
+  </form>
+  <button type="button" data-go="warm">Ξεκινάμε</button>
+  <details class="sources">
+    <summary>Σε τι βασίζεται αυτό το παιχνίδι</summary>
+    <p>Το παιχνίδι σχεδιάστηκε με βάση έρευνες για την κίνηση και τον αυτοέλεγχο, για παιχνίδια «σταμάτα και πάμε» και για την ήρεμη αναπνοή στα μικρά παιδιά. <strong>Προσοχή:</strong> οι περισσότερες μελέτες για την κίνηση έγιναν σε παιδιά 6 έως 12 ετών με ΔΕΠΥ, όχι σε παιδιά 5 ετών. Για την ηλικία 5 έως 7 είναι λογική προέκταση, όχι αποδεδειγμένο αποτέλεσμα.</p>
+    <ul>
+      <li>Σε 24 μελέτες με 914 παιδιά και εφήβους με ΔΕΠΥ, κυρίως 8 έως 12 ετών, η σωματική άσκηση βελτίωσε τον αυτοέλεγχο (SMD 0,50). Πιθανόν δημοσιεύτηκαν κυρίως οι θετικές μελέτες (μέτρια τεκμηρίωση). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10434964" target="_blank" rel="noopener">Song κ.ά. 2023, PLoS ONE</a></li>
+      <li>Παρόμοιο εύρημα σε άλλη ανασκόπηση, με παιδιά 6 έως 18 ετών, λίγες και μικρές μελέτες (μέτρια τεκμηρίωση). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8141166" target="_blank" rel="noopener">Liang κ.ά. 2021, International Journal of Behavioral Nutrition and Physical Activity</a></li>
+      <li>Παιχνίδια «σταμάτα και πάμε» με εναλλαγή κανόνων για παιδιά 3 έως 5 ετών έδειξαν μικρό όφελος στον αυτοέλεγχο, σε μία μικρή δοκιμή. Από εκεί έρχονται το «Άγαλμα!» και ο ανάποδος γύρος (λίγη τεκμηρίωση). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6817624" target="_blank" rel="noopener">Tominey, McClelland κ.ά. 2019, Frontiers in Psychology</a></li>
+      <li>Σε 16 μελέτες με παιδιά 3 έως 5 ετών, οι 13 βρήκαν βελτίωση από γιόγκα και ήρεμη αναπνοή, αλλά η ποιότητα των μελετών διαφέρει πολύ (λίγη τεκμηρίωση). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8201280" target="_blank" rel="noopener">Sun κ.ά. 2021, IJERPH</a></li>
+      <li>Σε 18 μελέτες με παιδιά 3 έως 6 ετών, το όφελος της ενσυνειδητότητας ήταν μεγαλύτερο για τα παιδιά που χρειάζονται περισσότερη στήριξη. Μικρά δείγματα (λίγη τεκμηρίωση). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8936381" target="_blank" rel="noopener">Bockmann και Yu 2022, Early Childhood Education Journal</a></li>
+      <li>Τα παιδιά 5 έως 17 ετών χρειάζονται κατά μέσο όρο τουλάχιστον 60 λεπτά κίνηση τη μέρα. Το παιχνίδι είναι ένα μικρό κομμάτι από αυτά (επίσημη οδηγία). <a href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity" target="_blank" rel="noopener">Παγκόσμιος Οργανισμός Υγείας</a></li>
+      <li>Τα παιχνίδια οθόνης «γυμναστικής του μυαλού» βελτιώνουν κυρίως το ίδιο το παιχνίδι και όχι την προσοχή στην καθημερινή ζωή. Γι' αυτό εδώ η οθόνη σβήνει και το παιχνίδι συνεχίζεται με το σώμα (ισχυρή τεκμηρίωση). <a href="https://eprints.soton.ac.uk/489024/1/s41380-023-02000-7.pdf" target="_blank" rel="noopener">Westwood κ.ά. 2023, Molecular Psychiatry</a></li>
+    </ul>
+    <p class="disclaimer">Το παιχνίδι δεν είναι θεραπεία και δεν αντικαθιστά ειδικό. Οι σύνδεσμοι ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
+  <p class="small muted">Οι ρυθμίσεις μένουν μόνο σε αυτή τη συσκευή. Δεν συλλέγουμε δεδομένα.</p>
+  <p class="small muted" id="offline-note" hidden>Το παιχνίδι και οι σελίδες για εκτύπωση αποθηκεύτηκαν σε αυτή τη συσκευή και ανοίγουν και χωρίς internet. Στο κινητό μπορείτε να το προσθέσετε στην αρχική οθόνη από το μενού του browser.</p>
+</section>
+
+<!-- 1. Warm-up -->
+<section class="screen" id="warm" aria-labelledby="t-warm">
+  <div class="pose" id="warm-pose"></div>
+  <h2 id="t-warm">Ζεσταινόμαστε</h2>
+  <p class="big">Σηκωθείτε μαζί. Τινάξτε τα χέρια σαν να στεγνώνουν, μετά τα πόδια, ένα ένα.</p>
+  <p class="muted">Βάλτε το χέρι στην καρδιά. Θα την ξανακούσουμε στο τέλος.</p>
+  <button type="button" id="to-r1">Πρώτος γύρος</button>
+</section>
+
+<!-- 2. Rule before a round -->
+<section class="screen" id="rule" aria-labelledby="t-rule">
+  <p class="muted" id="rule-round" style="font-weight:600"></p>
+  <h2 id="t-rule"></h2>
+  <div class="rule" id="rule-pic" aria-hidden="true"></div>
+  <p class="big" id="rule-text"></p>
+  <p class="muted" id="rule-tip"></p>
+  <button type="button" id="rule-go">Πρώτη κάρτα</button>
+</section>
+
+<!-- 3. One move card -->
+<section class="screen" id="play" aria-labelledby="t-play">
+  <div class="top">
+    <span id="t-play" class="muted" style="font-weight:600"></span>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+  <div class="card" id="card" aria-live="polite">
+    <div class="pose" id="card-pose"></div>
+    <div class="card-word" id="card-word"></div>
+    <p class="how muted" id="card-how"></p>
+  </div>
+  <p class="hint" id="card-hint" hidden></p>
+  <div class="col">
+    <button type="button" id="next">Επόμενη κάρτα</button>
+    <button type="button" class="quiet" id="to-calm">Αρκετά, πάμε να ησυχάσουμε</button>
+  </div>
+</section>
+
+<!-- 4. Child leads, screen off -->
+<section class="screen" id="lead" aria-labelledby="t-lead">
+  <div class="pose" id="lead-pose"></div>
+  <h2 id="t-lead">Τώρα αρχηγός είναι το παιδί</h2>
+  <div class="panel">
+    <ol>
+      <li>Το παιδί λέει μια κίνηση ή τραβά μια <a href="ektyposi/">τυπωμένη κάρτα</a>, και εσείς την κάνετε.</li>
+      <li>Όταν φωνάξει «Άγαλμα!», παγώνετε κι εσείς. Αφήστε το να μετρήσει εκείνο.</li>
+      <li>Αν θέλει, δοκιμάστε κι εκεί το «ανάποδα».</li>
+      <li>Δύο τρία λεπτά φτάνουν. Μετά ησυχάζετε μαζί.</li>
+    </ol>
+  </div>
+  <button type="button" data-go="dark">Σβήνουμε την οθόνη</button>
+</section>
+
+<section class="screen" id="dark" aria-labelledby="t-dark">
+  <p id="t-dark">Η οθόνη ξεκουράζεται. Παίξτε με το σώμα σας. Το παιδί δίνει τις εντολές.</p>
+  <button type="button" data-go="heart">Ησυχάζουμε</button>
+</section>
+
+<!-- 5. Calm down: heart, breaths, quiet minute -->
+<section class="screen" id="heart" aria-labelledby="t-heart">
+  <div class="pose" id="heart-pose"></div>
+  <h2 id="t-heart">Χέρι στην καρδιά</h2>
+  <p class="big">Πώς χτυπά τώρα; Γρήγορα, σαν να τρέχει; Ας τη βοηθήσουμε να πάει πιο αργά.</p>
+  <p class="muted">Καθίστε κάτω, ο ένας δίπλα στον άλλο.</p>
+  <button type="button" id="to-breathe">Πέντε ανάσες</button>
+</section>
+
+<section class="screen" id="breathe" aria-labelledby="t-breathe">
+  <p class="muted" id="t-breathe" style="font-weight:600"></p>
+  <div class="breath-wrap" aria-hidden="true"><div class="breath out" id="breath"></div></div>
+  <div class="breath-word" id="breath-word" aria-live="polite"></div>
+  <p class="muted" id="breath-help">Μύτη μέσα, σαν να μυρίζετε λουλούδι. Στόμα έξω, σαν να σβήνετε κερί.</p>
+  <button type="button" class="quiet" id="breath-skip">Συνεχίζουμε</button>
+</section>
+
+<section class="screen" id="still" aria-labelledby="t-still">
+  <div class="dimmer" aria-hidden="true"></div>
+  <div class="front">
+    <div class="pose" id="still-pose"></div>
+    <h2 id="t-still">Ένα ήσυχο λεπτό</h2>
+    <p class="big">Ξαπλώστε σαν αστερίας ή κουλουριαστείτε σαν γάτα που κοιμάται. Ακούστε την ησυχία.</p>
+    <p class="muted">Η οθόνη σκοτεινιάζει σιγά σιγά. Μείνετε όσο θέλετε.</p>
+    <button type="button" class="quiet" data-go="end">Ξυπνάμε σιγά σιγά</button>
+  </div>
+</section>
+
+<!-- 6. End -->
+<section class="screen" id="end" aria-labelledby="t-end">
+  <h2 id="t-end">Πώς είναι τώρα το σώμα σου;</h2>
+  <p class="big">Ξανά χέρι στην καρδιά. Χτυπά πιο αργά από πριν;</p>
+  <div class="meter" id="meter"></div>
+  <p class="muted">Ρωτήστε το παιδί πού είναι τώρα. Κάθε απάντηση είναι σωστή. Πείτε και πού είστε εσείς.</p>
+  <p class="muted">Τέλος για σήμερα. Κινηθήκατε και ησυχάσατε μαζί.</p>
+  <button type="button" class="quiet" id="home">Πίσω στην αρχή</button>
+  <details class="further">
+    <summary>Για τον γονιό: θέλετε να μάθετε περισσότερα;</summary>
+    <ul>
+      <li><a href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity" target="_blank" rel="noopener">Παγκόσμιος Οργανισμός Υγείας</a>: πόση κίνηση χρειάζονται τα παιδιά και γιατί (στα αγγλικά).</li>
+      <li><a href="https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-children-and-young-people/" target="_blank" rel="noopener">NHS</a>: ιδέες για κίνηση μέσα στη μέρα, για παιδιά 5 έως 18 ετών (στα αγγλικά).</li>
+      <li><a href="https://www.cdc.gov/child-development/positive-parenting-tips/middle-childhood-6-8-years.html" target="_blank" rel="noopener">CDC</a>: τι κάνουν τα παιδιά 6 έως 8 ετών και πώς να τα στηρίζετε (στα αγγλικά).</li>
+      <li>Η <a href="ektyposi/">κάρτα ησυχίας</a> για εκτύπωση: κρεμάστε τη σε μια ήσυχη γωνιά, για όποτε το σώμα «τρέχει» πολύ.</li>
+    </ul>
+    <p class="disclaimer">Οι σύνδεσμοι ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
+</section>
+
+<script src="poses.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const P = window.TabloPoses;
+  const store = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+
+  // Six moves in three pairs of opposites, plus the statue (freeze).
+  // bpm/pitch: the soft pulse that plays while the card is shown (round 1 only).
+  const MOVES = {
+    tall:  { word: 'Ψηλά',    small: 'Τεντωθείτε όσο πιο ψηλά μπορείτε, σαν δέντρο.', big: 'Τεντωθείτε ψηλά σαν δέντρο και περπατήστε στις μύτες.', opp: 'low',   bpm: 70,  f: 330 },
+    low:   { word: 'Χαμηλά',  small: 'Κουλουριαστείτε μικροί, κοντά στο πάτωμα, σαν βότσαλο.', big: 'Γίνετε μικροί σαν βότσαλο, κοντά στο πάτωμα.', opp: 'tall',  bpm: 70,  f: 220 },
+    fast:  { word: 'Γρήγορα', small: 'Τρέξτε γρήγορα στη θέση σας.', big: 'Περπατήστε γρήγορα γύρω γύρω στο δωμάτιο.', opp: 'slow',  bpm: 150, f: 294 },
+    slow:  { word: 'Αργά',    small: 'Κουνηθείτε πολύ αργά στη θέση σας, σαν σαλιγκάρι.', big: 'Περπατήστε πολύ αργά, σαν σαλιγκάρι.', opp: 'fast',  bpm: 44,  f: 262 },
+    heavy: { word: 'Βαριά',   small: 'Πατήστε βαριά με ανοιχτά πόδια, σαν ελέφαντας.', big: 'Περπατήστε βαριά σαν ελέφαντας.', opp: 'light', bpm: 60,  f: 165 },
+    light: { word: 'Απαλά',   small: 'Πατήστε απαλά στις μύτες, χωρίς θόρυβο.', big: 'Περπατήστε απαλά στις μύτες, χωρίς θόρυβο.', opp: 'heavy', bpm: 100, f: 392 },
+  };
+  const STATUE = { word: 'Άγαλμα!', how: 'Παγώστε όλοι. Ο γονιός μετρά αργά ως το 5.' };
+  const lower = (w) => w.toLowerCase();
+
+  // ---- Settings (kept on this device only) ----
+  const form = $('settings');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saved = (() => { try { return JSON.parse(store && store.getItem('kinoumai-settings')) || {}; } catch (e) { return {}; } })();
+  if (!saved.motion && reduce) saved.motion = 'none';
+  for (const [k, v] of Object.entries(saved)) {
+    const el = form.querySelector(`input[name="${k}"][value="${v}"]`);
+    if (el) el.checked = true;
+  }
+  const setting = (k) => form.querySelector(`input[name="${k}"]:checked`).value;
+  function applySettings() {
+    document.body.classList.toggle('no-motion', setting('motion') === 'none');
+    const keep = {}; ['space', 'count', 'sound', 'motion'].forEach((k) => { keep[k] = setting(k); });
+    try { store && store.setItem('kinoumai-settings', JSON.stringify(keep)); } catch (e) {}
+  }
+  form.addEventListener('change', () => { applySettings(); if (setting('sound') === 'off') pulseStop(); });
+  applySettings();
+
+  // ---- Gentle synthesized sound: a soft pulse while moving, a swell for breaths ----
+  let ctx = null;
+  const vol = () => ({ off: 0, low: 0.035, normal: 0.08 })[setting('sound')];
+  function audio() {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function tick(f, v) {
+    try {
+      const a = audio(), t = a.currentTime;
+      const o = a.createOscillator(), g = a.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.3);
+    } catch (e) { /* no audio: play on */ }
+  }
+  let pulseTimer = null;
+  function pulseStop() { clearInterval(pulseTimer); pulseTimer = null; }
+  function pulse(bpm, f) {
+    pulseStop();
+    if (!vol()) return;
+    tick(f, vol());
+    pulseTimer = setInterval(() => tick(f, vol()), 60000 / bpm);
+  }
+  function swell(up, secs) {
+    if (!vol()) return;
+    try {
+      const a = audio(), t = a.currentTime;
+      const o = a.createOscillator(), g = a.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(up ? 196 : 174.6, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol() * 0.6, t + secs * 0.5);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + secs);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + secs + 0.05);
+    } catch (e) {}
+  }
+
+  // ---- Drawings on fixed screens ----
+  $('warm-pose').innerHTML = P.svg('light', 'Παιδί που τινάζει απαλά τα χέρια');
+  $('lead-pose').innerHTML = P.svg('heavy', 'Παιδί που δίνει εντολές');
+  $('heart-pose').innerHTML = P.svg('walk', 'Παιδί που στέκεται ήρεμα');
+  $('still-pose').innerHTML = P.svg('rest', 'Παιδί ξαπλωμένο που ξεκουράζεται');
+  $('meter').innerHTML = [['fast', 'Γρήγορο'], ['walk', 'Μέτριο'], ['rest', 'Ήσυχο']]
+    .map(([p, w]) => `<figure>${P.svg(p, w)}<figcaption>${w}</figcaption></figure>`).join('');
+
+  // ---- Rounds ----
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // A deck: moves in random order, never the same move twice in a row,
+  // with statues spread out (never first, never two in a row).
+  function deck(n) {
+    const statues = n <= 6 ? 2 : 3;
+    const moves = [];
+    while (moves.length < n - statues) {
+      const batch = shuffle(Object.keys(MOVES));
+      if (moves.length && batch[0] === moves[moves.length - 1]) batch.push(batch.shift());
+      moves.push(...batch);
+    }
+    moves.length = n - statues;
+    // Statues at evenly spread places, for n = 6, 8, 10: never first, never side by side.
+    const spots = Array.from({ length: statues }, (_, k) => Math.round(((k + 1) * n) / (statues + 1)));
+    const out = [];
+    for (let i = 0; i < n; i++) out.push(spots.includes(i) ? 'statue' : moves.shift());
+    return out;
+  }
+
+  let round = 1, cards = [], idx = 0;
+  function rule(r) {
+    round = r;
+    $('rule-round').textContent = r === 1 ? 'Γύρος 1 από 2' : 'Γύρος 2 από 2';
+    if (r === 1) {
+      $('t-rule').textContent = 'Κάνε ό,τι δείχνει η κάρτα';
+      $('rule-pic').innerHTML = `<div class="mini">${P.svg('tall')}</div><span class="arrow">→</span><div class="mini">${P.svg('tall')}</div>`;
+      $('rule-text').textContent = 'Η κάρτα λέει «Ψηλά»: τεντωνόμαστε ψηλά. Στο «Άγαλμα!» παγώνουμε.';
+      $('rule-tip').textContent = 'Κάντε κι εσείς τις κινήσεις. Το παιδί σας κοιτάζει.';
+    } else {
+      $('t-rule').textContent = 'Ανάποδα!';
+      $('rule-pic').innerHTML = `<div class="mini">${P.svg('tall')}</div><span class="arrow">→</span><div class="mini">${P.svg('low')}</div>`;
+      $('rule-text').textContent = 'Τώρα κάνουμε το αντίθετο. Η κάρτα λέει «Ψηλά»: πάμε χαμηλά. Το «Άγαλμα!» μένει άγαλμα.';
+      $('rule-tip').textContent = 'Δοκιμάστε μία φορά μαζί πριν ξεκινήσετε: «Γρήγορα» σημαίνει…; Αργά!';
+    }
+    show('rule');
+  }
+
+  function startRound() {
+    cards = deck(Number(setting('count')));
+    idx = 0;
+    showCard();
+  }
+
+  function paintDots() {
+    const dots = $('dots'); dots.innerHTML = '';
+    cards.forEach((c, i) => {
+      const d = document.createElement('span');
+      d.className = 'dot' + (i < idx ? ' done' : '') + (i === idx ? ' now' : '');
+      dots.appendChild(d);
+    });
+  }
+
+  function showCard() {
+    const key = cards[idx];
+    const space = setting('space');
+    $('t-play').textContent = `Γύρος ${round} · κάρτα ${idx + 1} από ${cards.length}`;
+    $('next').textContent = idx + 1 >= cards.length ? (round === 1 ? 'Στον δεύτερο γύρο' : 'Τέλος καρτών') : 'Επόμενη κάρτα';
+    paintDots();
+    if (!document.getElementById('play').classList.contains('active')) show('play');
+    const card = $('card');
+    const paint = () => {
+      const hint = $('card-hint');
+      card.classList.toggle('statue', key === 'statue');
+      if (key === 'statue') {
+        $('card-pose').innerHTML = P.svg('statue', 'Άγαλμα πάνω σε βάθρο');
+        $('card-word').textContent = STATUE.word;
+        $('card-how').textContent = STATUE.how;
+        hint.hidden = true;
+        pulseStop();
+      } else {
+        const m = MOVES[key];
+        $('card-pose').innerHTML = P.svg(key, m.word);
+        $('card-word').textContent = m.word;
+        if (round === 1) {
+          $('card-how').textContent = m[space];
+          hint.hidden = true;
+          pulse(m.bpm, m.f);
+        } else {
+          const o = MOVES[m.opp];
+          $('card-how').textContent = 'Ανάποδα!';
+          hint.textContent = `Για τον γονιό: η κάρτα λέει «${lower(m.word)}», άρα κάνετε ${lower(o.word)}. ${o[space]}`;
+          hint.hidden = false;
+          pulse(72, 247);
+        }
+      }
+      card.classList.remove('changing');
+    };
+    if (setting('motion') === 'none') paint();
+    else { card.classList.add('changing'); setTimeout(paint, 300); }
+  }
+
+  $('to-r1').addEventListener('click', () => rule(1));
+  $('rule-go').addEventListener('click', startRound);
+  $('next').addEventListener('click', () => {
+    idx++;
+    if (idx < cards.length) return showCard();
+    pulseStop();
+    if (round === 1) rule(2); else show('lead');
+  });
+  $('to-calm').addEventListener('click', () => show('heart'));
+
+  // ---- Breathing: five slow breaths, 4 s in, 6 s out ----
+  let breathTimers = [];
+  const clearBreath = () => { breathTimers.forEach(clearTimeout); breathTimers = []; };
+  function breathe() {
+    clearBreath();
+    const ball = $('breath');
+    let n = 0;
+    const one = () => {
+      n++;
+      if (n > 5) { $('breath-word').textContent = 'Μπράβο. Τώρα ησυχία.'; breathTimers.push(setTimeout(() => show('still'), 2500)); return; }
+      $('t-breathe').textContent = `Ανάσα ${n} από 5`;
+      $('breath-word').textContent = 'Μύρισε το λουλούδι…';
+      ball.classList.remove('out'); ball.classList.add('in'); swell(true, 4);
+      breathTimers.push(setTimeout(() => {
+        $('breath-word').textContent = 'Σβήσε το κερί…';
+        ball.classList.remove('in'); ball.classList.add('out'); swell(false, 6);
+      }, 4000));
+      breathTimers.push(setTimeout(one, 10000));
+    };
+    breathTimers.push(setTimeout(one, 600));
+  }
+  $('to-breathe').addEventListener('click', () => show('breathe'));
+  $('breath-skip').addEventListener('click', () => show('still'));
+
+  // ---- Keep the screen on while the screen part runs (not while it is dark) ----
+  let wake = null;
+  async function keepAwake(on) {
+    try {
+      if (on && !wake && 'wakeLock' in navigator) {
+        wake = await navigator.wakeLock.request('screen');
+        wake.addEventListener('release', () => { wake = null; });
+      } else if (!on && wake) { await wake.release(); wake = null; }
+    } catch (e) { wake = null; /* not supported or refused: the game still works */ }
+  }
+  const AWAKE = ['warm', 'rule', 'play', 'lead', 'heart', 'breathe', 'still', 'end'];
+  document.addEventListener('visibilitychange', () => {
+    const active = document.querySelector('.screen.active');
+    if (document.visibilityState === 'visible' && active && AWAKE.includes(active.id)) keepAwake(true);
+    if (document.visibilityState === 'hidden') pulseStop();
+  });
+
+  // ---- Offline: this game's own service worker ----
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
+      .then(() => { $('offline-note').hidden = false; }).catch(() => {});
+  }
+
+  // ---- Navigation ----
+  function show(id) {
+    keepAwake(AWAKE.includes(id));
+    if (id !== 'play') pulseStop();
+    if (id !== 'breathe') clearBreath();
+    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
+    document.body.classList.toggle('quiet-top', id === 'dark' || id === 'still');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', id === 'dark' ? '#1a1b1a' : '#f4f1e8');
+    const focusable = $(id).querySelector('button:not([hidden])');
+    if (focusable) focusable.focus({ preventScroll: true });
+    if (id === 'breathe') { $('breath').className = 'breath out'; $('breath-word').textContent = ''; $('t-breathe').textContent = 'Ετοιμαστείτε…'; breathe(); }
+    const still = $('still');
+    still.classList.remove('dim');
+    if (id === 'still') requestAnimationFrame(() => requestAnimationFrame(() => still.classList.add('dim')));
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.go === 'warm' && setting('sound') !== 'off') { try { audio(); } catch (e) {} } // unlock audio on iPhone
+    show(b.dataset.go);
+  }));
+  $('home').addEventListener('click', () => show('start'));
+})();
+</script>
+</body>
+</html>
