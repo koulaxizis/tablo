@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Για εκτύπωση · Διάβασε μαζί μου · tablogames.online</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #2b2a26; background: #f4f1e8; line-height: 1.45; }
+  .wrap { max-width: 190mm; margin: 0 auto; padding: 16px; }
+  .screen-only { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+  .screen-only label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+  .screen-only input { width: 18px; height: 18px; accent-color: #0f766e; }
+  button, a.back { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 24px; background: #0f766e; color: #fff; cursor: pointer; text-decoration: none; }
+  a.back { background: transparent; color: #6b675d; border: 1px solid #e2dccb; font-weight: 600; }
+  button:focus-visible, a.back:focus-visible, .screen-only label:has(input:focus-visible) { outline: 3px solid #2b2a26; outline-offset: 3px; }
+  .note { font-size: 0.9rem; color: #6b675d; margin: 0 0 12px; }
+
+  /* Page 1: for the parent */
+  .page { background: #fffdf7; border: 1px solid #e2dccb; border-radius: 4mm; padding: 10mm; margin-bottom: 8mm; }
+  h1 { font-size: 1.5rem; margin: 0 0 2mm; }
+  h2 { font-size: 1.05rem; margin: 5mm 0 1.5mm; }
+  .page p, .page li { font-size: 0.95rem; margin: 0; }
+  .page ul, .page ol { margin: 1mm 0 0; padding-left: 1.2em; }
+  .page li + li { margin-top: 1mm; }
+  .types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 2mm; }
+  .types div { border: 1px solid #e2dccb; border-radius: 3mm; padding: 3mm; font-size: 0.88rem; }
+  .types strong { display: block; margin-bottom: 1mm; }
+
+  /* Mini-book: 4 small pages per A4 sheet, cut along the dashed lines */
+  .sheet { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 270mm; background: #fff;
+           border: 1px dashed #b9b2a0; break-before: page; margin-bottom: 8mm; }
+  .mini { border: 1px dashed #b9b2a0; padding: 8mm 7mm; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5mm; text-align: center;
+          -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; }
+  .mini svg { width: 100%; height: auto; }
+  .mini p { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
+  .mini .num { font-size: 0.8rem; color: #6b675d; font-weight: 600; }
+  .mini.cover h3 { margin: 0; font-size: 1.5rem; }
+  .mini.back p { font-weight: 500; font-size: 0.95rem; }
+  /* Colouring version: white shapes with dark outlines */
+  body.colour-in .mini svg * { fill: #fff !important; stroke: #2b2a26 !important; }
+  body.colour-in .mini svg .k { fill: #2b2a26 !important; }
+
+  /* Bookmarks: three strips on one sheet */
+  .marks { display: grid; grid-template-columns: repeat(3, 1fr); height: 270mm; break-before: page; background: #fff; border: 1px dashed #b9b2a0; }
+  .mark { border: 1px dashed #b9b2a0; padding: 8mm 6mm; display: flex; flex-direction: column; gap: 3mm; }
+  .mark h3 { margin: 0; font-size: 1.05rem; color: #0f766e; }
+  .mark p, .mark li { margin: 0; font-size: 0.9rem; }
+  .mark ol, .mark ul { margin: 0; padding-left: 1.1em; }
+  .mark li + li { margin-top: 2mm; }
+  .mark .foot { margin-top: auto; font-size: 0.75rem; color: #6b675d; }
+
+  @media print {
+    body { background: #fff; }
+    .screen-only, .note { display: none; }
+    .wrap { padding: 0; max-width: none; }
+    .page { border: 0; padding: 0; margin: 0; }
+    .sheet, .marks { margin: 0; }
+  }
+  @media screen and (max-width: 640px) { .types { grid-template-columns: 1fr; } .sheet, .marks { height: auto; } .sheet { grid-template-columns: 1fr; } .marks { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="screen-only">
+    <a class="back" href="../">← Πίσω στο παιχνίδι</a>
+    <label><input type="checkbox" id="colour-in"> Βιβλιαράκι για ζωγράφισμα (λιγότερο μελάνι)</label>
+    <button type="button" onclick="window.print()">Εκτύπωση</button>
+  </div>
+  <p class="note">Τέσσερις σελίδες Α4: μία για τον γονιό, δύο για το βιβλιαράκι και μία με σελιδοδείκτες. Για το βιβλιαράκι: κόψτε στις διακεκομμένες γραμμές, βάλτε τις σελίδες στη σειρά (ο αριθμός είναι κάτω) και συρράψτε ή δέστε με κορδέλα στην αριστερή πλευρά.</p>
+
+  <section class="page">
+    <h1>Διάβασε μαζί μου · για τον γονιό</h1>
+    <p>Αυτό που βοηθά δεν είναι ένα συγκεκριμένο βιβλίο, αλλά ο τρόπος που το διαβάζετε μαζί. Τα τέσσερα βήματα δουλεύουν με κάθε βιβλίο με εικόνες που έχετε στο σπίτι.</p>
+
+    <h2>Τα τέσσερα βήματα</h2>
+    <ol>
+      <li><strong>Ρωτήστε</strong> κάτι για την εικόνα. Μετά σωπάστε και περιμένετε μέχρι 5 δευτερόλεπτα.</li>
+      <li><strong>Απαντήστε στην απάντηση.</strong> «Ναι!» Ή, χωρίς «όχι» και χωρίς διόρθωμα, πείτε απλά το σωστό: «Αυτό είναι ένα φύλλο.»</li>
+      <li><strong>Προσθέστε μία ή δύο λέξεις.</strong> Το παιδί λέει «μήλο», εσείς «ένα κόκκινο μήλο».</li>
+      <li><strong>Ξαναρωτήστε</strong> λίγο αργότερα, για να πει κι εκείνο τη νέα λέξη.</li>
+    </ol>
+
+    <h2>Τι ερωτήσεις ταιριάζουν</h2>
+    <div class="types">
+      <div><strong>Δείχνει, χωρίς λέξεις</strong>Δείξτε και πείτε μία λέξη. Κάντε μια κίνηση (φυσάω, τεντώνομαι). Μια ματιά ή ένα δείξιμο είναι απάντηση.</div>
+      <div><strong>Λίγες λέξεις</strong>«Πού είναι…;» «Τι είναι αυτό;» Ή διαβάστε μια φράση που επαναλαμβάνεται και σταματήστε πριν την τελευταία λέξη.</div>
+      <div><strong>Μικρές προτάσεις</strong>«Τι θα γίνει τώρα;» «Γιατί;» «Θυμάσαι τι έγινε πριν;» «Σου έχει συμβεί κι εσένα;»</div>
+    </div>
+
+    <h2>Μικρά πράγματα που κάνουν διαφορά</h2>
+    <ul>
+      <li>Λίγα λεπτά κάθε μέρα αξίζουν περισσότερο από πολλά μία φορά. Σταματήστε πριν βαρεθεί.</li>
+      <li>Το ίδιο βιβλίο ξανά και ξανά είναι καλό. Τα μικρά παιδιά μαθαίνουν από την επανάληψη.</li>
+      <li>Αφήστε το παιδί να κρατά το βιβλίο, να γυρίζει σελίδες και να διαλέγει πού θα σταθείτε.</li>
+      <li>Διαλέξτε βιβλία για ό,τι αγαπά τώρα: τρένα, ζώα, φαγητά. Για παιδιά που ενοχλούνται εύκολα, προτιμήστε απλές, ήρεμες εικόνες.</li>
+      <li>Ένα παιδί που σηκώνεται και τριγυρίζει μπορεί να ακούει. Συνεχίστε χωρίς πίεση.</li>
+      <li>Δεν είναι εξέταση. Αν μια ερώτηση δεν βρει απάντηση, πείτε την απάντηση εσείς και προχωρήστε.</li>
+    </ul>
+    <p style="margin-top:4mm; color:#6b675d; font-size:0.9rem">Αν σας ανησυχεί πώς μιλά ή πώς καταλαβαίνει το παιδί, μιλήστε με τον παιδίατρο ή με λογοθεραπευτή. Αυτό το υλικό δεν είναι θεραπεία.</p>
+  </section>
+
+  <div class="sheet" id="sheet1"></div>
+  <div class="sheet" id="sheet2"></div>
+
+  <div class="marks">
+    <div class="mark">
+      <h3>Τα 4 βήματα</h3>
+      <ol>
+        <li>Ρωτάω και περιμένω 5 δευτερόλεπτα.</li>
+        <li>Απαντώ στην απάντηση: «Ναι!» ή λέω απλά το σωστό.</li>
+        <li>Προσθέτω μία ή δύο λέξεις.</li>
+        <li>Ξαναρωτάω αργότερα.</li>
+      </ol>
+      <p class="foot">Διάβασε μαζί μου · tablogames.online</p>
+    </div>
+    <div class="mark">
+      <h3>Για λίγες λέξεις</h3>
+      <ul>
+        <li>«Πού είναι…;»</li>
+        <li>«Τι είναι αυτό;»</li>
+        <li>«Τι κάνει;»</li>
+        <li>«Τι χρώμα έχει;»</li>
+        <li>Διαβάζω μια φράση και σταματώ πριν την τελευταία λέξη.</li>
+        <li>Χωρίς λέξεις ακόμη: δείχνω, λέω μία λέξη, κάνω την κίνηση.</li>
+      </ul>
+      <p class="foot">Διάβασε μαζί μου · tablogames.online</p>
+    </div>
+    <div class="mark">
+      <h3>Για μικρές προτάσεις</h3>
+      <ul>
+        <li>«Τι θα γίνει τώρα, λες;»</li>
+        <li>«Γιατί το έκανε αυτό;»</li>
+        <li>«Πώς νιώθει;»</li>
+        <li>«Θυμάσαι τι έγινε πριν;»</li>
+        <li>«Σου έχει συμβεί κι εσένα;»</li>
+        <li>«Πες μου εσύ την ιστορία.»</li>
+      </ul>
+      <p class="foot">Διάβασε μαζί μου · tablogames.online</p>
+    </div>
+  </div>
+</div>
+<script src="../story.js"></script>
+<script>
+  const { PAGES, COVER, TITLE } = window.DIAVASE;
+  const minis = [
+    `<div class="mini cover">${COVER}<h3>${TITLE}</h3><p class="num">Διάβασε μαζί μου</p></div>`,
+    ...PAGES.map((p, i) => `<div class="mini">${p.picture}<p>${p.text}</p><span class="num">${i + 1}</span></div>`),
+    `<div class="mini back"><p><strong>Τέλος!</strong></p><p>Τώρα πες την εσύ: τι βρήκε πρώτα ο σκαντζόχοιρος; Ποιος τον βοήθησε;</p><p>Ζωγράφισε εδώ τι θα έτρωγες εσύ για πρωινό.</p></div>`,
+  ];
+  document.getElementById('sheet1').innerHTML = minis.slice(0, 4).join('');
+  document.getElementById('sheet2').innerHTML = minis.slice(4).join('');
+
+  const box = document.getElementById('colour-in');
+  try { box.checked = localStorage.getItem('diavase-colour-in') === '1'; } catch (e) {}
+  const apply = () => { document.body.classList.toggle('colour-in', box.checked); try { localStorage.setItem('diavase-colour-in', box.checked ? '1' : '0'); } catch (e) {} };
+  box.addEventListener('change', apply); apply();
+</script>
+</body>
+</html>
