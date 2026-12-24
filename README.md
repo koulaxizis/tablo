@@ -13,3 +13,7 @@ Contact: koulaxizis@glarolykoi.net
 Each game folder has its own service worker (`sw.js`, scope = the game's folder), a `manifest.webmanifest` and icons, so a game opens without internet after the first visit and can be added to a phone's home screen. For a new game, copy `el/stamata/sw.js` and `manifest.webmanifest`, then change `GAME`, `VERSION`, `FILES` and the names. Bump `VERSION` whenever a listed file changes.
 
 Game caches are named `tablo-game-<game>-v<n>`. The root `/sw.js` is only a cleanup worker for visitors of the old app: it deletes every other cache and unregisters itself, but leaves `tablo-game-*` caches alone.
+
+## Music
+
+`el/stamata/music/` holds two pieces made in orOS Studio with NULL JSFX (CC BY-NC-SA 4.0, see `LICENCE.txt` there): a 52.17 s seamless loop that plays only during "go" cues and fades out in 0.25 s on "stop", and a 51.4 s closing piece for the three breaths. Music is off by default and follows the sound setting. MP3 at 128 kbps, encoded from the 48 kHz WAV masters.

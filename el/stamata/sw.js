@@ -2,8 +2,9 @@
 // change GAME, VERSION and FILES. Bump VERSION whenever a listed file changes.
 // The cache name must start with "tablo-game-" (the root /sw.js leaves those alone).
 const GAME = 'stamata';
-const VERSION = 2;
-const FILES = ['./', './kartes/', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', '/favicon.svg'];
+const VERSION = 3;
+const FILES = ['./', './kartes/', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', '/favicon.svg',
+  './music/stamata-go-loop.mp3', './music/stamata-breaths.mp3', './music/LICENCE.txt'];
 
 const CACHE = `tablo-game-${GAME}-v${VERSION}`;
 const PREFIX = `tablo-game-${GAME}-`;
