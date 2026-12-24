@@ -1,0 +1,16 @@
+{
+  "name": "Κινούμαι και μετά ησυχάζω",
+  "short_name": "Κινούμαι",
+  "description": "Παιχνίδι κίνησης και ησυχίας για παιδί και γονιό.",
+  "lang": "el",
+  "start_url": "/el/kinoumai/",
+  "scope": "/el/kinoumai/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1e8",
+  "theme_color": "#f4f1e8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
