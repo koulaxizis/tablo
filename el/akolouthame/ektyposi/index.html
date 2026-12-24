@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Για εκτύπωση · Ακολούθα με · tablogames.online</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #2b2a26; background: #f4f1e8; line-height: 1.45; }
+  .wrap { max-width: 190mm; margin: 0 auto; padding: 16px; }
+  .screen-only { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+  .screen-only label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+  .screen-only input { width: 18px; height: 18px; accent-color: #0f766e; }
+  button, a.back { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 24px; background: #0f766e; color: #fff; cursor: pointer; text-decoration: none; }
+  a.back { background: transparent; color: #6b675d; border: 1px solid #e2dccb; font-weight: 600; }
+  button:focus-visible, a.back:focus-visible { outline: 3px solid #2b2a26; outline-offset: 3px; }
+  .note { font-size: 0.9rem; color: #6b675d; margin: 0 0 12px; }
+
+  .page { background: #fffdf7; border: 1px solid #e2dccb; border-radius: 4mm; padding: 10mm; margin-bottom: 8mm; }
+  .page + .page { break-before: page; }
+  h1 { font-size: 1.5rem; margin: 0 0 2mm; }
+  h2 { font-size: 1.05rem; margin: 5mm 0 1.5mm; }
+  .page p, .page li { font-size: 0.95rem; margin: 0; }
+  .page ul, .page ol { margin: 1mm 0 0; padding-left: 1.2em; }
+  .page li + li { margin-top: 1mm; }
+  .safe { border-left: 2mm solid #b5523b; padding: 2mm 0 2mm 4mm; margin-top: 5mm; }
+  .safe h2 { margin-top: 0; }
+  .icon { width: 15mm; height: 15mm; color: #0f766e; flex: none; }
+
+  /* Page 2: two A5 cards for the child, cut along the dashed line */
+  .kids { padding: 0; display: grid; grid-template-rows: 1fr 1fr; height: 270mm; overflow: hidden; }
+  .kid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6mm; padding: 8mm; }
+  .kid + .kid { border-top: 0.6mm dashed #b8b09c; }
+  .kid svg { width: 120mm; height: auto; }
+  .kid strong { font-size: 2.6rem; line-height: 1.1; }
+  .kid.go { background: #fbf3d9; }
+  .kid.stop { background: #e9efe9; }
+
+  /* Page 3: six pocket cards for the parent */
+  .pocket { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); height: 270mm; padding: 0; overflow: hidden; }
+  .pcard { display: flex; flex-direction: column; gap: 2.5mm; padding: 7mm; border-right: 0.5mm dashed #b8b09c; border-bottom: 0.5mm dashed #b8b09c; }
+  .pcard:nth-child(2n) { border-right: 0; }
+  .pcard:nth-last-child(-n+2) { border-bottom: 0; }
+  .pcard .head { display: flex; align-items: center; gap: 3mm; }
+  .pcard b { font-size: 1.5rem; }
+  .pcard .n { font-size: 0.8rem; color: #6b675d; }
+  .page .pcard p { font-size: 1.15rem; }
+  .pcard .ex { color: #6b675d; font-style: italic; }
+
+  body.less-ink .kid.go, body.less-ink .kid.stop { background: #fff; }
+  body.less-ink .kid svg use { color: #fff !important; }
+
+  @media print {
+    body { background: #fff; }
+    .screen-only, .note { display: none; }
+    .wrap { padding: 0; max-width: none; }
+    .page { border: 0; border-radius: 0; margin: 0; }
+    .page:first-of-type { padding: 0; }
+    .kid, .page { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="duck" viewBox="0 0 120 100">
+      <path d="M14 62 C10 40 34 36 52 46 L70 50 C74 40 70 30 74 22 C80 10 100 10 104 24 C108 36 98 42 96 50 C110 54 112 74 100 84 C88 94 40 96 24 86 C16 80 14 72 14 62 Z" fill="currentColor" stroke="#2b2a26" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M103 26 L118 30 L104 36 Z" fill="#e08a3c" stroke="#2b2a26" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="92" cy="24" r="3.6" fill="#2b2a26"/>
+      <path d="M40 64 C52 58 66 62 74 70" fill="none" stroke="#2b2a26" stroke-width="2.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-look" viewBox="0 0 72 72"><path d="M6 36 C18 16 54 16 66 36 C54 56 18 56 6 36 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="36" cy="36" r="9" fill="currentColor"/></symbol>
+    <symbol id="i-same" viewBox="0 0 72 72"><rect x="8" y="30" width="22" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="5"/><rect x="42" y="30" width="22" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="5"/><path d="M19 22 C26 10 46 10 53 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M47 20 L53 23 L55 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-say" viewBox="0 0 72 72"><path d="M10 14 H62 V48 H32 L18 60 V48 H10 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="26" cy="31" r="3.5" fill="currentColor"/><circle cx="46" cy="31" r="3.5" fill="currentColor"/></symbol>
+    <symbol id="i-wait" viewBox="0 0 72 72"><path d="M20 8 H52 M20 64 H52 M24 8 C24 28 48 28 48 36 C48 44 24 44 24 64 M48 8 C48 28 24 28 24 36 C24 44 48 44 48 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pace" viewBox="0 0 72 72"><path d="M6 44 C14 28 22 28 30 44 C38 60 46 60 54 44 C58 36 62 34 66 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6 26 C14 10 22 10 30 26 C38 42 46 42 54 26 C58 18 62 16 66 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity="0.45"/></symbol>
+    <symbol id="i-add" viewBox="0 0 72 72"><circle cx="36" cy="36" r="26" fill="none" stroke="currentColor" stroke-width="5"/><path d="M36 24 V48 M24 36 H48" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <div class="screen-only">
+    <a class="back" href="../">← Πίσω στο παιχνίδι</a>
+    <label><input type="checkbox" id="less-ink"> Λιγότερο μελάνι</label>
+    <button type="button" onclick="window.print()">Εκτύπωση</button>
+  </div>
+  <p class="note">Τρεις σελίδες Α4: μία για τον γονιό, δύο κάρτες για το παιδί (κόψτε στη διακεκομμένη γραμμή) και έξι καρτέλες τσέπης για τον γονιό. Αν τις πλαστικοποιήσετε ή τις κολλήσετε σε χαρτόνι, κρατάνε πολύ. Με «Λιγότερο μελάνι» οι πάπιες μένουν άσπρες, για να τις χρωματίσει το παιδί.</p>
+
+  <!-- Page 1: for the parent -->
+  <section class="page">
+    <h1>Ακολούθα με: οδηγός για τον γονιό</h1>
+    <p>Σε αυτό το παιχνίδι οδηγεί το παιδί. Εσείς κάνετε ό,τι κάνει, με λίγες λέξεις και πολλή υπομονή. Περίπου 5 έως 10 λεπτά, όποτε σας βολεύει, ακόμη και κάθε μέρα.</p>
+
+    <h2>Τι χρειάζεστε</h2>
+    <ul>
+      <li>Δύο ίδια σετ από κάτι απλό, ένα για το παιδί κι ένα για εσάς: τουβλάκια, ζωάκια, ξύλινα κουτάλια και κατσαρολάκια, μαλακές μπάλες, πλαστικά ποτήρια. Ή μόνο το σώμα σας.</li>
+      <li>Λίγο χώρο στο πάτωμα, χωρίς τηλεόραση και θόρυβο.</li>
+      <li>Τις δύο κάρτες για το παιδί: «Οδηγείς εσύ» στην αρχή και «Τέλος» στο τέλος. Έτσι ξέρει τι έρχεται.</li>
+    </ul>
+
+    <h2>Οι έξι ιδέες, με τη σειρά</h2>
+    <ol>
+      <li><b>Κοίτα πρώτα.</b> Αφήστε το παιδί να διαλέξει τι θα κάνει. Κοιτάτε μόνο, με ενδιαφέρον.</li>
+      <li><b>Κάνε το ίδιο.</b> Ό,τι κάνει το παιδί, το κάνετε κι εσείς με το δικό σας παιχνίδι, ακόμη και τους ήχους του.</li>
+      <li><b>Πες το.</b> Μία ή δύο λέξεις για ό,τι κάνει: «Πάνω!» «Έπεσε!»</li>
+      <li><b>Περίμενε.</b> Σταματήστε, χαμογελάστε και μετρήστε από μέσα σας ως το 5. Δώστε του χρόνο να ξεκινήσει κάτι.</li>
+      <li><b>Ακολούθα τον ρυθμό.</b> Όσο γρήγορα ή αργά πηγαίνει το παιδί, τόσο κι εσείς.</li>
+      <li><b>Κάτι μικρό καινούριο.</b> Μία φορά, μια μικρή καινούρια κίνηση πάνω σε ό,τι κάνει ήδη. Αν δεν σας ακολουθήσει, γυρίστε στο να το ακολουθείτε.</li>
+    </ol>
+
+    <h2>Τι βοηθά να αποφύγετε</h2>
+    <ul>
+      <li>Ερωτήσεις-εξέταση, όπως «Τι χρώμα είναι;» ή «Πόσα είναι;».</li>
+      <li>Οδηγίες και διορθώσεις, όπως «Όχι έτσι, βάλ' το εδώ».</li>
+      <li>Να πάρετε το παιχνίδι από τα χέρια του παιδιού.</li>
+    </ul>
+
+    <h2>Από την οθόνη στο δωμάτιο</h2>
+    <p>Τις πρώτες φορές η εφαρμογή σάς δίνει μία ιδέα τη φορά. Όταν τις μάθετε, παίξτε μόνο με τις καρτέλες τσέπης της σελίδας 3, ή χωρίς τίποτα. Αυτός είναι ο στόχος: το κινητό να μη χρειάζεται πια.</p>
+
+    <div class="safe">
+      <h2>Ασφάλεια</h2>
+      <ul>
+        <li>Για παιδιά κάτω των 3: τίποτα που χωράει μέσα σε ένα ρολό χαρτιού υγείας, γιατί μπορεί να πνίξει.</li>
+        <li>Χωρίς μπαταρίες-κουμπιά, μαγνήτες, μπαλόνια, κορδόνια και γυάλινα ή αιχμηρά πράγματα.</li>
+        <li>Μένετε πάντα δίπλα στο παιδί όσο παίζετε.</li>
+      </ul>
+    </div>
+    <p style="margin-top:5mm; font-size:0.85rem; color:#6b675d">Το παιχνίδι δεν είναι θεραπεία και δεν αντικαθιστά ειδικό. Αν σας απασχολεί η επικοινωνία του παιδιού, μιλήστε με τον παιδίατρο, έναν λογοθεραπευτή ή εργοθεραπευτή. tablogames.online</p>
+  </section>
+
+  <!-- Page 2: two cards for the child -->
+  <section class="page kids">
+    <div class="kid go">
+      <svg viewBox="0 0 300 120" role="img" aria-label="Το μικρό παπάκι μπροστά, η μεγάλη πάπια ακολουθεί">
+        <use href="#duck" x="10" y="8" width="150" height="110" style="color:#e7c98a"/>
+        <use href="#duck" x="190" y="52" width="88" height="66" style="color:#f2d16b"/>
+      </svg>
+      <strong>Οδηγείς εσύ</strong>
+    </div>
+    <div class="kid stop">
+      <svg viewBox="0 0 300 120" role="img" aria-label="Η μεγάλη πάπια και το παπάκι ξεκουράζονται δίπλα δίπλα">
+        <use href="#duck" x="40" y="10" width="150" height="110" style="color:#e7c98a"/>
+        <use href="#duck" x="170" y="52" width="88" height="66" style="color:#f2d16b"/>
+      </svg>
+      <strong>Τέλος</strong>
+    </div>
+  </section>
+
+  <!-- Page 3: six pocket cards for the parent -->
+  <section class="page pocket">
+    <div class="pcard"><div class="head"><svg class="icon" aria-hidden="true"><use href="#i-look"/></svg><div><span class="n">1</span><br><b>Κοίτα πρώτα</b></div></div>
+      <p>Το παιδί διαλέγει. Εσείς κοιτάτε, χωρίς ερωτήσεις.</p><p class="ex">Τα στοιβάζει; Τα χτυπά; Τα βάζει στη σειρά;</p></div>
+    <div class="pcard"><div class="head"><svg class="icon" aria-hidden="true"><use href="#i-same"/></svg><div><span class="n">2</span><br><b>Κάνε το ίδιο</b></div></div>
+      <p>Ό,τι κάνει, το κάνετε κι εσείς με το δικό σας παιχνίδι.</p><p class="ex">Χτυπά το κουτάλι; Χτυπήστε κι εσείς.</p></div>
+    <div class="pcard"><div class="head"><svg class="icon" aria-hidden="true"><use href="#i-say"/></svg><div><span class="n">3</span><br><b>Πες το</b></div></div>
+      <p>Μία ή δύο λέξεις για ό,τι κάνει. Δεν χρειάζεται να τις πει κι εκείνο.</p><p class="ex">«Πάνω!» «Έπεσε!» «Μπαμ!»</p></div>
+    <div class="pcard"><div class="head"><svg class="icon" aria-hidden="true"><use href="#i-wait"/></svg><div><span class="n">4</span><br><b>Περίμενε</b></div></div>
+      <p>Σταματήστε, χαμογελάστε, μετρήστε από μέσα σας ως το 5.</p><p class="ex">Αν σας κοιτάξει ή κάνει κάτι, ακολουθήστε το ξανά.</p></div>
+    <div class="pcard"><div class="head"><svg class="icon" aria-hidden="true"><use href="#i-pace"/></svg><div><span class="n">5</span><br><b>Ακολούθα τον ρυθμό</b></div></div>
+      <p>Γρήγορα ή αργά, όπως το παιδί. Αν σταματήσει, σταματάτε.</p><p class="ex">Βάζει τουβλάκια ένα ένα; Κι εσείς ένα ένα.</p></div>
+    <div class="pcard"><div class="head"><svg class="icon" aria-hidden="true"><use href="#i-add"/></svg><div><span class="n">6</span><br><b>Κάτι μικρό καινούριο</b></div></div>
+      <p>Μία φορά, μια μικρή νέα κίνηση. Αν δεν ακολουθήσει, δεν πειράζει.</p><p class="ex">Στοιβάζει; Σπρώξτε απαλά τον δικό σας πύργο: «Μπαμ!»</p></div>
+  </section>
+</div>
+<script>
+  document.getElementById('less-ink').addEventListener('change', (e) => document.body.classList.toggle('less-ink', e.target.checked));
+</script>
+</body>
+</html>

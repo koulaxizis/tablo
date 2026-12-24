@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ακολούθα με · πρωτότυπο · tablogames.online</title>
+<meta name="description" content="Πρωτότυπο: ένα ήρεμο παιχνίδι για παιδί 2 έως 4 ετών και γονιό. Το παιδί οδηγεί και ο γονιός ακολουθεί. Η οθόνη δίνει μόνο στον γονιό μία ιδέα τη φορά.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ακολούθα με">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root {
+    --bg: #f4f1e8; --card: #fffdf7; --text: #2b2a26; --muted: #6b675d; --border: #e2dccb; --accent: #0f766e;
+    --t: 300ms;
+  }
+  body.no-motion { --t: 0ms; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .screen { display: none; min-height: 100vh; min-height: 100dvh; flex-direction: column; align-items: center;
+            justify-content: center; padding: 28px 20px calc(24px + env(safe-area-inset-bottom)); text-align: center; gap: 18px; }
+  .screen.active { display: flex; animation: fade var(--t) ease-out; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.5rem, 5vw, 2.1rem); margin: 0; }
+  p { margin: 0; max-width: 34em; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.9rem; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px;
+           max-width: 520px; width: 100%; text-align: left; }
+  .panel ol, .panel ul { margin: 6px 0 0; padding-left: 1.3em; }
+  .panel li + li { margin-top: 4px; }
+  .panel a { color: var(--accent); }
+  fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+  legend { font-weight: 700; margin-bottom: 6px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choices label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border);
+                   border-radius: 999px; padding: 8px 14px; cursor: pointer; background: var(--bg); min-height: 44px; }
+  .choices input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  .choices label:has(input:checked) { border-color: var(--accent); background: #e3f1ee; }
+  .choices label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button {
+    font: inherit; font-weight: 700; font-size: 1.15rem; border: 0; border-radius: 999px; cursor: pointer;
+    padding: 16px 34px; min-height: 56px; background: var(--accent); color: #fff;
+  }
+  button.quiet { background: transparent; color: var(--muted); border: 1px solid var(--border); font-weight: 600; font-size: 1rem; padding: 10px 20px; min-height: 44px; }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .col { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+
+  /* Ducks: the small one leads, the big one follows */
+  .ducks { width: min(280px, 70vw); height: auto; overflow: visible; }
+  body:not(.no-motion) .ducks .lead { animation: waddle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  body:not(.no-motion) .ducks .follow { animation: waddle 2.4s ease-in-out infinite 0.6s; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes waddle { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+
+  /* One idea for the parent */
+  #idea { justify-content: space-between; }
+  .top { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 640px; gap: 10px; }
+  .dots { display: flex; gap: 8px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--border); }
+  .dot.done { background: var(--accent); opacity: 0.6; }
+  .dot.now { box-shadow: 0 0 0 2px var(--muted); }
+  .idea-body { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 30em; }
+  .idea-word { font-size: clamp(2rem, 9vw, 3.2rem); font-weight: 800; line-height: 1.15; }
+  .idea-do { font-size: 1.2rem; }
+  .idea-ex { font-size: 1.05rem; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; }
+  .idea-avoid { font-size: 0.95rem; }
+  .icon { width: 72px; height: 72px; }
+
+  /* Phone down: near-black, the parent's eyes stay on the child */
+  #down { background: #1a1b1a; color: #8f938e; }
+  #down button { background: #2b2d2b; color: #c9ccc7; }
+  #down button.quiet { background: transparent; border-color: #3a3c3a; color: #8f938e; }
+  #down .remind { font-size: 1.6rem; font-weight: 700; color: #a9ada7; }
+
+  /* Sources, same format as the other games */
+  .sources, .further { max-width: 520px; width: 100%; text-align: left; font-size: 0.88rem; color: var(--muted); }
+  .sources summary, .further summary { cursor: pointer; font-weight: 600; padding: 10px 0; min-height: 44px; }
+  .sources summary:focus-visible, .further summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .sources ul, .further ul { margin: 4px 0 8px; padding-left: 1.2em; }
+  .sources li + li, .further li + li { margin-top: 6px; }
+  .sources a, .further a { color: inherit; }
+  .sources .disclaimer, .further .disclaimer { margin-top: 8px; font-style: italic; }
+
+  .proto { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700;
+           letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
+  body.is-down .proto { display: none; }
+  @media (max-height: 600px) { .ducks { width: 180px; } .screen { gap: 12px; } .icon { width: 52px; height: 52px; } }
+</style>
+</head>
+<body>
+<div class="proto" aria-hidden="true">Πρωτότυπο</div>
+
+<!-- Drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- A duck facing right; body colour comes from currentColor -->
+    <symbol id="duck" viewBox="0 0 120 100">
+      <path d="M14 62 C10 40 34 36 52 46 L70 50 C74 40 70 30 74 22 C80 10 100 10 104 24 C108 36 98 42 96 50 C110 54 112 74 100 84 C88 94 40 96 24 86 C16 80 14 72 14 62 Z" fill="currentColor" stroke="rgba(0,0,0,0.18)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M103 26 L118 30 L104 36 Z" fill="#e08a3c" stroke="rgba(0,0,0,0.18)" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="92" cy="24" r="3.6" fill="#2b2a26"/>
+      <path d="M40 64 C52 58 66 62 74 70" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <!-- Idea icons, simple line drawings -->
+    <symbol id="i-look" viewBox="0 0 72 72"><path d="M6 36 C18 16 54 16 66 36 C54 56 18 56 6 36 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="36" cy="36" r="9" fill="currentColor"/></symbol>
+    <symbol id="i-same" viewBox="0 0 72 72"><rect x="8" y="30" width="22" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="5"/><rect x="42" y="30" width="22" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="5"/><path d="M19 22 C26 10 46 10 53 22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M47 20 L53 23 L55 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-say" viewBox="0 0 72 72"><path d="M10 14 H62 V48 H32 L18 60 V48 H10 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="26" cy="31" r="3.5" fill="currentColor"/><circle cx="46" cy="31" r="3.5" fill="currentColor"/></symbol>
+    <symbol id="i-wait" viewBox="0 0 72 72"><path d="M20 8 H52 M20 64 H52 M24 8 C24 28 48 28 48 36 C48 44 24 44 24 64 M48 8 C48 28 24 28 24 36 C24 44 48 44 48 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pace" viewBox="0 0 72 72"><path d="M6 44 C14 28 22 28 30 44 C38 60 46 60 54 44 C58 36 62 34 66 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6 26 C14 10 22 10 30 26 C38 42 46 42 54 26 C58 18 62 16 66 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity="0.45"/></symbol>
+    <symbol id="i-add" viewBox="0 0 72 72"><circle cx="36" cy="36" r="26" fill="none" stroke="currentColor" stroke-width="5"/><path d="M36 24 V48 M24 36 H48" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- 0. Start: for the parent -->
+<section class="screen active" id="start" aria-labelledby="t-start">
+  <svg class="ducks" viewBox="0 0 300 120" role="img" aria-label="Ένα μικρό παπάκι μπροστά και μια μεγάλη πάπια πίσω του">
+    <use href="#duck" class="follow" x="10" y="8" width="150" height="110" style="color:#e7c98a"/>
+    <use href="#duck" class="lead" x="190" y="52" width="88" height="66" style="color:#f2d16b"/>
+  </svg>
+  <h1 id="t-start">Ακολούθα με</h1>
+  <p class="muted">Ένα ήρεμο παιχνίδι για παιδί 2 έως 4 ετών και γονιό. Το παιδί οδηγεί, εσείς ακολουθείτε. Περίπου 5 έως 10 λεπτά.</p>
+  <div class="panel">
+    <strong>Για τον γονιό, πριν ξεκινήσετε</strong>
+    <ol>
+      <li>Αυτή η οθόνη είναι μόνο για εσάς. Δίνει μία μικρή ιδέα τη φορά.</li>
+      <li>Διαβάζετε την ιδέα, αφήνετε το κινητό κάτω και παίζετε με το παιδί. Το παιδί σχεδόν δεν βλέπει οθόνη.</li>
+      <li>Το παιδί διαλέγει τι θα κάνετε. Εσείς κάνετε το ίδιο, δίπλα του ή απέναντί του.</li>
+      <li>Δεν υπάρχει σωστό ή λάθος, ούτε βαθμός. Αν το παιδί κουραστεί ή φύγει, σταματάτε χωρίς ενοχές.</li>
+    </ol>
+    <p class="small muted" style="margin-top:10px">Εσείς πατάτε τα κουμπιά. Τίποτα δεν τρέχει μόνο του.
+      Για παιδιά κάτω των 3, μόνο παιχνίδια που δεν χωράνε στο στόμα.</p>
+    <p class="small muted" style="margin-top:8px">Προαιρετικά: <a href="ektyposi/">κάρτες για το παιδί και καρτέλα για τον γονιό</a>, για εκτύπωση (Α4).</p>
+  </div>
+  <form class="panel" id="settings" onsubmit="return false">
+    <fieldset>
+      <legend>Με τι θα παίξετε</legend>
+      <div class="choices">
+        <label><input type="radio" name="toy" value="blocks" checked> Τουβλάκια</label>
+        <label><input type="radio" name="toy" value="animals"> Ζωάκια ή κούκλες</label>
+        <label><input type="radio" name="toy" value="kitchen"> Κουτάλια και κατσαρολάκια</label>
+        <label><input type="radio" name="toy" value="balls"> Μπάλες</label>
+        <label><input type="radio" name="toy" value="body"> Μόνο το σώμα μας</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Διάρκεια</legend>
+      <div class="choices">
+        <label><input type="radio" name="length" value="short"> Σύντομη, 4 ιδέες</label>
+        <label><input type="radio" name="length" value="full" checked> Ολόκληρη, 6 ιδέες</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Απαλή υπενθύμιση όταν το κινητό είναι κάτω</legend>
+      <div class="choices">
+        <label><input type="radio" name="remind" value="off" checked> Όχι</label>
+        <label><input type="radio" name="remind" value="2"> Μετά από 2 λεπτά</label>
+        <label><input type="radio" name="remind" value="3"> Μετά από 3 λεπτά</label>
+      </div>
+    </fieldset>
+    <fieldset style="margin-bottom:0">
+      <legend>Κίνηση στην οθόνη</legend>
+      <div class="choices">
+        <label><input type="radio" name="motion" value="soft" checked> Απαλή</label>
+        <label><input type="radio" name="motion" value="none"> Καθόλου</label>
+      </div>
+    </fieldset>
+  </form>
+  <button type="button" data-go="ready">Ξεκινάμε</button>
+  <details class="sources">
+    <summary>Σε τι βασίζεται αυτό το παιχνίδι</summary>
+    <p>Το παιχνίδι σχεδιάστηκε με βάση έρευνες για το παιχνίδι γονιού και παιδιού, όπου ο ενήλικας ακολουθεί το παιδί, και για τις οθόνες στα 2 έως 4.</p>
+    <ul>
+      <li>Σε παιχνίδι με τον γονιό, νήπια με αυτισμό (86 παιδιά έως 36 μηνών) έμεναν περισσότερο σε κοινό παιχνίδι όταν ο γονιός ακολουθούσε τον ρυθμό τους και έκανε ό,τι έκαναν. Γι' αυτό οι ιδέες «Κάνε το ίδιο», «Περίμενε» και «Ακολούθα τον ρυθμό» (μέτρια τεκμηρίωση, μία μελέτη). <a href="https://doi.org/10.1111/jcpp.12481" target="_blank" rel="noopener">Gulsrud κ.ά. 2016, Journal of Child Psychology and Psychiatry</a></li>
+      <li>Όταν ο ενήλικας μιμούνταν το παιδί, έβαζε λέξεις σε ό,τι έκανε και έδειχνε πού και πού κάτι καινούριο, παιδιά με αυτισμό 27 έως 47 μηνών άρχισαν να μιμούνται περισσότερο και από μόνα τους. Γι' αυτό οι ιδέες «Πες το» και «Κάτι μικρό καινούριο» (λίγη τεκμηρίωση, μικρή πιλοτική μελέτη με 21 παιδιά, από θεραπευτές). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3686149/" target="_blank" rel="noopener">Ingersoll 2010, Journal of Autism and Developmental Disorders</a></li>
+      <li>Σε 85 οικογένειες με νήπια με αυτισμό, όσο πιο πολύ ο γονιός ανταποκρινόταν σε ό,τι ξεκινούσε το παιδί, τόσο περισσότερο το παιδί ξεκινούσε κοινό παιχνίδι. Γι' αυτό λιγότερες οδηγίες και ερωτήσεις (λίγη τεκμηρίωση, παρατήρηση χωρίς ομάδα σύγκρισης). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4171210/" target="_blank" rel="noopener">Patterson κ.ά. 2014, Autism</a></li>
+      <li>Το παιχνίδι με τον γονιό βοηθά την επικοινωνία αυτιστικών παιδιών προσχολικής ηλικίας, αν και στις πιο αυστηρές μελέτες το όφελος είναι αβέβαιο (μέτρια τεκμηρίωση). <a href="https://eprints.whiterose.ac.uk/211873/3/s40489-024-00463-0.pdf" target="_blank" rel="noopener">Deniz κ.ά. 2024, Review Journal of Autism and Developmental Disorders</a></li>
+      <li>Για παιδιά 2 έως 4 ετών: έως 1 ώρα οθόνη τη μέρα, όσο λιγότερο τόσο καλύτερα, με τον γονιό παρόντα. Γι' αυτό την οθόνη τη βλέπει μόνο ο γονιός και μένει κάτω τον περισσότερο χρόνο (επίσημη οδηγία). <a href="https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more" target="_blank" rel="noopener">ΠΟΥ 2019</a></li>
+    </ul>
+    <p class="disclaimer">Το παιχνίδι δεν είναι θεραπεία και δεν αντικαθιστά ειδικό. Οι σύνδεσμοι ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
+  <p class="small muted">Οι ρυθμίσεις μένουν μόνο σε αυτή τη συσκευή. Δεν συλλέγουμε δεδομένα.</p>
+  <p class="small muted" id="offline-note" hidden>Το παιχνίδι και οι σελίδες για εκτύπωση αποθηκεύτηκαν σε αυτή τη συσκευή και ανοίγει και χωρίς internet. Στο κινητό μπορείτε να το προσθέσετε στην αρχική οθόνη από το μενού του browser.</p>
+</section>
+
+<!-- 1. Get ready, off screen -->
+<section class="screen" id="ready" aria-labelledby="t-ready">
+  <h2 id="t-ready">Ετοιμαστείτε</h2>
+  <div class="panel">
+    <ol id="ready-list"></ol>
+  </div>
+  <p class="muted">Αν τυπώσατε τις κάρτες, δείξτε στο παιδί την κάρτα «Οδηγείς εσύ» και πείτε: «Τώρα οδηγείς εσύ, κι εγώ σε ακολουθώ!»</p>
+  <button type="button" id="begin">Πρώτη ιδέα</button>
+</section>
+
+<!-- 2. One idea for the parent -->
+<section class="screen" id="idea" aria-labelledby="t-idea">
+  <div class="top">
+    <span id="t-count" class="muted" style="font-weight:600"></span>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+  <div class="idea-body" aria-live="polite">
+    <svg class="icon" aria-hidden="true" style="color:var(--accent)"><use id="idea-icon" href="#i-look"/></svg>
+    <div class="idea-word" id="t-idea"></div>
+    <p class="idea-do" id="idea-do"></p>
+    <p class="idea-ex" id="idea-ex"></p>
+    <p class="idea-avoid muted" id="idea-avoid"></p>
+  </div>
+  <div class="col">
+    <button type="button" id="put-down">Το κινητό κάτω</button>
+    <button type="button" class="quiet" id="left">Το παιδί έφυγε ή δεν θέλει</button>
+  </div>
+</section>
+
+<!-- 3. Phone down -->
+<section class="screen" id="down" aria-labelledby="t-down">
+  <p id="t-down">Αφήστε το κινητό κάτω, με την οθόνη προς τα κάτω.<br>Τα μάτια σας στο παιδί.</p>
+  <p class="remind" id="down-word"></p>
+  <p class="small" id="down-note" hidden>Ήρθε η ώρα για την επόμενη ιδέα, όποτε θέλετε. Δεν βιάζεστε.</p>
+  <div class="col">
+    <button type="button" id="next">Επόμενη ιδέα</button>
+    <button type="button" class="quiet" id="again">Ξανά η ίδια ιδέα</button>
+  </div>
+</section>
+
+<!-- 4. The child left or does not want to -->
+<section class="screen" id="away" aria-labelledby="t-away">
+  <h2 id="t-away">Δεν πειράζει καθόλου</h2>
+  <div class="panel">
+    <ul>
+      <li>Αν πήγε σε κάτι άλλο, πηγαίνετε κι εσείς εκεί και κάντε ό,τι κάνει. Το παιχνίδι μπορεί να αλλάξει.</li>
+      <li>Αν θέλει να είναι μόνο του, καθίστε κοντά, ήσυχα. Μπορεί να έρθει πάλι.</li>
+      <li>Αν είναι κουρασμένο ή στενοχωρημένο, τελειώστε για σήμερα. Αύριο ξανά.</li>
+    </ul>
+  </div>
+  <div class="col">
+    <button type="button" id="resume">Συνεχίζουμε</button>
+    <button type="button" class="quiet" data-go="end">Τελειώσαμε για σήμερα</button>
+  </div>
+</section>
+
+<!-- 5. Calm end: tidy up together -->
+<section class="screen" id="end" aria-labelledby="t-end">
+  <svg class="ducks" viewBox="0 0 300 120" role="img" aria-label="Η μεγάλη πάπια και το παπάκι ξεκουράζονται δίπλα δίπλα">
+    <use href="#duck" x="40" y="10" width="150" height="110" style="color:#e7c98a"/>
+    <use href="#duck" x="170" y="52" width="88" height="66" style="color:#f2d16b"/>
+  </svg>
+  <h2 id="t-end">Τέλος, μαζεύουμε μαζί</h2>
+  <p style="font-size:1.15rem">Μαζέψτε τα παιχνίδια μαζί, ένα ένα. Αν το παιδί μαζεύει με τον δικό του τρόπο, ακολουθήστε το και εδώ.</p>
+  <p class="muted">Αν τυπώσατε τις κάρτες, δείξτε την κάρτα «Τέλος». Ευχαριστήστε το παιδί που σας οδήγησε.</p>
+  <p class="muted small">Για εσάς, χωρίς να το γράψετε πουθενά: τι σας έδειξε σήμερα το παιδί που δεν περιμένατε;</p>
+  <button type="button" class="quiet" id="home">Πίσω στην αρχή</button>
+  <details class="further">
+    <summary>Για τον γονιό: θέλετε να μάθετε περισσότερα;</summary>
+    <ul>
+      <li><a href="https://www.cdc.gov/child-development/positive-parenting-tips/toddlers-2-3-years.html" target="_blank" rel="noopener">CDC</a>: τι κάνουν τα παιδιά 2 έως 3 ετών και πώς να παίζετε μαζί τους (στα αγγλικά).</li>
+      <li><a href="https://www.zerotothree.org/resources/3005-maximizing-the-potential-for-learning-from-screen-experiences-in-early-childhood-what-the-research-says" target="_blank" rel="noopener">Zero to Three</a>: πώς να χρησιμοποιούμε την οθόνη μαζί με το παιδί (στα αγγλικά).</li>
+      <li><a href="https://www.who.int/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more" target="_blank" rel="noopener">Παγκόσμιος Οργανισμός Υγείας</a>: πόση κίνηση, ύπνο και οθόνη χρειάζονται τα παιδιά κάτω των 5 (στα αγγλικά).</li>
+      <li>Αν σας απασχολεί η επικοινωνία του παιδιού, ένας λογοθεραπευτής ή εργοθεραπευτής μπορεί να σας δείξει από κοντά πώς να το ακολουθείτε στο παιχνίδι.</li>
+    </ul>
+    <p class="disclaimer">Οι σύνδεσμοι ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
+</section>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const store = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+
+  // What to get ready, per kind of play. Two of everything: one for the child, one for the parent.
+  const READY = {
+    blocks:  'Δύο σωρούς τουβλάκια, έναν για το παιδί κι έναν για εσάς.',
+    animals: 'Δύο ζωάκια ή κούκλες για το καθένα σας, όσο πιο ίδια γίνεται.',
+    kitchen: 'Δύο κουτάλια ξύλινα και δύο κατσαρολάκια ή μπολ, ένα σετ για το καθένα σας.',
+    balls:   'Δύο μαλακές μπάλες, μία για το καθένα σας.',
+    body:    'Λίγο ελεύθερο χώρο στο πάτωμα. Δεν χρειάζεται τίποτα άλλο.',
+  };
+
+  // The ideas, in order. {ex} differs per kind of play.
+  const IDEAS = [
+    { id: 'look', icon: 'i-look', word: 'Κοίτα πρώτα',
+      do: 'Αφήστε το παιδί να διαλέξει τι θα κάνει. Εσείς κοιτάτε μόνο, με ενδιαφέρον, χωρίς να μιλάτε.',
+      ex: { blocks: 'Τα στοιβάζει; Τα χτυπά; Τα βάζει στη σειρά;', animals: 'Τα περπατά; Τα ταΐζει; Τα βάζει για ύπνο;', kitchen: 'Χτυπά; Ανακατεύει; Βάζει μέσα και βγάζει;', balls: 'Την κυλά; Την πετά; Την κρατά;', body: 'Πηδά; Κάθεται; Κουνάει τα χέρια;' },
+      avoid: 'Χωρίς ερωτήσεις του τύπου «Τι χρώμα είναι;» και χωρίς οδηγίες.' },
+    { id: 'same', icon: 'i-same', word: 'Κάνε το ίδιο',
+      do: 'Κάντε ακριβώς ό,τι κάνει το παιδί, με το δικό σας παιχνίδι. Ακόμη και τους ήχους του.',
+      ex: { blocks: 'Βάζει ένα τουβλάκι πάνω στο άλλο; Βάλτε κι εσείς ένα στο δικό σας.', animals: 'Κάνει το ζωάκι να πηδήξει; Κάνει «χοπ»; Το ίδιο κι εσείς.', kitchen: 'Χτυπά το κουτάλι στο κατσαρολάκι; Χτυπήστε κι εσείς.', balls: 'Κυλά την μπάλα; Κυλήστε κι εσείς τη δική σας.', body: 'Σηκώνει τα χέρια; Σηκώστε κι εσείς.' },
+      avoid: 'Μην πάρετε το παιχνίδι του παιδιού. Παίζετε με το δικό σας.' },
+    { id: 'say', icon: 'i-say', word: 'Πες το',
+      do: 'Συνεχίστε να κάνετε το ίδιο και βάλτε μία ή δύο λέξεις σε ό,τι κάνει.',
+      ex: { blocks: '«Πάνω!» «Έπεσε!» «Μπαμ!»', animals: '«Πηδάει!» «Νάνι!» «Αμ, τρώει!»', kitchen: '«Ντουμ ντουμ!» «Ανακατεύω!» «Μέσα!»', balls: '«Κυλάει!» «Πάει!» «Σταμάτησε!»', body: '«Πάνω!» «Κάτω!» «Γύρω γύρω!»' },
+      avoid: 'Λίγες λέξεις, με χαρά. Δεν χρειάζεται να επαναλάβει το παιδί.' },
+    { id: 'wait', icon: 'i-wait', word: 'Περίμενε',
+      do: 'Σταματήστε λίγο. Κοιτάξτε το παιδί με χαμόγελο και μετρήστε από μέσα σας ως το 5.',
+      ex: { blocks: 'Αν σας κοιτάξει, σας δώσει ένα τουβλάκι ή κάνει κάτι, ακολουθήστε το ξανά.', animals: 'Αν σας κοιτάξει ή φέρει το ζωάκι του κοντά στο δικό σας, ακολουθήστε το ξανά.', kitchen: 'Αν σας κοιτάξει ή χτυπήσει ξανά, ακολουθήστε το ξανά.', balls: 'Αν σας κοιτάξει ή σας στείλει την μπάλα, ακολουθήστε το ξανά.', body: 'Αν σας κοιτάξει ή κάνει μια κίνηση, ακολουθήστε το ξανά.' },
+      avoid: 'Η σιωπή είναι εντάξει. Δίνει στο παιδί χρόνο να ξεκινήσει κάτι.' },
+    { id: 'pace', icon: 'i-pace', word: 'Ακολούθα τον ρυθμό',
+      do: 'Πηγαίνετε όσο γρήγορα ή αργά πηγαίνει το παιδί. Αν σταματήσει, σταματάτε κι εσείς.',
+      ex: { blocks: 'Αν βάζει τουβλάκια αργά, ένα ένα, κάντε κι εσείς το ίδιο αργά.', animals: 'Αν το ζωάκι του περπατά αργά, το ίδιο και το δικό σας.', kitchen: 'Αν χτυπά δυνατά και γρήγορα ή σιγά και αργά, ταιριάξτε τον ρυθμό.', balls: 'Αν κυλά την μπάλα σιγά, κυλήστε κι εσείς σιγά.', body: 'Αν κουνιέται γρήγορα ή αργά, ταιριάξτε τον ρυθμό.' },
+      avoid: 'Μη βιάζετε το παιδί. Εκείνο κρατά το τιμόνι.' },
+    { id: 'add', icon: 'i-add', word: 'Κάτι μικρό καινούριο',
+      do: 'Μία φορά, κάντε μια μικρή καινούρια κίνηση με το δικό σας παιχνίδι, πάνω σε ό,τι κάνει ήδη. Πείτε τη με μία λέξη.',
+      ex: { blocks: 'Στοιβάζει; Σπρώξτε απαλά τον δικό σας πύργο: «Μπαμ!»', animals: 'Περπατά το ζωάκι; Κάντε το δικό σας να χορέψει: «Χορεύει!»', kitchen: 'Χτυπά; Χτυπήστε στο καπάκι: «Τιν!»', balls: 'Κυλά την μπάλα; Κυλήστε τη δική σας προς το μέρος του: «Σε σένα!»', body: 'Πηδά; Κάντε ένα πήδημα και μετά καθίστε: «Κάτω!»' },
+      avoid: 'Αν δεν σας ακολουθήσει, δεν πειράζει. Γυρίστε απλώς στο να ακολουθείτε εσείς.' },
+  ];
+  const SHORT = ['look', 'same', 'say', 'wait'];
+
+  // ---- Settings (kept on this device only) ----
+  const form = $('settings');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saved = (() => { try { return JSON.parse(store && store.getItem('akolouthame-settings')) || {}; } catch (e) { return {}; } })();
+  if (!saved.motion && reduce) saved.motion = 'none';
+  for (const [k, v] of Object.entries(saved)) {
+    const el = form.querySelector(`input[name="${k}"][value="${v}"]`);
+    if (el) el.checked = true;
+  }
+  const setting = (k) => form.querySelector(`input[name="${k}"]:checked`).value;
+  function applySettings() {
+    document.body.classList.toggle('no-motion', setting('motion') === 'none');
+    const all = {};
+    ['toy', 'length', 'remind', 'motion'].forEach((k) => { all[k] = setting(k); });
+    try { store && store.setItem('akolouthame-settings', JSON.stringify(all)); } catch (e) {}
+  }
+  form.addEventListener('change', applySettings);
+  applySettings();
+
+  // ---- Very soft reminder: one low note, only if the parent chose it ----
+  let ctx = null;
+  function softNote() {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const t = ctx.currentTime;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(392, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.04, t + 0.4);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+      o.connect(g).connect(ctx.destination);
+      o.start(t); o.stop(t + 2.3);
+    } catch (e) { /* no audio: the note on screen is enough */ }
+    if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) {} }
+  }
+  function unlockAudio() { // a tap is needed before sound can play later
+    if (setting('remind') === 'off') return;
+    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); } catch (e) {}
+  }
+
+  // ---- Game state ----
+  let list = [], idx = 0, timer = null;
+
+  function prepare() {
+    const toy = setting('toy');
+    const items = [
+      READY[toy],
+      'Καθίστε στο πάτωμα, στο ύψος του παιδιού, απέναντι ή δίπλα του, ώστε να βλέπετε το πρόσωπό του.',
+      'Κλείστε την τηλεόραση και ό,τι άλλο κάνει θόρυβο.',
+    ];
+    $('ready-list').innerHTML = items.map((t) => `<li>${t}</li>`).join('');
+  }
+
+  function begin() {
+    unlockAudio();
+    list = setting('length') === 'short' ? IDEAS.filter((i) => SHORT.includes(i.id)) : IDEAS.slice();
+    idx = 0;
+    showIdea();
+  }
+
+  function showIdea() {
+    clearTimeout(timer);
+    const it = list[idx], toy = setting('toy');
+    $('t-count').textContent = `Ιδέα ${idx + 1} από ${list.length}`;
+    const dots = $('dots'); dots.innerHTML = '';
+    list.forEach((_, i) => { const d = document.createElement('span'); d.className = 'dot' + (i < idx ? ' done' : '') + (i === idx ? ' now' : ''); dots.appendChild(d); });
+    $('idea-icon').setAttribute('href', '#' + it.icon);
+    $('t-idea').textContent = it.word;
+    $('idea-do').textContent = it.do;
+    $('idea-ex').textContent = it.ex[toy];
+    $('idea-avoid').textContent = it.avoid;
+    $('next').textContent = idx + 1 >= list.length ? 'Τελειώσαμε' : 'Επόμενη ιδέα';
+    show('idea');
+  }
+
+  function putDown() {
+    const it = list[idx];
+    $('down-word').textContent = it.word;
+    $('down-note').hidden = true;
+    show('down');
+    const mins = setting('remind');
+    if (mins !== 'off') {
+      timer = setTimeout(() => { $('down-note').hidden = false; softNote(); }, Number(mins) * 60 * 1000);
+    }
+  }
+
+  $('begin').addEventListener('click', begin);
+  $('put-down').addEventListener('click', putDown);
+  $('next').addEventListener('click', () => { clearTimeout(timer); idx++; if (idx >= list.length) show('end'); else showIdea(); });
+  $('again').addEventListener('click', () => { clearTimeout(timer); showIdea(); });
+  $('left').addEventListener('click', () => show('away'));
+  $('resume').addEventListener('click', showIdea);
+
+  // ---- Keep the screen on only where it helps ----
+  // On "phone down" the screen may sleep, unless a reminder was chosen (a sleeping phone cannot remind).
+  let wake = null;
+  async function keepAwake(on) {
+    try {
+      if (on && !wake && 'wakeLock' in navigator) {
+        wake = await navigator.wakeLock.request('screen');
+        wake.addEventListener('release', () => { wake = null; });
+      } else if (!on && wake) { await wake.release(); wake = null; }
+    } catch (e) { wake = null; /* not supported or refused: the game still works */ }
+  }
+  const awakeFor = (id) => ['ready', 'idea', 'away', 'end'].includes(id) || (id === 'down' && setting('remind') !== 'off');
+  document.addEventListener('visibilitychange', () => {
+    const active = document.querySelector('.screen.active');
+    if (document.visibilityState === 'visible' && active && awakeFor(active.id)) keepAwake(true);
+  });
+
+  // ---- Offline: this game's own service worker ----
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
+      .then(() => { $('offline-note').hidden = false; }).catch(() => {});
+  }
+
+  // ---- Navigation ----
+  function show(id) {
+    if (id !== 'down') clearTimeout(timer);
+    if (id === 'ready') prepare();
+    keepAwake(awakeFor(id));
+    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
+    document.body.classList.toggle('is-down', id === 'down');
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', id === 'down' ? '#1a1b1a' : '#f4f1e8');
+    const focusable = $(id).querySelector('button:not([hidden])');
+    if (focusable) focusable.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go)));
+  $('home').addEventListener('click', () => show('start'));
+})();
+</script>
+</body>
+</html>
