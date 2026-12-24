@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Πώς νιώθει ο σκαντζόχοιρος; · πρωτότυπο · tablogames.online</title>
+<meta name="description" content="Πρωτότυπο: μικρές ιστορίες με τον σκαντζόχοιρο για παιδί 4 έως 6 ετών και γονιό. Ονομάζετε μαζί το συναίσθημα και μετά μιλάτε για τη δική σας μέρα, χωρίς οθόνη.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Πώς νιώθει;">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+  :root {
+    --bg: #f4f1e8; --card: #fffdf7; --text: #2b2a26; --muted: #6b675d; --border: #e2dccb; --accent: #0f766e;
+    --t: 300ms;
+  }
+  body.no-motion { --t: 0ms; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .screen { display: none; min-height: 100vh; min-height: 100dvh; flex-direction: column; align-items: center;
+            justify-content: center; padding: 28px 20px calc(24px + env(safe-area-inset-bottom)); text-align: center; gap: 18px; }
+  .screen.active { display: flex; animation: fade var(--t) ease-out; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  h1 { font-size: clamp(1.7rem, 6vw, 2.5rem); margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.4rem, 5vw, 2rem); margin: 0; }
+  p { margin: 0; max-width: 34em; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.9rem; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px;
+           max-width: 520px; width: 100%; text-align: left; }
+  .panel ol, .panel ul { margin: 6px 0 0; padding-left: 1.3em; }
+  .panel li + li { margin-top: 6px; }
+  .panel a { color: var(--accent); }
+  fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+  legend { font-weight: 700; margin-bottom: 6px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choices label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border);
+                   border-radius: 999px; padding: 8px 14px; cursor: pointer; background: var(--bg); min-height: 44px; }
+  .choices input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; }
+  .choices label:has(input:checked) { border-color: var(--accent); background: #e3f1ee; }
+  .choices label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+  button {
+    font: inherit; font-weight: 700; font-size: 1.15rem; border: 0; border-radius: 999px; cursor: pointer;
+    padding: 16px 34px; min-height: 56px; background: var(--accent); color: #fff;
+  }
+  button.quiet { background: transparent; color: var(--muted); border: 1px solid var(--border); font-weight: 600; font-size: 1rem; padding: 10px 20px; min-height: 44px; }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .col { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+
+  .top { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 640px; gap: 10px; }
+  .dots { display: flex; gap: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--border); }
+  .dot.done { background: var(--muted); }
+  .dot.now { box-shadow: 0 0 0 2px var(--muted); }
+
+  /* Faces row on the intro, and face buttons when choosing */
+  .faces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 520px; }
+  .faces.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 380px; }
+  .faces.n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .face-card { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--card);
+               border: 1px solid var(--border); border-radius: 18px; padding: 10px 6px 8px; color: var(--text);
+               font-weight: 700; font-size: 1.05rem; min-height: 0; }
+  button.face-card { padding: 10px 6px 8px; background: var(--card); color: var(--text); }
+  button.face-card:active { background: #e3f1ee; }
+  .face-card svg { width: 100%; max-width: 120px; height: auto; }
+  .intro-faces .face-card svg { max-width: 92px; }
+
+  /* Story */
+  #story { justify-content: space-between; }
+  .scene { width: min(92vw, 460px); height: auto; }
+  body:not(.no-motion) .scene .hogmain { animation: bob 4s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  .tale { font-size: clamp(1.25rem, 4.6vw, 1.6rem); font-weight: 600; max-width: 22em; }
+  .ask { font-size: 1.1rem; }
+  .ask strong { white-space: nowrap; }
+
+  /* Named */
+  .big-face { width: min(46vw, 34vh, 200px); height: auto; }
+  body:not(.no-motion) .big-face { animation: breathe 4s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { transform: scale(0.97); } 50% { transform: scale(1); } }
+  .steps { list-style: none; padding: 0 !important; }
+  .steps li { display: grid; grid-template-columns: 2.2em 1fr; gap: 6px; align-items: start; }
+  .steps .n { width: 1.8em; height: 1.8em; border-radius: 50%; background: #e3f1ee; color: var(--accent); font-weight: 800;
+              display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+  .other { border-left: 4px solid var(--accent); padding: 4px 0 4px 12px; text-align: left; max-width: 520px; width: 100%; }
+
+  /* Calm end */
+  .hog-end { width: min(200px, 50vw); height: auto; }
+  .breath { width: 90px; height: 90px; border-radius: 50%; background: #e3f1ee; border: 3px solid #b9ddd6; }
+  body:not(.no-motion) .breath { animation: breath 8s ease-in-out infinite; }
+  @keyframes breath { 0%,100% { transform: scale(0.75); } 50% { transform: scale(1.1); } }
+
+  /* Screen off */
+  #dark { background: #1a1b1a; color: #8f938e; }
+  #dark button { background: #2b2d2b; color: #c9ccc7; }
+
+  /* Sources, same format as the other games */
+  .sources, .further { max-width: 520px; width: 100%; text-align: left; font-size: 0.88rem; color: var(--muted); }
+  .sources summary, .further summary { cursor: pointer; font-weight: 600; padding: 10px 0; min-height: 44px; }
+  .sources summary:focus-visible, .further summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .sources ul, .further ul { margin: 4px 0 8px; padding-left: 1.2em; }
+  .sources li + li, .further li + li { margin-top: 6px; }
+  .sources a, .further a { color: inherit; }
+  .sources .disclaimer, .further .disclaimer { margin-top: 8px; font-style: italic; }
+
+  .proto { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700;
+           letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
+  #dark .proto { display: none; }
+  @media (max-height: 640px) { .screen { gap: 12px; } .scene { width: min(80vw, 360px); } .face-card svg { max-width: 84px; } }
+</style>
+</head>
+<body>
+<div class="proto" aria-hidden="true">Πρωτότυπο</div>
+<!-- Shared drawings, feelings and stories (also used by the printables) -->
+<script src="shared.js"></script>
+
+
+<!-- 0. Start: for the parent -->
+<section class="screen active" id="start" aria-labelledby="t-start">
+  <h1 id="t-start">Πώς νιώθει ο σκαντζόχοιρος;</h1>
+  <p class="muted">Μικρές ιστορίες για παιδί 4 έως 6 ετών και γονιό. Ονομάζετε μαζί το συναίσθημα και μετά μιλάτε για τη δική σας μέρα. Περίπου 10 λεπτά.</p>
+  <div class="panel">
+    <strong>Για τον γονιό, πριν ξεκινήσετε</strong>
+    <ol>
+      <li>Διαβάζετε φωναχτά μια μικρή ιστορία και ρωτάτε: «Πώς νιώθει ο σκαντζόχοιρος;»</li>
+      <li>Το παιδί δείχνει ένα πρόσωπο. <strong>Δεν υπάρχει λάθος απάντηση.</strong> Ρωτήστε «Γιατί λες;» και δεχτείτε ό,τι πει.</li>
+      <li>Κάντε μαζί το πρόσωπο, σαν καθρέφτης, και πείτε πού το νιώθουμε στο σώμα και τι θα βοηθούσε.</li>
+      <li>Στο τέλος η οθόνη σβήνει. Λέτε <strong>εσείς πρώτοι</strong> μια δική σας στιγμή της μέρας, και μετά το παιδί, αν θέλει.</li>
+    </ol>
+    <p class="small muted" style="margin-top:10px">Εσείς πατάτε τα κουμπιά. Τίποτα δεν τρέχει μόνο του και δεν υπάρχει χρόνος.
+      Αν το παιδί δεν θέλει να μιλήσει, αρκεί να δείχνει. Αν κουραστεί, σταματάτε.</p>
+    <p class="small muted" style="margin-top:8px">Προαιρετικά: <a href="ektyposi/">κάρτες συναισθημάτων, οι ιστορίες σε χαρτί και ο πίνακας «Πώς νιώθω σήμερα;»</a>, για εκτύπωση (Α4).</p>
+  </div>
+  <form class="panel" id="settings" onsubmit="return false">
+    <fieldset>
+      <legend>Συναισθήματα</legend>
+      <div class="choices">
+        <label><input type="radio" name="set" value="3"> 3: χαρά, λύπη, θυμός</label>
+        <label><input type="radio" name="set" value="4" checked> 4: και φόβος</label>
+        <label><input type="radio" name="set" value="6"> 6: και έκπληξη, ηρεμία</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Πόσες ιστορίες</legend>
+      <div class="choices">
+        <label><input type="radio" name="count" value="3" checked> 3</label>
+        <label><input type="radio" name="count" value="4"> 4</label>
+        <label><input type="radio" name="count" value="5"> 5</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Ήχος</legend>
+      <div class="choices">
+        <label><input type="radio" name="sound" value="normal"> Κανονικός</label>
+        <label><input type="radio" name="sound" value="low" checked> Χαμηλός</label>
+        <label><input type="radio" name="sound" value="off"> Χωρίς ήχο</label>
+      </div>
+    </fieldset>
+    <fieldset style="margin-bottom:0">
+      <legend>Κίνηση στην οθόνη</legend>
+      <div class="choices">
+        <label><input type="radio" name="motion" value="soft" checked> Απαλή</label>
+        <label><input type="radio" name="motion" value="none"> Καθόλου</label>
+      </div>
+    </fieldset>
+  </form>
+  <button type="button" data-go="intro">Ξεκινάμε</button>
+  <details class="sources">
+    <summary>Σε τι βασίζεται αυτό το παιχνίδι</summary>
+    <p>Το παιχνίδι σχεδιάστηκε με βάση έρευνες για το πώς οι γονείς βοηθούν τα παιδιά να καταλαβαίνουν τα συναισθήματά τους. Δανείζεται μόνο τα βήματα ενός προγράμματος για γονείς, όχι το ίδιο το πρόγραμμα.</p>
+    <ul>
+      <li>Στο πρόγραμμα γονέων Tuning in to Kids οι γονείς μαθαίνουν να προσέχουν, να ονομάζουν και να δέχονται το συναίσθημα του παιδιού, και μετά να βοηθούν να βρεθεί λύση. Σε δοκιμή με 216 γονείς παιδιών 4 έως 5 ετών, οι γονείς ανέφεραν λιγότερα προβλήματα συμπεριφοράς (d 0,57), οι δάσκαλοι λιγότερα (d 0,23), και τα παιδιά ήξεραν περισσότερα για τα συναισθήματα. Είναι 6 έως 8 συναντήσεις για γονείς, όχι παιχνίδι, και η τεκμηρίωση θεωρείται προκαταρκτική (μέτρια τεκμηρίωση). <a href="https://foundations.org.uk/wp-content/uploads/2025/03/guidebook-intervention-info-sheet-tuning-in-to-kids.pdf" target="_blank" rel="noopener">Foundations 2023, φύλλο τεκμηρίων</a></li>
+      <li>Μια μικρή δοκιμή του ίδιου προγράμματος στη Νορβηγία, με γονείς παιδιών 5 έως 6 ετών, βρήκε ότι οι γονείς χρησιμοποιούσαν περισσότερο αυτά τα βήματα. Στον αυτοέλεγχο των παιδιών δεν φάνηκε διαφορά (λίγη τεκμηρίωση, μικρή μελέτη). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8554311" target="_blank" rel="noopener">Bølstad κ.ά. 2021, Frontiers in Psychology</a></li>
+      <li>Τα παιδιά που αναγνωρίζουν και ονομάζουν καλύτερα τα συναισθήματα τα πάνε λίγο καλύτερα με τους άλλους και έχουν λίγο λιγότερα προβλήματα συμπεριφοράς. Η σχέση είναι μικρή έως μέτρια και δεν δείχνει από μόνη της αιτία (ανασκόπηση πολλών μελετών, ηλικίες 2 έως 18). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2975582" target="_blank" rel="noopener">Trentacosta και Fine 2010, Social Development</a></li>
+      <li>Στον αυτισμό, η εξάσκηση στην αναγνώριση συναισθημάτων βελτιώνει την ίδια την άσκηση, αλλά δεν είναι γνωστό πόσο περνά στην καθημερινή ζωή (13 τυχαιοποιημένες μελέτες). Γι' αυτό εδώ η οθόνη δίνει μόνο την αφορμή, και η εξάσκηση γίνεται με αληθινά πρόσωπα και αληθινές στιγμές της μέρας. <a href="https://doi.org/10.1080/17518423.2017.1305004" target="_blank" rel="noopener">Berggren κ.ά. 2018, Developmental Neurorehabilitation</a></li>
+      <li>Για παιδιά κάτω των 6 με ΔΕΠΥ, πρώτη επιλογή είναι η εκπαίδευση των γονιών, πριν από οτιδήποτε άλλο. Γι' αυτό το παιχνίδι μιλά κυρίως στον γονιό (επίσημη οδηγία). <a href="https://www.cdc.gov/adhd/articles/behavior-therapy-first-young-children.html" target="_blank" rel="noopener">CDC</a></li>
+    </ul>
+    <p class="disclaimer">Το παιχνίδι δεν είναι θεραπεία και δεν αντικαθιστά ειδικό. Οι σύνδεσμοι ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
+  <p class="small muted">Οι ρυθμίσεις μένουν μόνο σε αυτή τη συσκευή. Δεν συλλέγουμε δεδομένα.</p>
+  <p class="small muted" id="offline-note" hidden>Το παιχνίδι και οι σελίδες για εκτύπωση αποθηκεύτηκαν σε αυτή τη συσκευή και ανοίγει και χωρίς internet. Στο κινητό μπορείτε να το προσθέσετε στην αρχική οθόνη από το μενού του browser.</p>
+</section>
+
+<!-- 1. Intro: the faces -->
+<section class="screen" id="intro" aria-labelledby="t-intro">
+  <h2 id="t-intro">Ο σκαντζόχοιρος έχει πολλά πρόσωπα</h2>
+  <div class="faces intro-faces" id="intro-faces"></div>
+  <p style="font-size:1.15rem">Δείξτε τα ένα ένα και πείτε το όνομά τους. Μπορείτε να τα κάνετε κι εσείς με το πρόσωπό σας;</p>
+  <p class="muted">Καθίστε δίπλα δίπλα. Όταν είστε έτοιμοι, πατήστε.</p>
+  <button type="button" id="begin">Πρώτη ιστορία</button>
+</section>
+
+<!-- 2. Story -->
+<section class="screen" id="story" aria-labelledby="t-story">
+  <div class="top">
+    <span id="t-story" class="muted" style="font-weight:600"></span>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+  <svg class="scene" id="scene" viewBox="0 0 380 180" role="img" aria-label=""></svg>
+  <p class="tale" id="tale" aria-live="polite"></p>
+  <div class="col">
+    <p class="ask muted">Ρωτήστε: <strong>«Πώς νιώθει ο σκαντζόχοιρος;»</strong></p>
+    <button type="button" data-go="pick">Δείξε το πρόσωπο</button>
+  </div>
+</section>
+
+<!-- 3. Pick a face -->
+<section class="screen" id="pick" aria-labelledby="t-pick">
+  <h2 id="t-pick">Πώς νιώθει;</h2>
+  <p class="muted">Το παιδί δείχνει ή πατά ένα πρόσωπο.</p>
+  <div class="faces" id="pick-faces"></div>
+  <button type="button" class="quiet" id="unsure">Δεν είμαστε σίγουροι</button>
+</section>
+
+<!-- 4. Named: mirror, body, help -->
+<section class="screen" id="named" aria-labelledby="t-named">
+  <svg class="big-face" id="named-face" viewBox="0 0 200 200" role="img" aria-label=""></svg>
+  <h2 id="t-named"></h2>
+  <p class="other" id="other" hidden></p>
+  <div class="panel">
+    <ol class="steps">
+      <li><span class="n">1</span><span><strong>Σαν καθρέφτης.</strong> Κάντε μαζί αυτό το πρόσωπο. Πείτε: <span id="say-feel"></span></span></li>
+      <li><span class="n">2</span><span><strong>Στο σώμα.</strong> <span id="body"></span> Πού το νιώθει ο σκαντζόχοιρος;</span></li>
+      <li><span class="n">3</span><span><strong>Τι θα βοηθούσε;</strong> Ρωτήστε το παιδί πρώτα. <span id="help" class="muted"></span></span></li>
+    </ol>
+  </div>
+  <button type="button" id="next">Επόμενη ιστορία</button>
+</section>
+
+<!-- 5. Screen off: your own day -->
+<section class="screen" id="yours" aria-labelledby="t-yours">
+  <h2 id="t-yours">Τώρα η σειρά σας</h2>
+  <div class="panel">
+    <ol>
+      <li><strong>Εσείς πρώτοι.</strong> Πείτε μια στιγμή της μέρας σας: «Σήμερα ένιωσα χαρά όταν… / λίγη λύπη όταν…» και δείξτε το πρόσωπο.</li>
+      <li>Ρωτήστε το παιδί: «Εσύ πώς ένιωσες σήμερα;» Μπορεί να δείξει μια <a href="ektyposi/">τυπωμένη κάρτα</a> ή να κάνει το πρόσωπο.</li>
+      <li>Ακούστε και ονομάστε: «Κατάλαβα. Ένιωσες θυμό όταν…» Δεν χρειάζεται να το διορθώσετε ούτε να το λύσετε αμέσως.</li>
+      <li>Αν έχετε τον πίνακα «Πώς νιώθω σήμερα;», βάλτε ο καθένας το μανταλάκι του στο πρόσωπο που ταιριάζει.</li>
+    </ol>
+  </div>
+  <button type="button" data-go="dark">Σβήνουμε την οθόνη</button>
+</section>
+
+<section class="screen" id="dark" aria-labelledby="t-dark">
+  <p id="t-dark">Η οθόνη ξεκουράζεται. Μιλήστε για τη μέρα σας.</p>
+  <button type="button" data-go="end">Τελειώσαμε</button>
+</section>
+
+<!-- 6. Calm end -->
+<section class="screen" id="end" aria-labelledby="t-end">
+  <svg class="hog-end" viewBox="0 0 200 160" role="img" aria-label="Ο σκαντζόχοιρος κουλουριάστηκε ήρεμος"><use href="#hogsleep"/></svg>
+  <h2 id="t-end">Ο σκαντζόχοιρος ηρεμεί</h2>
+  <div class="breath" aria-hidden="true"></div>
+  <p style="font-size:1.15rem">Πάρτε μαζί τρεις αργές ανάσες. Η κοιλιά φουσκώνει σιγά σιγά… και ξεφουσκώνει.</p>
+  <p class="muted">Όλα τα συναισθήματα επιτρέπονται. Τέλος για σήμερα. Τα πήγατε υπέροχα μαζί.</p>
+  <button type="button" class="quiet" id="home">Πίσω στην αρχή</button>
+  <details class="further">
+    <summary>Για τον γονιό: θέλετε να μάθετε περισσότερα;</summary>
+    <ul>
+      <li><a href="https://emergingminds.com.au/resources/podcast/tuning-in-to-kids-and-the-value-of-emotionally-connecting-with-children/transcript" target="_blank" rel="noopener">Emerging Minds</a>: συζήτηση για το Tuning in to Kids και το πώς μιλάμε στο παιδί για τα συναισθήματα (στα αγγλικά).</li>
+      <li><a href="https://www.cdc.gov/child-development/positive-parenting-tips/preschooler-3-5-years.html" target="_blank" rel="noopener">CDC</a>: τι κάνουν τα παιδιά 3 έως 5 ετών και πώς να τα στηρίζετε (στα αγγλικά).</li>
+      <li><a href="https://foundations.org.uk/toolkit/guidebook/tuning-in-to-kids" target="_blank" rel="noopener">Foundations</a>: τι είναι το πρόγραμμα Tuning in to Kids και τι ξέρουμε γι' αυτό (στα αγγλικά).</li>
+      <li><a href="https://developingchild.harvard.edu/resources/handouts-tools/activities-guide-enhancing-and-practicing-executive-function-skills/" target="_blank" rel="noopener">Harvard Center on the Developing Child</a>: παιχνίδια για αυτοέλεγχο ανά ηλικία (στα αγγλικά).</li>
+    </ul>
+    <p class="disclaimer">Αν τα δύσκολα συναισθήματα κρατούν πολύ ή σας ανησυχούν, μιλήστε με τον παιδίατρο ή με έναν ειδικό. Οι σύνδεσμοι ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
+</section>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const store = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+  const { FEELINGS, STORIES, face } = window.TabloFaces;
+
+  const SETS = {
+    3: ['joy', 'sad', 'anger'],
+    4: ['joy', 'sad', 'anger', 'fear'],
+    6: ['joy', 'sad', 'anger', 'fear', 'surprise', 'calm'],
+  };
+
+
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  // ---- Settings (kept on this device only) ----
+  const form = $('settings');
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saved = (() => { try { return JSON.parse(store && store.getItem('niothei-settings')) || {}; } catch (e) { return {}; } })();
+  if (!saved.motion && reduce) saved.motion = 'none';
+  for (const [k, v] of Object.entries(saved)) {
+    const el = form.querySelector(`input[name="${k}"][value="${v}"]`);
+    if (el) el.checked = true;
+  }
+  const setting = (k) => form.querySelector(`input[name="${k}"]:checked`).value;
+  function applySettings() {
+    document.body.classList.toggle('no-motion', setting('motion') === 'none');
+    try { store && store.setItem('niothei-settings', JSON.stringify({ set: setting('set'), count: setting('count'), sound: setting('sound'), motion: setting('motion') })); } catch (e) {}
+  }
+  form.addEventListener('change', applySettings);
+  applySettings();
+
+  // ---- One soft note when a face is chosen (never a win or error sound) ----
+  let ctx = null;
+  function note() {
+    const level = setting('sound');
+    if (level === 'off') return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const vol = level === 'low' ? 0.04 : 0.1;
+      const t = ctx.currentTime;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(440, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
+      o.connect(g).connect(ctx.destination);
+      o.start(t); o.stop(t + 1.3);
+    } catch (e) { /* no audio: play on with the picture */ }
+  }
+
+  // ---- Faces ----
+  function faceCard(id, asButton) {
+    const f = FEELINGS[id];
+    const el = document.createElement(asButton ? 'button' : 'div');
+    el.className = 'face-card';
+    if (asButton) { el.type = 'button'; el.dataset.feel = id; }
+    el.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true">${face(id)}</svg><span>${f.name}</span>`;
+    return el;
+  }
+  function fillFaces(box, ids, asButton) {
+    box.innerHTML = '';
+    box.className = 'faces' + (box.id === 'intro-faces' ? ' intro-faces' : '') + (ids.length === 4 ? ' n4' : ids.length === 6 ? ' n6' : '');
+    ids.forEach((id) => box.appendChild(faceCard(id, asButton)));
+  }
+
+  // ---- Game state ----
+  let feelings = [], order = [], idx = 0;
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  // Pick stories so that different feelings come up, then fill up if more are wanted.
+  function pickStories(n) {
+    const pool = shuffle(STORIES.filter((s) => feelings.includes(s.feel)));
+    const picked = [], seen = new Set();
+    for (const s of pool) if (!seen.has(s.feel) && picked.length < n) { picked.push(s); seen.add(s.feel); }
+    for (const s of pool) if (!picked.includes(s) && picked.length < n) picked.push(s);
+    // Calm, if in the set, works best as the last story.
+    const calm = picked.findIndex((s) => s.feel === 'calm');
+    if (calm >= 0) picked.push(picked.splice(calm, 1)[0]);
+    return picked;
+  }
+
+  function prepareIntro() {
+    feelings = SETS[setting('set')];
+    fillFaces($('intro-faces'), feelings, false);
+  }
+
+  function begin() {
+    order = pickStories(Number(setting('count')));
+    idx = 0;
+    fillFaces($('pick-faces'), feelings, true);
+    showStory();
+  }
+
+  function paintDots() {
+    const dots = $('dots'); dots.innerHTML = '';
+    order.forEach((s, i) => {
+      const d = document.createElement('span');
+      d.className = 'dot' + (i < idx ? ' done' : '') + (i === idx ? ' now' : '');
+      dots.appendChild(d);
+    });
+  }
+
+  function showStory() {
+    const s = order[idx];
+    $('t-story').textContent = `Ιστορία ${idx + 1} από ${order.length}`;
+    paintDots();
+    const hog = s.sleep
+      ? '<use class="hogmain" href="#hogsleep" x="20" y="20" width="200" height="160"/>'
+      : '<use class="hogmain" href="#hog" x="0" y="20" width="200" height="160"/>';
+    $('scene').innerHTML = `<ellipse cx="190" cy="172" rx="180" ry="7" fill="#e2dccb"/>${hog}<use href="#${s.prop}" x="210" y="10" width="160" height="160"/>`;
+    $('scene').setAttribute('aria-label', s.alt);
+    $('tale').textContent = s.text;
+    show('story');
+  }
+
+  function showNamed(id, modelled) {
+    const s = order[idx], f = FEELINGS[id];
+    $('named-face').innerHTML = face(id);
+    $('named-face').setAttribute('aria-label', 'Πρόσωπο: ' + f.name);
+    $('t-named').textContent = modelled ? `Εγώ νομίζω ότι νιώθει ${f.word}` : `Ο σκαντζόχοιρος νιώθει ${f.word}`;
+    $('say-feel').textContent = `«Νιώθει ${f.word}. Είναι ${f.adj}.»`;
+    $('body').textContent = f.body;
+    $('help').textContent = s.help;
+    const other = $('other');
+    if (modelled) {
+      other.hidden = false;
+      other.textContent = 'Δεν πειράζει να μην ξέρουμε. Πείτε εσείς τι νομίζετε και γιατί: «Εγώ νομίζω ότι νιώθει… γιατί…». Έτσι το παιδί ακούει πώς το σκεφτόμαστε.';
+    } else if (id !== s.feel) {
+      other.hidden = false;
+      other.textContent = 'Περιμένατε άλλο συναίσθημα; Δεν είναι λάθος. Ρωτήστε «Γιατί λες;». Κάποιος μπορεί να νιώθει διαφορετικά, ή πολλά μαζί.';
+    } else {
+      other.hidden = true;
+    }
+    $('next').textContent = idx + 1 >= order.length ? 'Τώρα εμείς' : 'Επόμενη ιστορία';
+    show('named');
+  }
+
+  $('pick-faces').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-feel]');
+    if (!b) return;
+    note();
+    showNamed(b.dataset.feel, false);
+  });
+  $('unsure').addEventListener('click', () => showNamed(order[idx].feel, true));
+  $('begin').addEventListener('click', begin);
+  $('next').addEventListener('click', () => {
+    idx++;
+    if (idx >= order.length) show('yours'); else showStory();
+  });
+
+  // ---- Keep the screen on while the screen part runs ----
+  let wake = null;
+  async function keepAwake(on) {
+    try {
+      if (on && !wake && 'wakeLock' in navigator) {
+        wake = await navigator.wakeLock.request('screen');
+        wake.addEventListener('release', () => { wake = null; });
+      } else if (!on && wake) { await wake.release(); wake = null; }
+    } catch (e) { wake = null; /* not supported or refused: the game still works */ }
+  }
+  const AWAKE = ['intro', 'story', 'pick', 'named', 'yours', 'end'];
+  document.addEventListener('visibilitychange', () => {
+    const active = document.querySelector('.screen.active');
+    if (document.visibilityState === 'visible' && active && AWAKE.includes(active.id)) keepAwake(true);
+  });
+
+  // ---- Offline: this game's own service worker ----
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
+      .then(() => { $('offline-note').hidden = false; }).catch(() => {});
+  }
+
+  // ---- Navigation ----
+  function show(id) {
+    if (id === 'intro') prepareIntro();
+    keepAwake(AWAKE.includes(id));
+    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', id === 'dark' ? '#1a1b1a' : '#f4f1e8');
+    const focusable = $(id).querySelector('button:not([hidden])');
+    if (focusable) focusable.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go)));
+  $('home').addEventListener('click', () => show('start'));
+})();
+</script>
+</body>
+</html>

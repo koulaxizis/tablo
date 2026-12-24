@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Για εκτύπωση · Πώς νιώθει ο σκαντζόχοιρος; · tablogames.online</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  @page { size: A4; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #2b2a26; background: #f4f1e8; line-height: 1.45; }
+  .wrap { max-width: 190mm; margin: 0 auto; padding: 16px; }
+  .screen-only { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+  .screen-only .picks { display: flex; gap: 6px 14px; flex-wrap: wrap; }
+  .screen-only label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+  .screen-only input { width: 18px; height: 18px; accent-color: #0f766e; }
+  button, a.back { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 24px; background: #0f766e; color: #fff; cursor: pointer; text-decoration: none; }
+  a.back { background: transparent; color: #6b675d; border: 1px solid #e2dccb; font-weight: 600; }
+  button:focus-visible, a.back:focus-visible { outline: 3px solid #2b2a26; outline-offset: 3px; }
+  .note { font-size: 0.9rem; color: #6b675d; margin: 0 0 12px; }
+
+  .page { background: #fffdf7; border: 1px solid #e2dccb; border-radius: 4mm; padding: 10mm; margin-bottom: 8mm; break-before: page; }
+  .page:first-of-type { break-before: auto; }
+  h1 { font-size: 1.45rem; margin: 0 0 2mm; }
+  h2 { font-size: 1.05rem; margin: 4.5mm 0 1.5mm; }
+  .page p, .page li { font-size: 0.93rem; margin: 0; }
+  .page ul, .page ol { margin: 1mm 0 0; padding-left: 1.2em; }
+  .page li + li { margin-top: 1mm; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6mm; }
+  .say td { padding: 1mm 2mm; vertical-align: top; font-size: 0.9rem; }
+  .say { border-collapse: collapse; width: 100%; margin-top: 1mm; }
+  .say tr + tr td { border-top: 1px solid #e2dccb; }
+  .say th { text-align: left; font-size: 0.85rem; color: #6b675d; padding: 0 2mm 1mm; }
+  .help { border-left: 2mm solid #0f766e; padding: 2mm 0 2mm 4mm; margin-top: 5mm; }
+  .help h2 { margin-top: 0; }
+
+  /* Feeling cards: 6 per page, cut along the dashed lines */
+  .cards { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 84mm; gap: 0; }
+  .card { border: 0.6mm dashed #b9b29f; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3mm; padding: 4mm; }
+  .card svg { width: 56mm; height: 56mm; }
+  .card span { font-size: 1.6rem; font-weight: 800; }
+
+  /* Story cards: 6 per page */
+  .stories { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 84mm; }
+  .story { border: 0.6mm dashed #b9b29f; padding: 5mm; display: flex; flex-direction: column; gap: 3mm; }
+  .story svg { width: 100%; height: 34mm; }
+  .story p { font-size: 1rem; font-weight: 600; }
+  .story .q { font-size: 0.85rem; font-weight: 400; color: #6b675d; margin-top: auto; }
+
+  /* Fridge chart */
+  .chart h1 { text-align: center; font-size: 2rem; margin-bottom: 4mm; }
+  .chart .sub { text-align: center; color: #6b675d; margin-bottom: 6mm; }
+  .rows { display: grid; gap: 3mm; }
+  .rowf { display: grid; grid-template-columns: 34mm 1fr; align-items: center; gap: 4mm; border: 0.5mm solid #e2dccb; border-radius: 4mm; padding: 2mm 4mm; }
+  .rowf svg { width: 30mm; height: 30mm; }
+  .rowf span { font-size: 1.5rem; font-weight: 800; }
+  .rowf.n6 svg { width: 24mm; height: 24mm; }
+  .names { margin-top: 6mm; display: flex; flex-wrap: wrap; gap: 4mm; }
+  .names div { border: 0.6mm dashed #b9b29f; border-radius: 3mm; width: 40mm; height: 14mm; display: flex; align-items: center; justify-content: center; color: #b9b29f; font-size: 0.8rem; }
+
+  body.less-ink .card svg, body.less-ink .rowf svg, body.less-ink .story svg { filter: grayscale(1) contrast(1.1); }
+
+  @media print {
+    body { background: #fff; }
+    .screen-only, .note { display: none; }
+    .wrap { padding: 0; max-width: none; }
+    .page { border: 0; padding: 0; margin: 0; border-radius: 0; background: #fff; }
+    .card, .story, .rowf { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<!-- Shared drawings, feelings and stories (same as in the game) -->
+<script src="../shared.js"></script>
+<div class="wrap">
+  <div class="screen-only">
+    <a class="back" href="../">← Πίσω στο παιχνίδι</a>
+    <div class="picks">
+      <label><input type="checkbox" data-part="guide" checked> Οδηγός</label>
+      <label><input type="checkbox" data-part="cards" checked> Κάρτες</label>
+      <label><input type="checkbox" data-part="stories" checked> Ιστορίες</label>
+      <label><input type="checkbox" data-part="chart" checked> Πίνακας</label>
+      <label><input type="checkbox" id="less-ink"> Λιγότερο μελάνι</label>
+    </div>
+    <button type="button" onclick="window.print()">Εκτύπωση</button>
+  </div>
+  <p class="note">Πέντε σελίδες Α4: ένας οδηγός για τον γονιό, οι έξι κάρτες συναισθημάτων, εννέα ιστορίες σε κάρτες (δύο σελίδες) και ο πίνακας «Πώς νιώθω σήμερα;» για το ψυγείο. Ξετσεκάρετε ό,τι δεν χρειάζεστε. Με όλα αυτά το παιχνίδι παίζεται και ολόκληρο χωρίς οθόνη.</p>
+
+  <section class="page" data-part="guide">
+    <h1>Πώς νιώθει ο σκαντζόχοιρος; · για τον γονιό</h1>
+    <p>Το παιχνίδι βοηθά το παιδί να βάζει λέξεις σε αυτό που νιώθει, μαζί με εσάς. Η οθόνη δίνει μόνο την αφορμή. Το σημαντικό γίνεται μετά, με τα αληθινά σας πρόσωπα και τις αληθινές στιγμές της μέρας.</p>
+
+    <h2>Τέσσερα βήματα, κάθε φορά που το παιδί νιώθει κάτι δυνατό</h2>
+    <ol>
+      <li><strong>Προσέχω.</strong> Βλέπω το πρόσωπο, το σώμα, τη φωνή. Πλησιάζω ήρεμα.</li>
+      <li><strong>Ονομάζω.</strong> «Μου φαίνεται ότι θύμωσες» ή «Στενοχωρήθηκες που έφυγε ο φίλος σου».</li>
+      <li><strong>Δέχομαι.</strong> «Το καταλαβαίνω. Κι εγώ θα θύμωνα.» Το συναίσθημα επιτρέπεται, ακόμη κι αν η πράξη (π.χ. το χτύπημα) δεν επιτρέπεται.</li>
+      <li><strong>Βοηθώ.</strong> Όταν ηρεμήσει: «Τι θα μπορούσαμε να κάνουμε;» Αφήστε το να προτείνει πρώτο.</li>
+    </ol>
+
+    <h2>Τι να λέτε, αντί για…</h2>
+    <table class="say">
+      <tr><th>Αντί για</th><th>Δοκιμάστε</th></tr>
+      <tr><td>«Μην κλαις, δεν έγινε τίποτα.»</td><td>«Βλέπω ότι στενοχωρήθηκες. Είμαι εδώ.»</td></tr>
+      <tr><td>«Σταμάτα να θυμώνεις.»</td><td>«Θύμωσες πολύ. Πάμε να πάρουμε μια ανάσα μαζί.»</td></tr>
+      <tr><td>«Δεν υπάρχει λόγος να φοβάσαι.»</td><td>«Σε τρόμαξε ο θόρυβος. Έλα κοντά μου.»</td></tr>
+    </table>
+
+    <h2>Παιχνίδια χωρίς οθόνη με τις κάρτες</h2>
+    <div class="two">
+      <ul>
+        <li><strong>Καθρέφτης:</strong> ο ένας κάνει ένα πρόσωπο, ο άλλος το αντιγράφει και μαντεύει.</li>
+        <li><strong>Παντομίμα:</strong> τραβάτε μια κάρτα και τη δείχνετε μόνο με το σώμα.</li>
+        <li><strong>Βρες το ζευγάρι:</strong> τυπώστε τις κάρτες δύο φορές, γυρίστε τις ανάποδα και βρείτε τα ίδια πρόσωπα.</li>
+      </ul>
+      <ul>
+        <li><strong>Ιστορία πριν τον ύπνο:</strong> διαβάστε μια κάρτα ιστορίας και ρωτήστε «Εσένα σου έχει συμβεί;»</li>
+        <li><strong>Στο βιβλίο:</strong> σε κάθε βιβλίο με εικόνες, ρωτήστε «Πώς νιώθει αυτός;»</li>
+        <li><strong>Πίνακας στο ψυγείο:</strong> κάθε απόγευμα ο καθένας βάζει το μανταλάκι του.</li>
+      </ul>
+    </div>
+
+    <div class="help">
+      <h2>Καλό να ξέρετε</h2>
+      <ul>
+        <li>Μερικά παιδιά δυσκολεύονται να διαβάσουν πρόσωπα ή να μιλήσουν για συναισθήματα. Αρκεί να δείχνουν μια κάρτα. Οι λέξεις μπορούν να είναι δικές σας.</li>
+        <li>Μην κάνετε τις ερωτήσεις μέσα στην κρίση. Πρώτα ηρεμία, μετά κουβέντα.</li>
+        <li>Αν τα δύσκολα συναισθήματα κρατούν πολύ ή σας ανησυχούν, μιλήστε με τον παιδίατρο ή με έναν ειδικό. Το παιχνίδι δεν είναι θεραπεία.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page" data-part="cards">
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="page" data-part="stories">
+    <div class="stories" id="stories-1"></div>
+  </section>
+  <section class="page" data-part="stories">
+    <div class="stories" id="stories-2"></div>
+  </section>
+
+  <section class="page chart" data-part="chart">
+    <h1>Πώς νιώθω σήμερα;</h1>
+    <p class="sub">Γράψτε το όνομα του καθενός σε ένα μανταλάκι (ή κόψτε τα κουτάκια κάτω). Κάθε απόγευμα, βάλτε το εκεί που ταιριάζει.</p>
+    <div class="rows" id="rows"></div>
+    <div class="names"><div>όνομα</div><div>όνομα</div><div>όνομα</div><div>όνομα</div></div>
+  </section>
+</div>
+<script>
+(() => {
+  const { FEELINGS, STORIES, face } = window.TabloFaces;
+  const ids = Object.keys(FEELINGS);
+
+  document.getElementById('cards').innerHTML = ids.map((id) =>
+    `<div class="card"><svg viewBox="0 0 200 200" aria-hidden="true">${face(id)}</svg><span>${FEELINGS[id].name}</span></div>`).join('');
+
+  const storyCard = (s) => {
+    const hog = s.sleep
+      ? '<use href="#hogsleep" x="20" y="20" width="200" height="160"/>'
+      : '<use href="#hog" x="0" y="20" width="200" height="160"/>';
+    return `<div class="story"><svg viewBox="0 0 380 180" aria-hidden="true">${hog}<use href="#${s.prop}" x="210" y="10" width="160" height="160"/></svg>
+      <p>${s.text}</p><p class="q">Πώς νιώθει ο σκαντζόχοιρος; Πού το νιώθει στο σώμα; Τι θα τον βοηθούσε;</p></div>`;
+  };
+  document.getElementById('stories-1').innerHTML = STORIES.slice(0, 6).map(storyCard).join('');
+  document.getElementById('stories-2').innerHTML = STORIES.slice(6).map(storyCard).join('');
+
+  document.getElementById('rows').innerHTML = ids.map((id) =>
+    `<div class="rowf n6"><svg viewBox="0 0 200 200" aria-hidden="true">${face(id)}</svg><span>${FEELINGS[id].name}</span></div>`).join('');
+
+  // Choose which parts to print
+  document.querySelectorAll('input[data-part]').forEach((box) => box.addEventListener('change', () => {
+    document.querySelectorAll(`section[data-part="${box.dataset.part}"]`).forEach((s) => { s.hidden = !box.checked; });
+  }));
+  document.getElementById('less-ink').addEventListener('change', (e) => document.body.classList.toggle('less-ink', e.target.checked));
+})();
+</script>
+</body>
+</html>
