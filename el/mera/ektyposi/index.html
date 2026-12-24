@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Για εκτύπωση · Η μέρα μας με εικόνες · tablogames.online</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  @page { size: A4; margin: 8mm; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #2b2a26; background: #f4f1e8; line-height: 1.45; }
+  .wrap { max-width: 194mm; margin: 0 auto; padding: 16px; }
+  .screen-only { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+  .screen-only label { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+  .screen-only input { width: 18px; height: 18px; accent-color: #0f766e; }
+  button, a.back { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 24px; background: #0f766e; color: #fff; cursor: pointer; text-decoration: none; }
+  a.back { background: transparent; color: #6b675d; border: 1px solid #e2dccb; font-weight: 600; }
+  button:focus-visible, a.back:focus-visible, input:focus-visible { outline: 3px solid #2b2a26; outline-offset: 3px; }
+  .note { font-size: 0.9rem; color: #6b675d; margin: 0 0 12px; }
+
+  .page { background: #fffdf7; border: 1px solid #e2dccb; border-radius: 4mm; padding: 8mm; margin-bottom: 8mm; }
+  .page:not(#guide) { break-before: page; }
+  h1 { font-size: 1.45rem; margin: 0 0 2mm; }
+  h2 { font-size: 1.05rem; margin: 4.5mm 0 1.5mm; }
+  .page p, .page li { font-size: 0.93rem; margin: 0; }
+  .page ul, .page ol { margin: 1mm 0 0; padding-left: 1.2em; }
+  .page li + li { margin-top: 1mm; }
+  .safe { border-left: 2mm solid #b5523b; padding: 2mm 0 2mm 4mm; margin-top: 5mm; }
+  .safe h2 { margin-top: 0; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+
+  /* Printed card: 40 x 44 mm */
+  .pcard { width: 40mm; height: 44mm; border: 0.5mm dashed #9a9486; border-radius: 3mm; background: #fff; display: flex; flex-direction: column;
+           align-items: center; justify-content: center; gap: 1mm; padding: 2mm; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pcard svg { width: 30mm; height: 30mm; }
+  .pcard span { font-weight: 700; font-size: 10.5pt; line-height: 1.1; text-align: center; }
+  .pcard.blank span { font-weight: 400; font-size: 8pt; color: #9a9486; }
+  .grid { display: grid; grid-template-columns: repeat(4, 40mm); gap: 3mm 4mm; justify-content: center; }
+  body.less-ink .f { fill: #fff !important; }
+
+  /* Board of the day */
+  .board { display: grid; grid-template-columns: auto 1fr; gap: 0 8mm; align-items: start; }
+  .slots { display: flex; flex-direction: column; gap: 3mm; }
+  .slot { display: flex; align-items: center; gap: 3mm; }
+  .slot b { width: 6mm; text-align: right; font-size: 14pt; color: #6b675d; }
+  .slot i { width: 44mm; height: 48mm; border: 0.6mm solid #c9c2ae; border-radius: 3mm; display: block; }
+  .pocket { border: 0.8mm dashed #0f766e; border-radius: 4mm; height: 120mm; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; gap: 3mm; padding: 6mm; color: #0f766e; }
+  .pocket strong { font-size: 20pt; }
+  .pocket p { font-size: 9.5pt; color: #6b675d; }
+
+  /* First-then board */
+  .ft { display: grid; grid-template-columns: 1fr auto 1fr; gap: 5mm; align-items: center; margin-top: 8mm; }
+  .ft div { text-align: center; }
+  .ft strong { display: block; font-size: 22pt; margin-bottom: 3mm; }
+  .ft i { display: block; height: 70mm; border: 0.8mm solid #c9c2ae; border-radius: 4mm; }
+  .ft .arrow { font-size: 26pt; color: #6b675d; }
+  .cutline { border-top: 0.5mm dashed #9a9486; margin: 10mm 0 2mm; position: relative; }
+  .cutline span { position: absolute; top: -3.2mm; left: 0; background: #fffdf7; padding-right: 2mm; font-size: 8pt; color: #9a9486; }
+
+  @media print {
+    body { background: #fff; }
+    .screen-only, .note { display: none; }
+    .wrap { padding: 0; max-width: none; }
+    .page { border: 0; padding: 0; margin: 0; border-radius: 0; background: #fff; }
+    .cutline span { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="screen-only">
+    <a class="back" href="../">← Πίσω στο παιχνίδι</a>
+    <label id="mine-wrap" hidden><input type="checkbox" id="mine"> Μόνο οι κάρτες της σειράς μας</label>
+    <label><input type="checkbox" id="less-ink"> Λιγότερο μελάνι</label>
+    <button type="button" onclick="window.print()">Εκτύπωση</button>
+  </div>
+  <p class="note" id="note"></p>
+
+  <!-- Page 1: for the parent -->
+  <section class="page" id="guide">
+    <h1>Η μέρα μας με εικόνες · για τον γονιό</h1>
+    <p>Οι κάρτες δείχνουν στο παιδί τι γίνεται τώρα και τι έρχεται μετά. Η οθόνη βοηθά τις πρώτες φορές. Ο στόχος είναι να ζουν οι κάρτες στο σπίτι, σε χαρτί.</p>
+    <div class="cols">
+      <div>
+        <h2>Πώς τις φτιάχνετε</h2>
+        <ol>
+          <li>Τυπώστε τις σελίδες. Κόψτε τις κάρτες στη διακεκομμένη γραμμή.</li>
+          <li>Για να κρατήσουν, πλαστικοποιήστε τες ή καλύψτε τες με φαρδιά διάφανη ταινία. Στρογγυλέψτε τις γωνίες με το ψαλίδι.</li>
+          <li>Κολλήστε το ταμπλό της μέρας στο ψυγείο ή σε μια πόρτα, στο ύψος των ματιών του παιδιού.</li>
+          <li>Στερεώστε τις κάρτες με αυτοκόλλητο σκρατς (velcro) ή με πλαστελίνη στερέωσης.</li>
+          <li>Στο κουτί «Τελείωσε» κολλήστε έναν ανοιχτό φάκελο ή ένα κουτάκι.</li>
+        </ol>
+        <h2>Αν το παιδί δεν αναγνωρίζει τη ζωγραφιά</h2>
+        <p>Κολλήστε στις κενές κάρτες μια φωτογραφία του δικού σας πράγματος (της δικής σας οδοντόβουρτσας, του δικού σας αυτοκινήτου). Για κάποια παιδιά βοηθά ακόμη περισσότερο το ίδιο το αντικείμενο: δείξτε την οδοντόβουρτσα αντί για την κάρτα.</p>
+      </div>
+      <div>
+        <h2>Πώς τις χρησιμοποιείτε</h2>
+        <ul>
+          <li>Ξεκινήστε με 3 κάρτες για ένα κομμάτι της μέρας. Στο τέλος βάλτε κάτι που αρέσει στο παιδί.</li>
+          <li>Δείξτε τη σειρά από πάνω προς τα κάτω και πείτε κάθε λέξη. Λέτε πάντα τις ίδιες λέξεις.</li>
+          <li>Πριν από την αλλαγή πείτε «σε λίγο» και δείξτε την επόμενη κάρτα.</li>
+          <li>Δώστε στο παιδί την κάρτα να την πάει εκεί που γίνεται το βήμα, π.χ. στο μπάνιο.</li>
+          <li>Όταν τελειώσει, το παιδί βάζει την κάρτα στο «Τελείωσε». Πείτε τι κατάφερε: «Έπλυνες τα δόντια σου!»</li>
+          <li>Για μια δύσκολη αλλαγή, χρησιμοποιήστε μόνο το «Πρώτα… μετά…» με δύο κάρτες.</li>
+          <li>Αν το παιδί αντιδρά, μείνετε ήρεμοι και σταθεροί. Οι κάρτες βοηθούν, αλλά τη δουλειά την κάνει η δική σας ηρεμία.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="safe">
+      <h2>Ασφάλεια</h2>
+      <p>Τα κομμάτια σκρατς και η πλαστελίνη στερέωσης είναι μικρά. Κρατήστε τα μακριά από παιδιά κάτω των 3 ετών και από μικρότερα αδέρφια. Μην αφήνετε το ταμπλό εκεί που το παιδί μπορεί να σκαρφαλώσει για να το φτάσει.</p>
+    </div>
+    <p style="margin-top:5mm; font-size:0.85rem; color:#6b675d">Οι κάρτες δεν είναι θεραπεία και δεν αντικαθιστούν ειδικό. Αν το παιδί σας παρακολουθείται από εργοθεραπευτή ή ειδικό παιδαγωγό, δείξτε του τις κάρτες, μπορεί να σας προτείνει αλλαγές. tablogames.online</p>
+  </section>
+
+  <!-- Page 2: board of the day -->
+  <section class="page" id="board">
+    <div class="board">
+      <div>
+        <h1 style="margin-bottom:4mm">Η μέρα μας</h1>
+        <div class="slots" id="slots"></div>
+      </div>
+      <div style="padding-top:14mm">
+        <div class="pocket">
+          <strong>Τελείωσε</strong>
+          <svg viewBox="0 0 64 64" width="60" height="60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 34l12 12 24-26"/></svg>
+          <p>Κολλήστε εδώ έναν ανοιχτό φάκελο. Κάθε κάρτα που τελειώνει μπαίνει μέσα.</p>
+        </div>
+        <p style="margin-top:6mm; font-size:9.5pt; color:#6b675d">Οι κάρτες μπαίνουν με τη σειρά, από πάνω προς τα κάτω. Η πρώτη κάρτα είναι το «τώρα».</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page 3: first-then -->
+  <section class="page" id="ft">
+    <h1>Πρώτα… μετά…</h1>
+    <p>Για μια δύσκολη αλλαγή. Αριστερά αυτό που πρέπει να γίνει, δεξιά κάτι που αρέσει στο παιδί. Πείτε: «Πρώτα δόντια, μετά βιβλίο».</p>
+    <div class="ft">
+      <div><strong>Πρώτα</strong><i></i></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div><strong>Μετά</strong><i></i></div>
+    </div>
+    <div class="cutline"><span>✂ δεύτερο ταμπλό, για την τσάντα ή το αυτοκίνητο</span></div>
+    <div class="ft" style="margin-top:6mm">
+      <div><strong>Πρώτα</strong><i></i></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div><strong>Μετά</strong><i></i></div>
+    </div>
+  </section>
+
+  <!-- Pages 4+: the cards -->
+  <div id="card-pages"></div>
+</div>
+
+<script src="../cards.js"></script>
+<script>
+(() => {
+  const { CARDS, byId, svg } = window.MeraCards;
+  const PER_PAGE = 20;
+  const store = (() => { try { return window.localStorage; } catch (e) { return null; } })();
+  const mineSeq = (() => { try { return (JSON.parse(store && store.getItem('mera-last')) || []).filter((id) => byId[id]); } catch (e) { return []; } })();
+
+  // Five empty slots on the board
+  document.getElementById('slots').innerHTML = [1, 2, 3, 4, 5].map((n) => `<div class="slot"><b>${n}</b><i></i></div>`).join('');
+
+  const cardHtml = (id) => id
+    ? `<div class="pcard">${svg(id)}<span>${byId[id].label}</span></div>`
+    : `<div class="pcard blank"><span>φωτογραφία<br>ή ζωγραφιά</span></div>`;
+
+  function render(onlyMine) {
+    const ids = onlyMine ? mineSeq.concat([null, null, null, null]) : CARDS.map((c) => c.id);
+    while (ids.length % PER_PAGE) ids.push(null);   // fill the last page with blank cards
+    let html = '';
+    for (let i = 0; i < ids.length; i += PER_PAGE) {
+      html += `<section class="page"><h1 style="font-size:1.1rem;margin-bottom:3mm">Κάρτες${onlyMine ? ' της σειράς μας' : ''} · κόψτε στη διακεκομμένη γραμμή</h1><div class="grid">${ids.slice(i, i + PER_PAGE).map(cardHtml).join('')}</div></section>`;
+    }
+    document.getElementById('card-pages').innerHTML = html;
+    const pages = 3 + ids.length / PER_PAGE;
+    document.getElementById('note').textContent = onlyMine
+      ? `${pages} σελίδες Α4: οδηγός, ταμπλό της μέρας, «Πρώτα… μετά…» και οι κάρτες της σειράς σας με μερικές κενές.`
+      : `${pages} σελίδες Α4: οδηγός, ταμπλό της μέρας, «Πρώτα… μετά…» και ${CARDS.length} κάρτες με κενές για φωτογραφίες. Τυπώστε μόνο όσες σελίδες χρειάζεστε.`;
+  }
+
+  const mine = document.getElementById('mine');
+  if (mineSeq.length) {
+    document.getElementById('mine-wrap').hidden = false;
+    mine.checked = new URLSearchParams(location.search).has('mine');
+  }
+  mine.addEventListener('change', () => render(mine.checked));
+  render(mine.checked);
+
+  const lessInk = document.getElementById('less-ink');
+  lessInk.addEventListener('change', () => document.body.classList.toggle('less-ink', lessInk.checked));
+})();
+</script>
+</body>
+</html>
