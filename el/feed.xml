@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:kx="https://koulaxizis.gr/ns/updates">
   <channel>
     <title>tablogames.online: Νέα</title>
     <link>https://tablogames.online/el/</link>
@@ -17,6 +17,7 @@
       <link>https://tablogames.online/el/</link>
       <guid isPermaLink="false">tablogames.online/el/2026-12-23-kati-neo-etoimazetai</guid>
       <pubDate>Wed, 23 Dec 2026 17:11:46 +0000</pubDate>
+      <kx:summary>Το tablogames.online δεν πωλείται πια: εκεί ετοιμάζονται ήρεμα, απλά παιχνίδια για παιδιά, που παίζονται μαζί με τον γονιό. Σύντομες δραστηριότητες για δύο, χωρίς διαφημίσεις και χωρίς συλλογή δεδομένων. Δεν υπάρχει ακόμη ημερομηνία. https://tablogames.online/el/</kx:summary>
       <description>&lt;p&gt;Στο tablogames.online ετοιμάζεται κάτι νέο: ήρεμα, απλά παιχνίδια για παιδιά, που παίζονται μαζί με τον γονιό. Το domain δεν πωλείται πια. Δεν υπάρχει ακόμη ημερομηνία.&lt;/p&gt;</description>
     </item>
   </channel>

@@ -6,7 +6,7 @@ Contact: koulaxizis@glarolykoi.net
 
 ## News feeds
 
-`/el/feed.xml` (Greek) and `/feed.xml` (English) are hand-written RSS 2.0 feeds, linked from both home pages. The Greek one is read by koulaxizis.gr (format: `tools/FEEDS.md` in the koulaxizis repo). Add an item only for news a visitor notices, give it a new `guid` that never changes, and update `lastBuildDate`. While the games stay at hidden links, the feeds must not name, describe or link to them.
+`/el/feed.xml` (Greek) and `/feed.xml` (English) are hand-written RSS 2.0 feeds, linked from both home pages. The Greek one is read by koulaxizis.gr (format: `tools/FEEDS.md` in the koulaxizis repo). Add an item only for news a visitor notices, give it a new `guid` that never changes, and update `lastBuildDate`. Every Greek item also needs a `<kx:summary>`: Greek, at most 280 characters (code points) including exactly one link, no emoji (koulaxizis.gr adds 🎲 from the source tags). While the games stay at hidden links, the feeds must not name, describe or link to them.
 
 ## Prototype: «Σταμάτα και Πάμε»
 
