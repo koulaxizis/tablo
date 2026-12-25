@@ -7,9 +7,10 @@
 - Site: tablogames.online (English and Greek)
 - Status: in preparation; the domain is not for sale
 - Contact: koulaxizis@glarolykoi.net (English or Greek)
+- News (RSS): https://tablogames.online/feed.xml (English), https://tablogames.online/el/feed.xml (Greek)
 
 ## Ελληνικά
 
 Ελληνική σελίδα: https://tablogames.online/el/
 
-Στο tablogames.online ετοιμάζεται κάτι νέο: ήρεμα, απλά παιχνίδια για παιδιά, που παίζονται μαζί με τον γονιό. Το domain δεν πωλείται. Επικοινωνία: koulaxizis@glarolykoi.net
+Στο tablogames.online ετοιμάζεται κάτι νέο: ήρεμα, απλά παιχνίδια για παιδιά, που παίζονται μαζί με τον γονιό. Το domain δεν πωλείται. Επικοινωνία: koulaxizis@glarolykoi.net. Νέα (RSS): https://tablogames.online/el/feed.xml

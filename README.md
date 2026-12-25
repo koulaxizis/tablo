@@ -4,6 +4,10 @@ Static placeholder page for tablogames.online (English at `/`, Greek at `/el/`),
 
 Contact: koulaxizis@glarolykoi.net
 
+## News feeds
+
+`/el/feed.xml` (Greek) and `/feed.xml` (English) are hand-written RSS 2.0 feeds, linked from both home pages. The Greek one is read by koulaxizis.gr (format: `tools/FEEDS.md` in the koulaxizis repo). Add an item only for news a visitor notices, give it a new `guid` that never changes, and update `lastBuildDate`. While the games stay at hidden links, the feeds must not name, describe or link to them.
+
 ## Prototype: «Σταμάτα και Πάμε»
 
 `/el/stamata/` is a first prototype of a calm self-regulation game for a child aged 4 to 6 and a parent (Greek only, `noindex`, not linked from the home page yet). Printable cards for the off-screen round are at `/el/stamata/kartes/`. No data is collected; the only stored item is the settings choice, in the browser's localStorage.

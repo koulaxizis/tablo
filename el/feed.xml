@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>tablogames.online: Νέα</title>
+    <link>https://tablogames.online/el/</link>
+    <description>Τα νέα του tablogames.online, όπου ετοιμάζονται ήρεμα, απλά παιχνίδια για παιδιά, που παίζονται μαζί με τον γονιό.</description>
+    <language>el</language>
+    <lastBuildDate>Wed, 23 Dec 2026 17:11:46 +0000</lastBuildDate>
+    <atom:link href="https://tablogames.online/el/feed.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://tablogames.online/og-image.png</url>
+      <title>tablogames.online: Νέα</title>
+      <link>https://tablogames.online/el/</link>
+    </image>
+    <item>
+      <title>Το tablogames.online ετοιμάζει ήρεμα παιχνίδια για παιδιά και γονείς</title>
+      <link>https://tablogames.online/el/</link>
+      <guid isPermaLink="false">tablogames.online/el/2026-12-23-kati-neo-etoimazetai</guid>
+      <pubDate>Wed, 23 Dec 2026 17:11:46 +0000</pubDate>
+      <description>&lt;p&gt;Στο tablogames.online ετοιμάζεται κάτι νέο: ήρεμα, απλά παιχνίδια για παιδιά, που παίζονται μαζί με τον γονιό. Το domain δεν πωλείται πια. Δεν υπάρχει ακόμη ημερομηνία.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
