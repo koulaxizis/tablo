@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>tablogames.online: News</title>
+    <link>https://tablogames.online/</link>
+    <description>News from tablogames.online, where calm, simple games for children to play together with a parent are being prepared.</description>
+    <language>en</language>
+    <lastBuildDate>Wed, 23 Dec 2026 17:11:46 +0000</lastBuildDate>
+    <atom:link href="https://tablogames.online/feed.xml" rel="self" type="application/rss+xml"/>
+    <image>
+      <url>https://tablogames.online/og-image.png</url>
+      <title>tablogames.online: News</title>
+      <link>https://tablogames.online/</link>
+    </image>
+    <item>
+      <title>tablogames.online is preparing calm games for children and parents</title>
+      <link>https://tablogames.online/</link>
+      <guid isPermaLink="false">tablogames.online/en/2026-12-23-something-new</guid>
+      <pubDate>Wed, 23 Dec 2026 17:11:46 +0000</pubDate>
+      <description>&lt;p&gt;Something new is being prepared at tablogames.online: calm, simple games for children to play together with a parent. The domain is no longer for sale. There is no launch date yet.&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>
