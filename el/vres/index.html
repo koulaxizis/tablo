@@ -91,6 +91,11 @@
   .sources li + li, .further li + li { margin-top: 6px; }
   .sources a, .further a { color: inherit; }
   .sources .disclaimer, .further .disclaimer { margin-top: 8px; font-style: italic; }
+  .freeplay { text-align: left; max-width: 520px; width: 100%; }
+  .freeplay p { margin: 4px 0 0; }
+  .lock ol { margin: 4px 0 8px; padding-left: 1.2em; }
+  .lock li + li { margin-top: 6px; }
+  .lock p { margin: 6px 0 0; }
 
   .proto { position: fixed; top: 8px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700;
            letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
@@ -157,6 +162,23 @@
     </fieldset>
   </form>
   <button type="button" data-go="intro">Ξεκινάμε</button>
+  <details class="sources lock">
+    <summary>Για τον γονιό: να μένει το παιδί μέσα στο παιχνίδι</summary>
+    <p>Αν το παιδί αγγίζει την οθόνη, μπορείτε να κλειδώσετε το κινητό ή το tablet σε αυτή τη σελίδα, ώστε να μη βγει κατά λάθος σε άλλη εφαρμογή. Το παιχνίδι παίζεται πάντα μαζί σας, όχι με το παιδί μόνο του.</p>
+    <p><strong>iPhone και iPad: Καθοδηγούμενη πρόσβαση</strong></p>
+    <ol>
+      <li>Ρυθμίσεις &gt; Προσβασιμότητα &gt; Καθοδηγούμενη πρόσβαση: ανοίξτε τη και ορίστε κωδικό στις «Ρυθμίσεις κωδικού».</li>
+      <li>Ανοίξτε το παιχνίδι και κάντε τριπλό κλικ στο πλευρικό κουμπί (στο iPad στο πάνω κουμπί, σε παλιότερες συσκευές στο κουμπί Αφετηρίας). Πατήστε «Έναρξη».</li>
+      <li>Για να βγείτε: ξανά τριπλό κλικ, ο κωδικός σας (ή Face ID / Touch ID) και «Τέλος».</li>
+    </ol>
+    <p><strong>Android: Καρφίτσωμα εφαρμογών</strong></p>
+    <ol>
+      <li>Ρυθμίσεις &gt; Ασφάλεια &gt; Σύνθετες &gt; Καρφίτσωμα εφαρμογών: ενεργοποιήστε το. Τα ονόματα διαφέρουν λίγο από κινητό σε κινητό. Αν δεν το βρίσκετε, γράψτε «καρφίτσωμα» στην αναζήτηση των Ρυθμίσεων.</li>
+      <li>Ανοίξτε το παιχνίδι και μετά την Επισκόπηση: σύρετε από κάτω ως τη μέση και κρατήστε, ή πατήστε το κουμπί Επισκόπηση. Πατήστε το εικονίδιο πάνω από τη σελίδα και «Καρφίτσωμα».</li>
+      <li>Για να βγείτε: σύρετε προς τα πάνω και κρατήστε (με κουμπιά: κρατήστε μαζί «Πίσω» και «Επισκόπηση» ή «Αρχική») και δώστε τον κωδικό του κινητού.</li>
+    </ol>
+    <p class="disclaimer">Τα βήματα είναι από τις σελίδες βοήθειας της <a href="https://support.apple.com/el-gr/111795" target="_blank" rel="noopener">Apple</a> και της <a href="https://support.google.com/android/answer/9455138?hl=el" target="_blank" rel="noopener">Google</a>, που ανοίγουν μόνο με σύνδεση στο internet.</p>
+  </details>
   <details class="sources">
     <summary>Σε τι βασίζεται αυτό το παιχνίδι</summary>
     <p>Το παιχνίδι σχεδιάστηκε με βάση έρευνες για το πώς μαθαίνουν τα παιδιά 2 έως 4 ετών από οθόνες, για το παιχνίδι γονιού και παιδιού και για τα υλικά Μοντεσσόρι.</p>
@@ -232,6 +254,15 @@
   <h2 id="t-end">Τα πράγματα γυρίζουν σπίτι τους</h2>
   <p style="font-size:1.15rem">Μαζέψτε μαζί, ένα ένα, και πείτε το χρώμα καθώς το αφήνετε στη θέση του.</p>
   <p class="muted">Τέλος για σήμερα. Τα πήγατε υπέροχα μαζί.</p>
+  <div class="panel freeplay">
+    <strong>Τώρα παίξτε το όπως θέλετε: Ψάχνουμε και αλλού</strong>
+    <p class="small muted">Χωρίς οθόνη και χωρίς κανόνες, όσο θέλει το παιδί. Τώρα ή άλλη μέρα.</p>
+    <ul>
+      <li>Το παιδί διαλέγει ένα χρώμα και στέλνει εσάς να βρείτε κάτι.</li>
+      <li>Βάλτε ό,τι βρήκατε σε σωρούς ανά χρώμα, πάνω στα <a href="ektyposi/">χαλάκια</a> ή σε πιάτα και κουτιά.</li>
+      <li>Στη βόλτα, στο μπάνιο ή στο τραπέζι: «Βλέπεις κάτι κίτρινο;»</li>
+    </ul>
+  </div>
   <button type="button" class="quiet" id="home">Πίσω στην αρχή</button>
   <details class="further">
     <summary>Για τον γονιό: θέλετε να μάθετε περισσότερα;</summary>
